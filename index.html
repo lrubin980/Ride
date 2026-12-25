@@ -85,6 +85,15 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
 #grb{border-radius:8px;color:#17181a}
 #prof{display:block;width:100%;height:74px;margin-top:8px}
 @media(orientation:landscape) and (max-height:560px){#nums{grid-template-columns:repeat(8,minmax(0,1fr))}#nums b{font-size:clamp(20px,3.6vw,32px)}#prof{height:46px}#nums span{white-space:nowrap}}
+#vid{background:#000;display:grid;place-items:center}
+#vid>*{width:100%;height:100%;border:0;display:block}
+#ride.v #rb,#ride.v #cap{display:none}
+#ride.v #hud{background:none}
+@media(orientation:landscape){#ride.v{--side:max(200px,calc(100vw - 100dvh*1.778))}
+#ride.v #hud{left:auto;right:0;width:var(--side);justify-content:flex-start;background:#17181a;overflow:auto}
+#ride.v #bar{flex-wrap:wrap;padding:5px}#ride.v #bar i{display:none}#ride.v #bar button{flex:1 1 28%;padding:4px 2px;font-size:14px}
+#ride.v #dash{background:none;padding:2px 6px 6px}#ride.v #nums{grid-template-columns:1fr 1fr;gap:2px 6px}#ride.v #nums b{font-size:24px}#ride.v #nums span{white-space:nowrap}
+#ride.v #prof{height:34px;margin-top:4px}#ride.v #demo{flex-wrap:nowrap;gap:4px;padding:0 5px!important}#ride.v #demo button{padding:4px 8px;min-height:40px}#ride.v #demo span{padding:2px!important;font-size:13px;text-align:center;flex:1}#ride.v #erg{padding:3px 5px;gap:4px}#ride.v #erg button{padding:4px 8px;min-height:40px;font-size:14px}#ride.v #nums b{font-size:21px}#ride.v #nums span{font-size:13px;line-height:1.15;display:block}#ride.v #bar button{min-height:40px}#ride.v #warn{font-size:15px;padding:8px}}
 #sheet{position:absolute;inset:0;background:rgba(23,24,26,.8);display:grid;place-items:center;padding:16px;overflow:auto}
 #sheet>div{background:#fff;color:var(--ink);border-radius:16px;padding:20px;width:min(100%,520px)}
 #sum{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 16px}
@@ -168,11 +177,12 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
 <canvas id="road"></canvas>
 <div id="photo"><img id="i0" alt=""><img id="i1" alt=""></div>
 <div id="map" hidden dir="ltr"></div>
+<div id="vid" hidden dir="ltr"><div id="yt"></div></div>
 </div>
 <div id="hud">
 <div>
 <div id="bar">
-<button id="vP" class="on">תמונות</button><button id="v3">תלת-ממד</button><button id="vR">כביש</button><i></i>
+<button id="vV">סרט</button><button id="vP" class="on">תמונות</button><button id="v3" dir="ltr" aria-label="תלת-ממד">3D</button><button id="vR">כביש</button><i></i>
 <button id="full" aria-label="מסך מלא">מלא</button><button id="stop">עצור</button>
 </div>
 <div class="row" id="demo" style="padding:0 8px" hidden>
@@ -205,6 +215,8 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
 <h2 id="sht"></h2>
 <div id="sum"></div>
 <div class="row"><button id="go">המשך</button><button id="end" class="lt">סיים ושמור</button><button id="tcx" class="lt" hidden>הורד קובץ לסטרבה</button><button id="back" hidden>חזרה למסלולים</button></div>
+<div id="vset" style="margin-top:16px"><div class="row"><button id="vnext" class="lt">נסה סרטון אחר</button></div>
+<label style="margin-top:12px">או הדבק קישור לסרטון מיוטיוב<input type="text" id="vurl" dir="ltr" autocomplete="off"></label><p id="vmsg" role="status" style="margin:6px 0 0"></p></div>
 </div></div>
 </section>
 
@@ -305,7 +317,8 @@ async function roadBetween(a,b){
   const j=await getJSON(`https://brouter.de/brouter?lonlats=${a[1]},${a[0]}|${b[1]},${b[0]}&profile=fastbike&alternativeidx=0&format=geojson`,30000);
   let last=0;return j.features[0].geometry.coordinates.map(c=>[c[1],c[0],last=c[2]??last]);
 }
-async function loadRoute(r){
+const loadRoute=async r=>Object.assign(await loadRoad(r),{key:r.id});
+async function loadRoad(r){
   let raw=store.get('rt.'+r.id,null);
   if(!raw){try{raw=await roadBetween(r.a,r.b);
       let L=0;for(let i=1;i<raw.length;i++)L+=hav(raw[i-1],raw[i]);
@@ -441,7 +454,7 @@ async function map3d(){
   if(mapR===G.r||mapFail)return;const r=mapR=G.r;
   try{if(!window.maplibregl){const b='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.';tag('link',{rel:'stylesheet',href:b+'css'}).catch(()=>{});await tag('script',{src:b+'js'})}
     map?.remove();const q=at(r,G.d);brg=bearing(r.p[q.i],r.p[Math.min(r.p.length-1,q.i+8)]);
-    map=new maplibregl.Map({container:'map',interactive:false,center:[q.lon,q.lat],zoom:15.6,pitch:66,bearing:brg,maxPitch:75,attributionControl:{compact:true},
+    map=new maplibregl.Map({container:'map',interactive:false,center:[q.lon,q.lat],zoom:16.8,pitch:75,bearing:brg,maxPitch:80,attributionControl:{compact:true},
      style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Esri, Maxar, Earthstar Geographics'},
        dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Terrain Tiles, OpenStreetMap'},
        rt:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:r.p.map(x=>[x[1],x[0]])}}},
@@ -455,6 +468,33 @@ async function map3d(){
 const pt=q=>({type:'Feature',properties:{},geometry:{type:'Point',coordinates:[q.lon,q.lat]}});
 let mt=0;function moveMap(q){if(!map||Date.now()-mt<60)return;mt=Date.now();const r=G.r,t=bearing(r.p[q.i],r.p[Math.min(r.p.length-1,q.i+6)]);
   if(q.i<r.p.length-3)brg+=(((t-brg+540)%360)-180)*.05;map.jumpTo({center:[q.lon,q.lat],bearing:brg});map.getSource('me')?.setData(pt(q))}
+
+/* ---------- ride film: YouTube video paced by distance ---------- */
+// The film's time is spread evenly over the route, and its speed follows the rider's speed.
+const FILMS={alpe:['XlwjMjyU410','bktyuq3bJAo','cRkeR_CcqQA'],ventoux:['4wKRAmC6Kco','K-2gZt8t56c'],stelvio:['VY6DJOkGBXw','EVePo8y8qd4'],amalfi:['wX5aFHJB3JI','1UxoHtG2qas'],lavaux:['5xtDW2O7MbE'],gate:['LEa__974f9Y','MlmYVbjjDGI','dJO8X8yapf8']};
+const PART={LEa__974f9Y:.5}; // there-and-back film: only the way out matches the route
+const MY=store.get('films',{});
+let yt=null,ytOK=false,ytId='',vi=0,vT=0,vRate=1,ytApi=null,fails=0;
+const films=()=>{const k=G.r.key,l=FILMS[k]||[];return MY[k]?[MY[k],...l.filter(x=>x!==MY[k])]:l};
+const api=()=>ytApi??=new Promise((ok,no)=>{if(window.YT?.Player)return ok();window.onYouTubeIframeAPIReady=ok;tag('script',{src:'https://www.youtube.com/iframe_api'}).catch(e=>{ytApi=null;no(e)});setTimeout(()=>{if(!window.YT?.Player){ytApi=null;no(Error('timeout'))}},15000)});
+async function film(){const l=films(),me=G;if(!l.length){setView('P');flash('אין עדיין סרטון למסלול הזה. בעצור אפשר להדביק קישור מיוטיוב.');return}
+  const id=l[vi%l.length];if(id===ytId&&yt)return;ytId=id;ytOK=false;vRate=1;
+  try{await api()}catch{ytId='';if(G===me&&view==='V'){setView('P');flash('יוטיוב לא נטען. בדוק חיבור לאינטרנט.')}return}
+  if(G!==me||ytId!==id)return;
+  try{yt?.destroy()}catch{}$('vid').innerHTML='<div id="yt"></div>';
+  yt=new YT.Player('yt',{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,iv_load_policy:3,origin:location.origin},events:{
+    onReady:e=>{if(ytId!==id)return;ytOK=true;e.target.mute();e.target.playVideo()},
+    onError:()=>{if(ytId!==id)return;fails++;ytOK=false;if(fails<films().length){vi++;film()}else{ytId='';setView('P');flash('הסרטון לא זמין. בעצור אפשר להדביק קישור אחר.')}}}})}
+function pace(){if(!yt||!ytOK||Date.now()-vT<1000)return;vT=Date.now();
+  try{const L=yt.getDuration()*(PART[ytId]||1),st=yt.getPlayerState();if(!(L>60)||st===3||st===-1&&G.v<.3)return;
+    const go=G.run&&!G.done&&G.v>.3;if(!go){if(st===1)yt.pauseVideo();return}if(st!==1)yt.playVideo();
+    const want=G.d/G.r.len*(L-8),off=want-yt.getCurrentTime();
+    if(Math.abs(off)>45){yt.seekTo(want,true);return}
+    const x=clamp(Math.round((G.v*(L-8)/G.r.len+off/40)*10)/10,.25,2);if(Math.abs(x-vRate)>=.1){vRate=x;yt.setPlaybackRate(x)}}catch{}}
+function dropFilm(){try{yt?.destroy()}catch{}yt=null;ytOK=false;ytId=''}
+$('vnext').onclick=()=>{if(films().length<2){$('vmsg').textContent='אין סרטון נוסף למסלול הזה.';return}vi++;fails=0;$('sheet').hidden=true;G.run=true;G.last=performance.now();setView('V')};
+$('vurl').addEventListener('change',e=>{const m=e.target.value.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);if(!m){$('vmsg').textContent='זה לא נראה כמו קישור לסרטון ביוטיוב.';return}
+  MY[G.r.key]=m[1];store.set('films',MY);vi=0;fails=0;e.target.value='';$('vmsg').textContent='';$('sheet').hidden=true;G.run=true;G.last=performance.now();setView('V')});
 
 /* ---------- drawn road (when there is no photo) ---------- */
 const fit=c=>{const w=c.clientWidth,h=c.clientHeight,k=Math.min(2,devicePixelRatio||1);if(c.width!==Math.round(w*k)||c.height!==Math.round(h*k)){c.width=Math.round(w*k);c.height=Math.round(h*k)}const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);return[x,w,h]};
@@ -488,16 +528,21 @@ const accel=(v,p,g,m,b)=>{const a=Math.atan(g/100);return(p*.97/Math.max(v,1.2)-
 const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,z=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${z}`:`${m}:${z}`};
 const txt=(i,v)=>{const e=$(i);if(e.textContent!==String(v))e.textContent=v};
 function flash(t,ms=5000){$('warn').textContent=t;$('warn').hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>$('warn').hidden=true,ms)}
-function setView(v){view=v;for(const k of 'P3R')$('v'+k).className=k===v?'on':'';$('photo').hidden=v!=='P';$('map').hidden=v!=='3';$('cap').hidden=v!=='P'||!$('cap').textContent;if(v==='3'){if(mapFail)mapFail=false,mapR=null;map3d();map?.resize()}}
-$('vP').onclick=()=>setView('P');$('v3').onclick=()=>setView('3');$('vR').onclick=()=>setView('R');
+function setView(v){view=v;$('ride').classList.toggle('v',v==='V');for(const k of 'VP3R')$('v'+k).className=k===v?'on':'';$('photo').hidden=v!=='P';$('map').hidden=v!=='3';$('vid').hidden=v!=='V';if(v==='V')film();else try{yt?.pauseVideo?.()}catch{}box();$('cap').hidden=v!=='P'||!$('cap').textContent;if(v==='3'){if(mapFail)mapFail=false,mapR=null;map3d();map?.resize()}}
+// the film never sits under the numbers: it gets the free part of the screen
+function box(){const e=$('vid'),w=innerWidth,h=innerHeight;if(view!=='V')return;if(w>h){e.style.cssText=`inset:0 auto 0 0;width:${$('hud').getBoundingClientRect().left}px;height:100%`}
+  else{const t=$('bar').parentElement.getBoundingClientRect().bottom,b=$('dash').getBoundingClientRect().top;e.style.cssText=`inset:${t}px 0 auto 0;width:100%;height:${Math.max(200,b-t)}px`}}
+addEventListener('resize',()=>setTimeout(box,150));
+$('vV').onclick=()=>{fails=0;setView('V')};$('vP').onclick=()=>setView('P');$('v3').onclick=()=>setView('3');$('vR').onclick=()=>setView('R');
 const awake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G&&!G.done)awake()});
 function start(r){
+  r.key??=r.name;
   G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:!T.ok,dw:150,erg:0,hrs:0,bike:bike(),wa:0,ca:0};
   {const h=okImg(BK.img[G.bike.id]);$('rb').className='pic '+(h?'ph':'dr');$('rb').innerHTML=bikePic(G.bike);G.wh=[...$('rb').querySelectorAll('.wh')];G.cr=$('rb').querySelector('.cr')}
   shots=[];line=[];street.clear();shotNow=null;imgTok++;face=0;mapR=null;brg=0;for(const i of ['i0','i1']){$(i).classList.remove('show');$(i).removeAttribute('src')}
   $('photo').style.visibility='hidden';$('cap').textContent='';$('cap').hidden=true;$('sheet').hidden=true;$('warn').hidden=true;$('ride').hidden=false;$('home').hidden=true;
-  $('demo').hidden=!G.demo;$('dw').textContent=G.dw;ergUI();setView('P');awake();
+  $('demo').hidden=!G.demo;$('dw').textContent=G.dw;ergUI();vi=0;fails=0;dropFilm();setView(films().length?'V':'P');awake();
   if(r.approx)flash('אין כרגע חיבור לשירות המפות: פרופיל הגובה משוער ואין תמונות.',7000);
   else{const me=r;wikiPhotos(r).then(()=>{if(G?.r===me&&!line.length&&!S.map)flash('לא נמצאו תמונות לאורך המסלול הזה. נסה תלת-ממד.')})}
 }
@@ -518,7 +563,7 @@ function tick(){
   txt('n-v',(G.v*3.6).toFixed(1));txt('n-p',Math.round(x.p));txt('n-h',x.h||'--');txt('n-c',x.c??'--');txt('n-g',(Math.round(q.g*10)/10||0).toFixed(1)+'%');$('grb').style.background=col(q.g);
   txt('n-d',(G.d/1000).toFixed(2));txt('n-dt',`מתוך ${(G.r.len/1000).toFixed(1)} ק"מ`);txt('n-t',clock(G.t));txt('n-a',Math.round(G.up));
   if(S.hr&&x.h>S.hr){G.hrs+=dt;if(G.hrs>3)flash(`דופק ${x.h}, מעל הגבול שקבעת. הורד קצב.`,2500)}else G.hrs=0;
-  profile(G.d);if(view==='P'){photos(G.d)}if(view==='3'&&map)moveMap(q);if(view!=='3'&&(view==='R'||$('photo').style.visibility==='hidden'))road(G.d,q.g);
+  profile(G.d);if(view==='V')pace();if(view==='P'){photos(G.d)}if(view==='3'&&map)moveMap(q);if(view!=='3'&&(view==='R'||$('photo').style.visibility==='hidden'))road(G.d,q.g);
   if(G.d>=G.r.len)finish();
 }
 setInterval(tick,50);
@@ -531,15 +576,15 @@ function pack(){return{name:`${G.r.name}, אופני ${G.bike.n}`,t0:G.t0,t:G.t,
 function stats(a){const f=i=>a.rec.map(x=>x[i]),avg=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:0,p=f(2),h=f(3).filter(v=>v>0),c=f(4).filter(v=>v>0);
   let np=0;if(p.length>=30){const r=[];let s=0;p.forEach((v,i)=>{s+=v;if(i>=30)s-=p[i-30];if(i>=29)r.push((s/30)**4)});np=avg(r)**.25}
   return[[(a.d/1000).toFixed(2),'ק"מ'],[clock(a.t),'זמן רכיבה'],[(a.t?a.d/a.t*3.6:0).toFixed(1),'קמ"ש ממוצע'],[Math.round(a.up),"מ' טיפוס"],[Math.round(avg(p)),'ואט ממוצע'],[Math.round(np)||'--','ואט מנורמל'],[h.length?`${Math.round(avg(h))} / ${Math.max(...h)}`:'--','דופק ממוצע / מרבי'],[Math.round(avg(c))||'--','קדנס ממוצע'],[p.length?p.reduce((m,v)=>Math.max(m,v),0):'--','ואט מרבי'],[Math.round(a.kj),'קלוריות (הערכה)']]}
-const sheet=(t,a,done)=>{$('sht').textContent=t;$('sum').innerHTML=stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');$('go').hidden=$('end').hidden=done;$('end').textContent=G?.demo?'סיים הדגמה':'סיים ושמור';$('tcx').hidden=$('back').hidden=!done;if(done&&G?.demo)$('tcx').hidden=true;$('sheet').hidden=false};
-$('stop').onclick=()=>{G.run=false;control(0,0);sheet('הרכיבה בהפסקה',pack(),false)};
+const sheet=(t,a,done)=>{$('sht').textContent=t;$('sum').innerHTML=stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');$('go').hidden=$('end').hidden=$('vset').hidden=done;$('vmsg').textContent='';$('end').textContent=G?.demo?'סיים הדגמה':'סיים ושמור';$('tcx').hidden=$('back').hidden=!done;if(done&&G?.demo)$('tcx').hidden=true;$('sheet').hidden=false};
+$('stop').onclick=()=>{G.run=false;try{yt?.pauseVideo?.()}catch{}control(0,0);sheet('הרכיבה בהפסקה',pack(),false)};
 $('go').onclick=()=>{G.run=true;G.last=performance.now();$('sheet').hidden=true};
 $('end').onclick=()=>finish();
 let shown=null;
 function saveRide(a){const l=store.get('hist',[]);l.unshift(a);while(l.length&&!store.set('hist',l.slice(0,30))){if(l.length===1)return false;l.pop()}try{localStorage.removeItem('ride.draft')}catch{}return true}
-function finish(){G.done=true;control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;let t=whole?'הגעת לסוף המסלול!':'סיכום הרכיבה';
+function finish(){G.done=true;try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;let t=whole?'הגעת לסוף המסלול!':'סיכום הרכיבה';
   if(G.demo)t+=' (הדגמה, לא נשמרת)';else if(a.rec.length&&!saveRide(a))t+=' (לא נשמר בטלפון, הורד את הקובץ)';sheet(t,a,true);lock?.release?.();hist()}
-$('back').onclick=()=>{G=null;map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
+$('back').onclick=()=>{dropFilm();G=null;map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
 function tcx(a){const iso=s=>new Date(a.t0+s*1000).toISOString();
   const x=`<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="Biking"><Id>${iso(0)}</Id><Lap StartTime="${iso(0)}"><TotalTimeSeconds>${Math.round(a.t)}</TotalTimeSeconds><DistanceMeters>${a.d.toFixed(1)}</DistanceMeters><Calories>${Math.round(a.kj)}</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>`+
   a.rec.map(r=>`<Trackpoint><Time>${iso(r[0])}</Time><Position><LatitudeDegrees>${r[6]}</LatitudeDegrees><LongitudeDegrees>${r[7]}</LongitudeDegrees></Position><AltitudeMeters>${r[5]}</AltitudeMeters><DistanceMeters>${r[1]}</DistanceMeters>${r[3]?`<HeartRateBpm><Value>${r[3]}</Value></HeartRateBpm>`:''}${r[4]>=0?`<Cadence>${Math.min(254,r[4])}</Cadence>`:''}<Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${(r[8]/3.6).toFixed(2)}</Speed><Watts>${r[2]}</Watts></TPX></Extensions></Trackpoint>`).join('')+'</Track></Lap></Activity></Activities></TrainingCenterDatabase>';
