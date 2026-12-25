@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#ffd21f">
 <title>רוכבים בעולם</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
 <style>
 :root{--y:#ffd21f;--ink:#17181a;--bg:#fff;--soft:#f3f1ea;--red:#d7261e;--mut:#5c5e62}
@@ -106,6 +109,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
 <header id="top" class="band">
 <h1>רוכבים בעולם</h1>
 <p>כבישים אמיתיים, תמונות אמיתיות, והשיפוע מורגש בטריינר.</p>
+<div id="inst" hidden><button id="instb" style="width:100%;min-height:62px;font-size:20px">שים אייקון במסך הבית</button><p id="instm" role="status" style="font-weight:500"></p></div>
 <svg id="hero" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true">
 <path d="M0 150V108L70 74l46 24 74-68 52 44 66-58 82 76 54-36 74 52 82-40V150Z" fill="#f2ae00"/>
 <path d="M190 30l52 44 66-58 40 37-32 6-20 20-22-8-30 22-28-26-34 8Z" fill="#fff6cf"/>
@@ -226,6 +230,13 @@ const $=i=>document.getElementById(i);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('ride.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ride.'+k,JSON.stringify(v));return true}catch{return false}}};
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- home-screen icon ---------- */
+{let ask=null;const app=matchMedia('(display-mode: standalone)').matches;$('inst').hidden=app;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});
+addEventListener('appinstalled',()=>{$('instb').hidden=true;$('instm').textContent='האייקון מותקן. מעכשיו פותחים את האפליקציה ממנו.'});
+$('instb').onclick=async()=>{if(!ask){$('instm').textContent='לחץ על שלוש הנקודות של כרום, ואז על "הוספה למסך הבית". אם השורה הזאת לא מופיעה, לחץ שם קודם על "פתיחה ב-Chrome".';return}
+  const e=ask;ask=null;try{await e.prompt()}catch{}}}
 
 /* ---------- settings ---------- */
 const S=Object.assign({kg:75,ftp:180,hr:'',pal:0,diff:50,map:''},store.get('set',{}));
