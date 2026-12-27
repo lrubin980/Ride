@@ -58,6 +58,8 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 #wmk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end;margin-top:8px}
 #wmk .w2{grid-column:1/-1}
 #cats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}#cats button{padding:6px 14px}
+#nc{display:flex;gap:8px;align-items:center;margin:0 8px 8px;padding:8px 12px;border-radius:12px;background:var(--y);color:var(--ink);font-weight:700}#nc span{flex:1;line-height:1.25}#nc button{pointer-events:auto;padding:6px 10px;white-space:nowrap}
+#ride.v #nc{flex-wrap:wrap;font-size:14px;margin:0 5px 5px;padding:6px 8px}#ride.v #nc span{flex:1 0 100%}
 #wo{background:rgba(23,24,26,.88);margin:0 8px;border-radius:12px;padding:8px 10px}
 #wo .l{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 #wo #w-n{font-weight:700;font-size:17px;line-height:1.2}#w-x{font-size:13px;opacity:.85;line-height:1.25}
@@ -229,6 +231,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <button id="vV">סרט</button><button id="vP" class="on">תמונות</button><button id="v3" dir="ltr" aria-label="תלת-ממד">3D</button><button id="vR">כביש</button><i></i>
 <button id="full" aria-label="מסך מלא">מלא</button><button id="stop">עצור</button>
 </div>
+<div id="nc" role="status" hidden><span id="nct"></span><button id="ncb" type="button">חבר KICKR</button><button id="dgo" type="button">הדגמה</button></div>
 <div class="row" id="demo" style="padding:0 8px" hidden>
 <button dir="ltr" id="dm" aria-label="פחות ואט">−20</button><span style="background:rgba(23,24,26,.82);border-radius:8px;padding:8px 12px">הדגמה, <span id="dw" class="num"></span> ואט</span><button dir="ltr" id="dp" aria-label="יותר ואט">+20</button>
 </div>
@@ -514,7 +517,7 @@ function ftpFrom(rec){const p=rec.map(r=>r[2]);if(p.length<60)return 0;let s=0,m
 /* ---------- bluetooth ---------- */
 const live={p:0,pT:0,c:null,cT:0,h:null,hT:0};
 const U=n=>`a026e0${n}-0a7d-4ab3-97fa-f1500f9feb8b`;
-const cm=(t,bad)=>{$('cmsg').textContent=t;$('cmsg').style.color=bad?'#ffb3ad':''};
+const cm=(t,bad)=>{if(bad&&G&&!G.done)flash(t);$('cmsg').textContent=t;$('cmsg').style.color=bad?'#ffb3ad':''};
 const setP=v=>{live.p=clamp(v,0,2500);live.pT=Date.now()},setC=v=>{live.c=Math.round(v);live.cT=Date.now()},setH=v=>{if(v>0){live.h=v;live.hT=Date.now()}};
 function bikeData(e){const d=e.target.value,f=d.getUint16(0,true);let o=2;
   if(!(f&1))o+=2;if(f&2)o+=2;
@@ -648,11 +651,11 @@ async function film(){const l=films(),me=G;if(!l.length){setView('P');flash('א�
   if(G!==me||ytId!==id)return;
   try{yt?.destroy()}catch{}$('vid').innerHTML='<div id="yt"></div>';
   yt=new YT.Player('yt',{videoId:id,width:'100%',height:'100%',playerVars:{autoplay:1,mute:1,playsinline:1,rel:0,iv_load_policy:3,origin:location.origin},events:{
-    onReady:e=>{if(ytId!==id)return;ytOK=true;e.target.mute();e.target.playVideo()},
+    onReady:e=>{if(ytId!==id)return;ytOK=true;e.target.mute();e.target.playVideo();vT=0},
     onError:()=>{if(ytId!==id)return;fails++;ytOK=false;if(fails<films().length){vi++;film()}else{ytId='';setView('P');flash('הסרטון לא זמין. בעצור אפשר להדביק קישור אחר.')}}}})}
-function pace(){if(!yt||!ytOK||Date.now()-vT<1000)return;vT=Date.now();
-  try{const L=yt.getDuration()*(PART[ytId]||1),st=yt.getPlayerState();if(!(L>60)||st===3||st===-1&&G.v<.3)return;
-    const go=G.run&&!G.done&&G.v>.3;if(!go){if(st===1)yt.pauseVideo();return}if(st!==1)yt.playVideo();
+function pace(){if(!yt||!ytOK||Date.now()-vT<(G.v>.3?1000:250))return;vT=Date.now();
+  try{const L=yt.getDuration()*(PART[ytId]||1),st=yt.getPlayerState();if(!(L>60)||st===3&&G.v>.3||st===-1&&G.v<.3)return;
+    const go=G.run&&!G.done&&G.v>.3&&G.still<.8;if(!go){if(st===1)yt.pauseVideo();return}if(st!==1)yt.playVideo();
     const want=G.d/G.r.len*(L-8),off=want-yt.getCurrentTime();
     if(Math.abs(off)>45){yt.seekTo(want,true);return}
     const x=clamp(Math.round((G.v*(L-8)/G.r.len+off/40)*10)/10,.25,2);if(Math.abs(x-vRate)>=.1){vRate=x;yt.setPlaybackRate(x)}}catch{}}
@@ -688,6 +691,11 @@ function profile(d){const c=$('prof'),[x,w,h]=fit(c),r=G.r;if(!w)return;
   x.fillStyle='#d7261e';x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(clamp(X,7,w-7),pc.Y(at(r,d).ele),6,0,7);x.fill();x.stroke()}
 
 /* ---------- ride ---------- */
+$('ncb').onclick=()=>$('bK').click();
+$('dgo').onclick=()=>{G.demo=true;$('demo').hidden=!!G.wo;wait()};
+// the yellow line: trainer missing, or waiting for the first pedal stroke
+function wait(){const off=!T.ok&&!G.demo,h=G.demo||(!off&&G.v>.3);if($('nc').hidden!==h){$('nc').hidden=h;box()}if(h)return;
+  txt('nct',off?'הטריינר לא מחובר':'סובב את הפדלים, והרכיבה תזוז');if($('ncb').hidden===off){$('ncb').hidden=$('dgo').hidden=!off;box()}}
 let G=null,view='P',lock=null;
 const accel=(v,p,g,m,b)=>{const a=Math.atan(g/100);return(p*.97/Math.max(v,1.2)-m*9.81*(Math.sin(a)+b.crr*Math.cos(a))-.5*1.2*b.cda*v*v)/m};
 const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,z=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${z}`:`${m}:${z}`};
@@ -703,7 +711,7 @@ const awake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G&&!G.done)awake()});
 function start(r){
   r.key??=r.name;
-  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:!T.ok,dw:150,erg:0,hrs:0,bike:bike(),wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
+  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:false,still:0,dw:150,erg:0,hrs:0,bike:bike(),wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
   {const h=okImg(BK.img[G.bike.id]);$('rb').className='pic '+(h?'ph':'dr');$('rb').innerHTML=bikePic(G.bike);G.wh=[...$('rb').querySelectorAll('.wh')];G.cr=$('rb').querySelector('.cr')}
   shots=[];line=[];street.clear();shotNow=null;imgTok++;face=0;mapR=null;brg=0;for(const i of ['i0','i1']){$(i).classList.remove('show');$(i).removeAttribute('src')}
   $('photo').style.visibility='hidden';$('cap').textContent='';$('cap').hidden=true;$('sheet').hidden=true;$('warn').hidden=true;$('ride').hidden=false;$('home').hidden=true;
@@ -713,14 +721,14 @@ function start(r){
 }
 const fresh=()=>{const n=Date.now();
   if(G.demo&&!T.ok){const s=G.t,p=G.v>.2||G.run?Math.max(0,G.dw+8*Math.sin(s/3)+5*Math.sin(s*1.7)):0;return{p,c:Math.round(82+4*Math.sin(s/7)),h:Math.round(clamp(95+G.dw*.28+Math.min(s,240)*.05,70,185))}}
-  return{p:n-live.pT<3500?live.p:0,c:n-live.cT<4000?live.c:(live.cT?0:null),h:n-live.hT<8000?live.h:null}};
+  return{p:n-live.pT<2500?live.p:0,c:n-live.cT<4000?live.c:(live.cT?0:null),h:n-live.hT<8000?live.h:null}};
 function tick(){
   if(!G||G.done)return;const n=performance.now();let dt=Math.min(2,(n-G.last)/1000);G.last=n;if(!G.run)return;
   if(G.demo&&T.ok){G.demo=false;$('demo').hidden=true;if(G.d>0){const r=G.r;start(r);return}}
-  const B=G.bike,m=S.kg+B.kg,x=fresh(),q0=at(G.r,G.d);
-  for(let left=dt;left>0;left-=.1){const h=Math.min(.1,left);G.v=clamp(G.v+accel(G.v,x.p,at(G.r,G.d).g,m,B)*h,0,23);const a=at(G.r,G.d).ele;G.d=Math.min(G.r.len,G.d+G.v*h);G.up+=Math.max(0,at(G.r,G.d).ele-a);
-    if(S.pal>0&&G.t>0){G.pv=clamp(G.pv+accel(G.pv,S.pal,at(G.r,G.pd).g,m,B)*h,0,23);G.pd=Math.min(G.r.len,G.pd+G.pv*h)}}
-  if(x.p<5&&G.v<.3)G.v=0;const moving=G.v>.3;
+  const B=G.bike,m=S.kg+B.kg,x=fresh();G.still=x.p<8?G.still+dt:0;const stop=G.still>.4;
+  for(let left=dt;left>0;left-=.1){const h=Math.min(.1,left);G.v=clamp(stop?G.v-3.5*h:G.v+accel(G.v,x.p,at(G.r,G.d).g,m,B)*h,0,23);const a=at(G.r,G.d).ele;G.d=Math.min(G.r.len,G.d+G.v*h);G.up+=Math.max(0,at(G.r,G.d).ele-a);
+    if(S.pal>0&&G.t>0&&G.v>.3){G.pv=clamp(G.pv+accel(G.pv,S.pal,at(G.r,G.pd).g,m,B)*h,0,23);G.pd=Math.min(G.r.len,G.pd+G.pv*h)}}
+  if(x.p<8&&G.v<.3)G.v=0;const moving=G.v>.3;wait();
   if(G.wo?.w.test&&G.wo.i>0&&!G.demo){G.wo.fail=x.p<G.erg*.6?G.wo.fail+dt:0;if(G.wo.fail>12){finish();return}}
   if(moving&&G.wo){wTick(dt,x);if(G.done)return}
   if(moving){G.t+=dt;G.kj+=x.p*dt/1000;G.acc+=dt;if(G.acc>=1){G.acc%=1;const q=at(G.r,G.d);G.rec.push([Math.round((Date.now()-G.t0)/1000),+(G.base+G.d).toFixed(1),Math.round(x.p),x.h||0,x.c??-1,+q.ele.toFixed(1),+q.lat.toFixed(6),+q.lon.toFixed(6),+(G.v*3.6).toFixed(1)]);
