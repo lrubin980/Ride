@@ -29,6 +29,7 @@ p{margin:0 0 10px;max-width:62ch}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 label{display:block;font-weight:500}
 input[type=text],input[type=number],input[type=password]{width:100%;min-height:46px;border:2px solid var(--ink);border-radius:10px;padding:6px 12px;background:#fff;font-size:16px}
+select{font:inherit;width:100%;min-height:46px;border:2px solid var(--ink);border-radius:10px;padding:6px 10px;background:#fff;color:inherit;font-size:16px}
 input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
 .note{font-size:14px;color:var(--mut)}
 .err{color:var(--red);font-weight:500}
@@ -102,7 +103,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 #rb{align-self:flex-end;width:min(40vw,190px);height:min(25vw,118px);margin:0 10px 8px;filter:none}
 #rb.ph{border:3px solid #fff;border-radius:12px;overflow:hidden}#rb.ph img{border-radius:0}
 #rb.dr{background:rgba(255,255,255,.86);border-radius:12px;padding:6px}
-@media(orientation:landscape) and (max-height:560px){#rb{width:130px;height:80px}}
+@media(orientation:landscape) and (max-height:560px){#rb{width:130px;height:80px}#gr{padding-bottom:2px}#gr svg{height:20px}#gr b{font-size:19px}}
 #ride{position:fixed;inset:0;background:#222;color:#fff;overflow:hidden;z-index:5}
 #stage,#stage>*{position:absolute;inset:0;width:100%;height:100%}
 #stage{bottom:auto;height:100%}
@@ -124,6 +125,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 #cap small{font-size:13px;opacity:.85;display:block}
 #warn{align-self:center;background:var(--red);border-radius:10px;padding:10px 18px;font-weight:700;font-size:18px;text-align:center}
 #dash{background:rgba(23,24,26,.9);padding:8px 10px 10px}
+#gr{display:flex;align-items:center;gap:9px;direction:rtl;padding:0 2px 6px}#gr .gl{font-size:14px;opacity:.85}#gr b{font-size:23px;font-weight:800;line-height:1;min-width:74px;text-align:center}#gr svg{flex:1;min-width:0;height:30px}#gr #gr-t{font-weight:700;font-size:16px;min-width:34px;text-align:center}
 #nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px 4px}
 #nums div{text-align:center}
 #nums b{display:block;font-size:clamp(20px,6.2vw,38px);line-height:1.08;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
@@ -139,7 +141,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 #ride.v #hud{left:auto;right:0;width:var(--side);justify-content:flex-start;background:#17181a;overflow:auto}
 #ride.v #bar{flex-wrap:wrap;padding:5px}#ride.v #bar i{display:none}#ride.v #bar button{flex:1 1 28%;padding:4px 2px;font-size:14px}
 #ride.v #dash{background:none;padding:2px 6px 6px}#ride.v #nums{grid-template-columns:1fr 1fr;gap:2px 6px}#ride.v #nums b{font-size:24px}#ride.v #nums span{white-space:nowrap}
-#ride.v #krb{display:none}#ride.v.w #nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}#ride.v.w #nums b{font-size:18px}#ride.v.w #nums span{font-size:11.5px}#ride.v.w #bar button{min-height:34px;font-size:13px}#ride.v.w #wo svg,#ride.v.w #prof{display:none}#ride.v.w #wo button{font-size:12px;min-height:34px;padding:2px 0}
+#ride.v #gr{padding:2px 6px;gap:5px}#ride.v #gr svg{display:none}#ride.v #gr b{font-size:19px;flex:1}#ride.v #krb{display:none}#ride.v.w #nums{grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}#ride.v.w #nums b{font-size:18px}#ride.v.w #nums span{font-size:11.5px}#ride.v.w #bar button{min-height:34px;font-size:13px}#ride.v.w #wo svg,#ride.v.w #prof{display:none}#ride.v.w #wo button{font-size:12px;min-height:34px;padding:2px 0}
 #ride.v #prof{height:34px;margin-top:4px}#ride.v #demo{flex-wrap:nowrap;gap:4px;padding:0 5px!important}#ride.v #demo button{padding:4px 8px;min-height:40px}#ride.v #demo span{padding:2px!important;font-size:13px;text-align:center;flex:1}#ride.v #erg{padding:3px 5px;gap:4px}#ride.v #erg button{padding:4px 8px;min-height:40px;font-size:14px}#ride.v #nums b{font-size:21px}#ride.v #nums span{font-size:13px;line-height:1.15;display:block}#ride.v #bar button{min-height:40px}#ride.v #warn{font-size:15px;padding:8px}#ride.v #wo{margin:0 5px;padding:4px 7px}#ride.v #wo .l b.num{font-size:21px}#ride.v #wo svg{height:14px;margin:2px 0}#ride.v #wo #w-n{font-size:14px}#ride.v #w-x{display:none}#ride.v #wo .l{flex-wrap:wrap}#ride.v #wo .l>span{flex:1 0 100%}#ride.v #wo button{min-height:36px;font-size:13px;padding:2px}}
 #fx{pointer-events:none}
 #stage>#me{inset:auto;width:auto;height:min(34vh,300px);left:50%;pointer-events:none;transform:translateX(-50%);filter:drop-shadow(0 6px 5px rgba(0,0,0,.45))}
@@ -153,11 +155,12 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 #ogps.bad{background:var(--red)}.ome{width:56px;height:84px}.ome>*{display:block;width:100%;height:100%;object-fit:contain}
 #od{background:#17181a;padding:10px}#on{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 4px;text-align:center;margin-bottom:10px}
 #on b{display:block;font-size:clamp(28px,9vw,44px);line-height:1.05;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}#on span{font-size:14px;opacity:.85}
-#od .row button{flex:1;min-height:58px;font-size:19px}#od .lt{color:var(--ink)}
+#od .row button{flex:1;min-height:58px;font-size:19px}#od .lt{color:var(--ink)}#od #osn{margin-bottom:8px;gap:8px}#od #osn button{min-height:46px;font-size:15.5px;padding:4px 8px}#o-g{font-size:clamp(22px,7vw,34px)!important;line-height:1.35!important}
 #oend{position:absolute;inset:0;z-index:3;background:var(--bg);color:var(--ink);padding:20px;overflow:auto}#oend .row button{flex:1 1 100%}
 @media(orientation:landscape) and (max-height:560px){#out{flex-direction:row}#od{width:300px;overflow:auto}#on b{font-size:28px}#mes{grid-template-columns:repeat(4,minmax(0,1fr))}}
-#wxr{padding:0 8px 8px}#wxr button{min-height:44px;padding:6px 14px;background:rgba(23,24,26,.85);font-size:16px}#wxr button.on{background:var(--y)}
+#wxr{padding:0 8px 8px}#wxr button{min-height:44px;padding:6px 11px;background:rgba(23,24,26,.85);font-size:16px}#wxr button.on{background:var(--y)}
 #ride.v #wxr{padding:0 5px 5px}#ride.v #wxr button{font-size:14px;padding:4px 10px}
+@media(orientation:landscape) and (max-height:560px){#ride.v #bar{gap:3px}#ride.v #bar button{flex:1 1 21%;font-size:12.5px;padding:2px 0;min-height:34px;display:grid;place-items:center}#ride.v #wxr{display:flex;gap:4px;padding:0 5px 3px}#ride.v #wxr button{flex:1;font-size:12.5px;padding:2px 3px;min-height:32px}#ride.v #meb{display:none}#ride.v.w #wo{padding-top:0;padding-bottom:0}#ride.v #gr{padding:1px 6px}#ride.v #dash{padding-top:2px}}
 @media(orientation:landscape) and (max-height:560px){#wxr{padding-bottom:4px}#wxr button{min-height:38px;font-size:14px}}
 #wxp{position:fixed;inset:0;z-index:7;background:rgba(23,24,26,.75);display:grid;place-items:center;padding:12px;overflow:auto}
 #wxp>div{background:#fff;color:var(--ink);border-radius:16px;padding:18px;width:min(100%,520px)}
@@ -203,10 +206,13 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <div id="bikes"></div>
 <p id="bd" class="note"></p>
 <div id="bset">
+<label>שיניים מקדימה<select id="b-r" dir="ltr"></select></label>
+<label>קסטה מאחור<select id="b-c" dir="ltr"></select></label>
 <label>משקל האופניים האלה (ק"ג)<input type="number" id="b-kg" min="5" max="30" step="0.1"></label>
 <div class="row"><button id="bph" class="lt" type="button">הוסף תמונה של האופניים שלי</button><button id="bdel" class="lt" type="button" hidden>הסר תמונה</button></div>
 <input type="file" id="bfile" accept="image/*" hidden>
 </div>
+<p class="note">לפי השיניים האלה האפליקציה מזהה באיזה הילוך אתה. לרכיבה על ה-KICKR בחר את הקסטה שמורכבת עליו. המספרים חרוטים על גלגלי השיניים.</p>
 <p id="bmsg" role="status" style="margin-top:8px"></p>
 </section>
 
@@ -317,7 +323,8 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <div id="od"><div id="on">
 <div><b id="o-v">0</b><span>קמ"ש</span></div><div><b id="o-d">0.00</b><span>ק"מ</span></div><div><b id="o-t">0:00</b><span>זמן רכיבה</span></div>
 <div><b id="o-h">--</b><span>דופק</span></div><div><b id="o-a">0</b><span>קמ"ש ממוצע</span></div><div><b id="o-u">0</b><span>מ' טיפוס</span></div>
-</div><div class="row"><button type="button" id="ops" class="on">הפסקה</button><button type="button" id="ofn" class="lt">סיים</button></div></div>
+<div><b id="o-c">--</b><span>קדנס</span></div><div><b id="o-g">--</b><span>הילוך</span></div><div><b id="o-k">0</b><span>קלוריות</span></div>
+</div><div class="row" id="osn"><button type="button" id="ocb" class="lt">חבר חיישן קדנס</button><button type="button" id="ohb" class="lt">חבר דופק</button></div><div class="row"><button type="button" id="ops" class="on">הפסקה</button><button type="button" id="ofn" class="lt">סיים</button></div></div>
 <div id="oend" hidden><h2 id="oet"></h2><div id="oes"></div><div class="row"><button type="button" id="osv" class="on">שמור כמסלול לרכיבה על ה-KICKR</button><button type="button" id="otc" class="lt">הורד קובץ לסטרבה</button><button type="button" id="obk">חזרה לדף הבית</button></div><p id="oem" role="status" style="margin-top:10px;font-weight:700"></p></div>
 </section>
 <section id="ride" hidden>
@@ -339,7 +346,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <button id="vV">סרט</button><button id="vP" class="on">תמונות</button><button id="v3" dir="ltr" aria-label="תלת-ממד">3D</button><button id="vS">לוויין</button><button id="vR">כביש</button><i></i>
 <button id="full" aria-label="מסך מלא"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" style="display:block" aria-hidden="true"><path d="M2 6V2h4M12 2h4v4M16 12v4h-4M6 16H2v-4"/></svg></button><button id="stop">עצור</button>
 </div>
-<div id="wxr"><button type="button" id="wxb">מזג אוויר</button> <button type="button" id="meb"></button></div>
+<div id="wxr"><button type="button" id="wxb">מזג אוויר</button> <button type="button" id="meb"></button> <button type="button" id="tb">פנה חזרה</button></div>
 <div id="nc" role="status" hidden><span id="nct"></span><button id="ncb" type="button">חבר KICKR</button><button id="dgo" type="button">הדגמה</button></div>
 <div class="row" id="demo" style="padding:0 8px" hidden>
 <button dir="ltr" id="dm" aria-label="פחות ואט">−20</button><span style="background:rgba(23,24,26,.82);border-radius:8px;padding:8px 12px">הדגמה, <span id="dw" class="num"></span> ואט</span><button dir="ltr" id="dp" aria-label="יותר ואט">+20</button>
@@ -360,6 +367,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <div id="rb" class="pic" aria-hidden="true"></div>
 <div id="cap" hidden></div>
 <div id="dash">
+<div id="gr"><span class="gl">הילוך</span><b id="gr-n" class="num">--</b><svg id="gr-s" viewBox="0 0 200 34" aria-hidden="true"></svg><span id="gr-t" class="num"></span></div>
 <div id="nums">
 <div><b id="n-v">0</b><span>קמ"ש</span></div>
 <div><b id="n-p">0</b><span>ואט</span></div>
@@ -671,18 +679,21 @@ $('w-s').onclick=()=>{if(!G.wo||!G.run)return;G.wo.t=0;if(wNext())wTick(0,{p:liv
 function ftpFrom(rec){const p=rec.map(r=>r[2]);if(p.length<60)return 0;let s=0,m=0;p.forEach((v,i)=>{s+=v;if(i>=60)s-=p[i-60];if(i>=59)m=Math.max(m,s/60)});return Math.round(m*.75)}
 
 /* ---------- bluetooth ---------- */
-const live={p:0,pT:0,c:null,cT:0,h:null,hT:0};
+const live={p:0,pT:0,c:null,cT:0,h:null,hT:0,ws:0,wT:0,wk:0};
+// wheel speed in m/s. The fitness service (k=2) wins over wheel turns from the power service (k=1)
+const CIRC=2.1,setW=(v,k)=>{const n=Date.now();if(k<live.wk&&n-live.wT<4000)return;live.ws=v;live.wT=n;live.wk=k};
+function wheel(){let r0=null,t0,seen=0;return(r,t)=>{if(r0!==null){const dr=(r-r0)>>>0,dt=(t-t0)&65535;if(dr&&dt&&dr<400)setW(dr*CIRC/(dt/2048),1),seen=Date.now();else if(Date.now()-seen>2500)setW(0,1)}r0=r;t0=t}}
 const U=n=>`a026e0${n}-0a7d-4ab3-97fa-f1500f9feb8b`;
-const cm=(t,bad)=>{if(bad&&G&&!G.done)flash(t);$('cmsg').textContent=t;$('cmsg').style.color=bad?'#ffb3ad':''};
+const cm=(t,bad)=>{if(bad&&G&&!G.done)flash(t);if(O&&!O.done)oMsg(t,bad);$('cmsg').textContent=t;$('cmsg').style.color=bad?'#ffb3ad':''};
 const setP=v=>{live.p=clamp(v,0,2500);live.pT=Date.now()},setC=v=>{live.c=Math.round(v);live.cT=Date.now()},setH=v=>{if(v>0){live.h=v;live.hT=Date.now()}};
 function bikeData(e){const d=e.target.value,f=d.getUint16(0,true);let o=2;
-  if(!(f&1))o+=2;if(f&2)o+=2;
+  if(!(f&1)){setW(d.getUint16(o,true)/360,2);o+=2}if(f&2)o+=2;
   if(f&4){setC(d.getUint16(o,true)/2);o+=2}if(f&8)o+=2;if(f&16)o+=3;if(f&32)o+=2;
   if(f&64){setP(d.getInt16(o,true));o+=2}if(f&128)o+=2;if(f&256)o+=5;if(f&512)setH(d.getUint8(o))}
 function crank(){let r0=null,t0,seen=0;return(r,t)=>{if(r0===null){r0=r;t0=t;seen=Date.now();return}
   const dr=(r-r0)&65535,dt=(t-t0)&65535;if(dr&&dt){const v=dr/dt*1024*60;if(v<220)setC(v);seen=Date.now()}else if(Date.now()-seen>2500)setC(0);r0=r;t0=t}}
-function powerData(){const k=crank();return e=>{const d=e.target.value,f=d.getUint16(0,true);setP(d.getInt16(2,true));let o=4;
-  if(f&1)o++;if(f&4)o+=2;if(f&16)o+=6;if(f&32)k(d.getUint16(o,true),d.getUint16(o+2,true))}}
+function powerData(){const k=crank(),w=wheel();return e=>{const d=e.target.value,f=d.getUint16(0,true);setP(d.getInt16(2,true));let o=4;
+  if(f&1)o++;if(f&4)o+=2;if(f&16){w(d.getUint32(o,true),d.getUint16(o+4,true));o+=6}if(f&32)k(d.getUint16(o,true),d.getUint16(o+2,true))}}
 function cscData(){const k=crank();return e=>{const d=e.target.value,f=d.getUint8(0);const o=1+(f&1?6:0);if(f&2)k(d.getUint16(o,true),d.getUint16(o+2,true))}}
 const hrData=e=>{const d=e.target.value;setH(d.getUint8(0)&1?d.getUint16(1,true):d.getUint8(1))};
 
@@ -705,7 +716,7 @@ async function trainer(dev){
   const sub=async(sv,ch,fn)=>{const c=await sv.getCharacteristic(ch);c.addEventListener('characteristicvaluechanged',fn);await c.startNotifications();return c};
   let ps=null;try{ps=await g.getPrimaryService(0x1818);await sub(ps,0x2a63,powerData());data=true}catch{}
   try{const fs=await g.getPrimaryService(0x1826);
-    if(!data){await sub(fs,0x2ad2,bikeData);data=true}else try{await sub(fs,0x2ad2,e=>{const d=e.target.value,f=d.getUint16(0,true);if(f&4){let o=2+(f&1?0:2)+(f&2?2:0);const v=d.getUint16(o,true)/2;if(v>0)setC(v)}})}catch{}
+    if(!data){await sub(fs,0x2ad2,bikeData);data=true}else try{await sub(fs,0x2ad2,e=>{const d=e.target.value,f=d.getUint16(0,true);if(!(f&1))setW(d.getUint16(2,true)/360,2);if(f&4){let o=2+(f&1?0:2)+(f&2?2:0);const v=d.getUint16(o,true)/2;if(v>0)setC(v)}})}catch{}
     const cp=await sub(fs,0x2ad9,e=>{const d=e.target.value;if(d.getUint8(0)===0x80&&d.getUint8(2)!==1&&[5,0x11].includes(d.getUint8(1)))cm('הטריינר מחובר אבל דחה את פקודת ההתנגדות. סגור אפליקציות אחרות שמחוברות אליו ונסה שוב.',true)});
     await write(cp,[0]);await sleep(250);await write(cp,[7]);await sleep(250);T.cp=cp;T.kind='ftms'}catch{}
   if(!T.cp){ // older KICKR firmware: Wahoo's own control characteristic
@@ -727,6 +738,26 @@ async function pick(btn,opt,fn,label){
 $('bK').onclick=()=>pick($('bK'),{filters:[{services:[0x1826]},{services:[0x1818]},{namePrefix:'KICKR'},{namePrefix:'Wahoo'}],optionalServices:[0x1826,0x1818,U('0b'),U('01').replace('e001','ee01')]},trainer,'חבר KICKR');
 $('bH').onclick=()=>pick($('bH'),{filters:[{services:[0x180d]}]},async d=>{const s=await(await d.gatt.connect()).getPrimaryService(0x180d),c=await s.getCharacteristic(0x2a37);c.addEventListener('characteristicvaluechanged',hrData);await c.startNotifications();$('bH').className='on';$('bH').textContent='דופק מחובר';cm('חיישן הדופק מחובר.')},'חבר דופק');
 
+/* ---------- gears: worked out from wheel speed and cadence ---------- */
+const RINGS=['50-34','52-36','53-39','48-35','46-33','46-30','48-31','44','42','40','38','34','32','30'];
+const CASS={'11-28':'11 12 13 14 15 17 19 21 23 25 28','11-30':'11 12 13 14 15 17 19 21 24 27 30','11-32':'11 12 13 14 16 18 20 22 25 28 32','11-34':'11 13 15 17 19 21 23 25 27 30 34','12-25':'12 13 14 15 16 17 18 19 21 23 25','12/11-30':'11 12 13 14 15 16 17 19 21 24 27 30','12/11-34':'11 12 13 14 15 17 19 21 24 27 30 34','12/10-28':'10 11 12 13 14 15 16 17 19 21 24 28','12/10-33':'10 11 12 13 14 15 17 19 21 24 28 33','12/10-36':'10 11 12 13 15 17 19 21 24 28 32 36','12/10-44':'10 11 13 15 17 19 21 24 28 32 38 44','12/10-51':'10 12 14 16 18 21 24 28 33 39 45 51'};
+const grOf=id=>{const d={mtb:['32','12/10-51'],gravel:['46-30','11-34'],city:['40','11-34']}[id]||['50-34','11-28'],g=BK.gr?.[id]||d;return[RINGS.includes(g[0])?g[0]:d[0],CASS[g[1]]?g[1]:d[1]]};
+const grSet=()=>{const[a,b]=grOf(BK.cur);return{R:a.split('-').map(Number),C:CASS[b].split(' ').map(Number)}};
+const GR={R:null,C:null,buf:[],t:0,ok:0,adj:0,k:''};
+const grZero=()=>{GR.R=GR.C=GR.L=null;GR.buf=[];GR.ok=0;GR.k=''};
+// v: wheel speed m/s, c: cadence. Several pairs of cogs give nearly the same ratio, so staying on the same chainring is preferred
+function gear(v,c,push,sim){const n=Date.now();if(n-GR.t<400)return;GR.t=n;
+  if(!(c>=35)||!(v>.8)||!push){GR.buf=[];if(n-GR.ok>4000)GR.C=null;return}
+  const B=GR.buf;B.push(v*60/c/CIRC);if(B.length>4)B.shift();if(B.length<3)return;const m=[...B].sort((a,b)=>a-b),r=m[m.length>>1];if(m.at(-1)/m[0]>1.09){if(n-GR.ok>6000)GR.C=null;B.splice(0,B.length-2);return}
+  const{R,C}=grSet(),lo=R.at(-1)/C.at(-1),hi=R[0]/C[0],x=Math.log(sim?clamp(r,lo,hi):r)-GR.adj;let b=null;
+  R.forEach((a,i)=>C.forEach((z,j)=>{const e=x-Math.log(a/z),w=Math.abs(e)+(GR.R&&a!==GR.R?.035:0)+(GR.L?Math.abs(j-C.indexOf(GR.L))*.012:0)+(R.length>1&&(i===0&&j>C.length-3||i===1&&j<2)?.03:0);if(!b||w<b.w)b={w,e,a,z}}));
+  if(Math.abs(b.e)>.13){if(n-GR.ok>4000)GR.C=null;return}
+  if(!sim&&Math.abs(b.e)<.035)GR.adj=clamp(GR.adj+b.e*.03,-.03,.03);GR.R=b.a;GR.C=GR.L=b.z;GR.ok=n}
+function grDraw(){const{R,C}=grSet(),k=[R,C,GR.R,GR.C].join();if(k===GR.k)return;GR.k=k;const on=!!GR.C;
+  txt('gr-n',on?`${GR.R}×${GR.C}`:'--');txt('gr-t',on?(R.length>1?`${R.length-R.indexOf(GR.R)}-`:'')+(C.length-C.indexOf(GR.C)):'');
+  const n=C.length,W=200,g=(x,h,y)=>`<rect x="${x.toFixed(1)}" y="${((34-h)/2).toFixed(1)}" width="7" height="${h.toFixed(1)}" rx="2" fill="${y?'#ffd21f':'#5d6168'}"/>`;
+  $('gr-s').innerHTML=[...R].reverse().map((a,i)=>g(4+i*12,14+20*(a-28)/26,on&&a===GR.R)).join('')+[...C].reverse().map((z,i)=>g(40+i*(W-50)/(n-1),8+26*(z-9)/(C.at(-1)-9),on&&z===GR.C)).join('')}
+
 /* ---------- photos, placed by distance ---------- */
 let shots=[],shotNow=null,face=0,imgTok=0;
 const plain=h=>(new DOMParser().parseFromString(h||'','text/html').body.textContent||'').trim();
@@ -734,7 +765,7 @@ function nearest(r,lat,lon,lo=0,hi=r.p.length-1){let b=1e9,k=lo;for(let i=lo;i<=
 const skip=/church interior|interior|plaque|\bmap\b|karte|logo|portrait|museum|insect|flower|\bcoat of arms|diagram|plan\b/i;
 async function wikiPhotos(r){
   const gap=Math.max(700,r.len/40),qs=[];for(let d=0;d<=r.len;d+=gap)qs.push(d);
-  const seen=new Set(),work=async()=>{while(qs.length&&G&&G.r===r){const q=at(r,qs.shift());
+  const seen=new Set(),work=async()=>{while(qs.length&&G&&(G.o||G.r)===r){const q=at(r,qs.shift());
     try{const j=await getJSON('https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=geosearch&ggsnamespace=6&ggslimit=30&ggsradius='+Math.round(clamp(gap*.6,500,2000))+`&ggscoord=${q.lat}%7C${q.lon}&prop=imageinfo%7Ccoordinates&colimit=50&iiprop=url%7Cextmetadata%7Cmime%7Csize&iiurlwidth=1280`);
       for(const p of Object.values(j.query?.pages||{})){const i=p.imageinfo?.[0],c=p.coordinates?.[0];if(!i||!c||seen.has(p.pageid))continue;seen.add(p.pageid);
         const ratio=i.width/i.height;if(i.mime!=='image/jpeg'||i.width<1000||ratio<1.1||ratio>2.6||skip.test(p.title))continue;
@@ -744,8 +775,9 @@ async function wikiPhotos(r){
   await Promise.all([work(),work(),work()]);
 }
 let line=[];
-function tidy(r){ // closest-to-road photo in each 200 m
-  const m=new Map();for(const s of shots){const k=Math.floor(s.d/200),o=m.get(k);if(!o||s.off<o.off)m.set(k,s)}line=[...m.values()].sort((a,b)=>a.d-b.d)}
+function tidy(r){if(G&&(G.o||G.r)!==r)return; // closest-to-road photo in each 200 m
+  const m=new Map();for(const s of shots){const k=Math.floor(s.d/200),o=m.get(k);if(!o||s.off<o.off)m.set(k,s)}line=[...m.values()].sort((a,b)=>a.d-b.d);
+  if(G?.o)line=line.filter(s=>(s.d/STEP-G.tp)*G.dir>=0).map(s=>({...s,d:(G.tk+Math.abs(s.d/STEP-G.tp))*STEP,src:s})).sort((a,b)=>a.d-b.d)}
 // Mapillary: street-level frames facing the riding direction, fetched 500 m at a time
 const street=new Map();
 function streetAhead(r,d){if(!S.map||r.approx)return;
@@ -765,7 +797,7 @@ function photos(d){streetAhead(G.r,d);const c=choose(d);if(!c)return;const[s,a,b
   if(s!==shotNow){shotNow=s;const tok=++imgTok,next=$('i'+(1-face));
     next.onload=()=>{if(tok!==imgTok)return;face=1-face;next.classList.add('show');$('i'+(1-face)).classList.remove('show');next.dataset.a=a;next.dataset.b=b;
       $('photo').style.visibility='visible';capShow(s)};
-    next.onerror=()=>{if(tok!==imgTok)return;if(s.st)street.set(Math.floor(s.d/500),street.get(Math.floor(s.d/500)).filter(x=>x!==s));else{shots=shots.filter(x=>x!==s);tidy(G.r)}shotNow=null};
+    next.onerror=()=>{if(tok!==imgTok)return;if(s.st)street.set(Math.floor(s.d/500),street.get(Math.floor(s.d/500)).filter(x=>x!==s));else{shots=shots.filter(x=>x!==(s.src||s));tidy(G.o||G.r)}shotNow=null};
     next.src=s.url;const k=line.indexOf(s);if(!s.st&&line[k+1])new Image().src=line[k+1].url}
   const im=$('i'+face);im.style.transform=`scale(${1+.22*clamp((d-im.dataset.a)/((im.dataset.b-im.dataset.a)||1),0,1)})`}
 function capShow(s){const c=$('cap');c.textContent='';if(view!=='P'){c.hidden=true;return}c.hidden=false;const sm=document.createElement('small');sm.textContent='צילום: '+s.by;c.append(`ק"מ ${(s.d/1000).toFixed(1)}: ${s.t}`,sm)}
@@ -773,12 +805,12 @@ function capShow(s){const c=$('cap');c.textContent='';if(view!=='P'){c.hidden=tr
 /* ---------- 3D map ---------- */
 let map=null,mapR=null,brg=0,mapFail=false,cb=0;
 // camera of each map view: z zoom, n north up. Kept between rides
-const CAM=Object.assign({S:{z:16,n:true},3:{z:16.8,n:false}},store.get('cam',{}));
+const CAM=Object.assign({S:{z:17,n:true},3:{z:16.8,n:false}},store.get('cam',{}));
 const isMap=()=>view==='3'||view==='S';
 function terr(){try{map.setTerrain(view==='S'?null:{source:'dem',exaggeration:1.15})}catch{}}
 function camNow(){const c=CAM[view]||CAM[3];cb=c.n?0:brg;return{zoom:c.z,pitch:view==='S'?0:75,bearing:cb}}
 function camUI(){$('mc').hidden=!isMap();if(!isMap())return;const n=CAM[view].n;$('mnd').style.transform=`rotate(${n?0:-brg}deg)`;$('mnt').textContent=n?'צפון':'לפי הדרך';$('mn').setAttribute('aria-label',n?'הצפון למעלה. לחץ כדי לכוון לפי הדרך':'מכוון לפי הדרך. לחץ כדי לכוון לצפון')}
-function camSet(z,n){const c=CAM[view];if(!c||!G)return;c.z=clamp(z,10,19.5);c.n=n;clearTimeout(camSet.t);camSet.t=setTimeout(()=>store.set('cam',CAM),500);mt=0;camUI();moveMap(at(G.r,G.d))}
+function camSet(z,n){const c=CAM[view];if(!c||!G)return;c.z=clamp(z,10,19.5);c.n=n;clearTimeout(camSet.t);camSet.t=setTimeout(()=>store.set('cam',CAM),500);mt=0;camUI();if(view==='S')meShow();moveMap(at(G.r,G.d))}
 const tag=(t,a)=>new Promise((ok,no)=>{const e=document.createElement(t);Object.assign(e,a);e.onload=ok;e.onerror=no;document.head.append(e)});
 async function needGL(){if(window.maplibregl)return;const b='https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.';tag('link',{rel:'stylesheet',href:b+'css'}).catch(()=>{});await tag('script',{src:b+'js'})}
 async function map3d(){
@@ -786,7 +818,7 @@ async function map3d(){
   try{await needGL();
     map?.remove();const q=at(r,G.d);brg=bearing(r.p[q.i],r.p[Math.min(r.p.length-1,q.i+8)]);
     map=new maplibregl.Map({container:'map',interactive:false,center:[q.lon,q.lat],...camNow(),maxPitch:80,maxZoom:20,attributionControl:{compact:true},
-     style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:18,attribution:'Esri, Maxar, Earthstar Geographics'},
+     style:{version:8,sources:{sat:{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:160,maxzoom:18,attribution:'Esri, Maxar, Earthstar Geographics'},
        dem:{type:'raster-dem',tiles:['https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png'],encoding:'terrarium',tileSize:256,maxzoom:14,attribution:'Terrain Tiles, OpenStreetMap'},
        rt:{type:'geojson',data:{type:'Feature',properties:{},geometry:{type:'LineString',coordinates:r.p.map(x=>[x[1],x[0]])}}},
        me:{type:'geojson',data:pt(q)}},
@@ -795,7 +827,7 @@ async function map3d(){
        {id:'rt',type:'line',source:'rt',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#ffd21f','line-width':5}},
        {id:'me',type:'circle',source:'me',paint:{'circle-radius':9,'circle-color':'#d7261e','circle-stroke-width':3,'circle-stroke-color':'#fff'}}]}});
     map.on('load',()=>{terr();const c=document.createElement('canvas');c.width=c.height=56;const x=c.getContext('2d');x.beginPath();x.moveTo(28,3);x.lineTo(49,51);x.lineTo(28,40);x.lineTo(7,51);x.closePath();x.fillStyle='#d7261e';x.strokeStyle='#fff';x.lineWidth=5;x.lineJoin='round';x.stroke();x.fill();
-      map.addImage('arrow',x.getImageData(0,0,56,56),{pixelRatio:1.6});map.addLayer({id:'dir',type:'symbol',source:'me',layout:{'icon-image':'arrow','icon-rotate':['get','h'],'icon-rotation-alignment':'map','icon-allow-overlap':true}});map.setLayoutProperty('me','visibility','none')});
+      map.addImage('arrow',x.getImageData(0,0,56,56),{pixelRatio:1.6});map.addLayer({id:'dir',type:'symbol',source:'me',layout:{'icon-image':'arrow','icon-rotate':['get','h'],'icon-rotation-alignment':'map','icon-allow-overlap':true}});map.setLayoutProperty('me','visibility','none');dirV()});
   }catch{mapFail=true;if(isMap())setView('R');flash('המפה לא נטענה. צריך חיבור לאינטרנט.')}
 }
 const pt=q=>({type:'Feature',properties:{h:G?bearing(G.r.p[Math.min(G.r.p.length-2,q.i)],G.r.p[Math.min(G.r.p.length-1,q.i+2)]):0},geometry:{type:'Point',coordinates:[q.lon,q.lat]}});
@@ -900,9 +932,9 @@ async function film(){const l=films(),me=G;if(!l.length){setView('P');flash('א�
 function pace(){if(!yt||!ytOK||Date.now()-vT<(G.v>.3?1000:250))return;vT=Date.now();
   try{const L=yt.getDuration()*(PART[ytId]||1),st=yt.getPlayerState();if(!(L>60)||st===3&&G.v>.3||st===-1&&G.v<.3)return;
     const go=G.run&&!G.done&&G.v>.3&&G.still<.8;if(!go){if(st===1)yt.pauseVideo();return}if(st!==1)yt.playVideo();
-    const want=G.d/G.r.len*(L-8),off=want-yt.getCurrentTime();
+    const R=G.o||G.r,want=(G.o?G.r.oi[Math.min(G.r.oi.length-1,Math.round(G.d/STEP))]*STEP:G.d)/R.len*(L-8),off=want-yt.getCurrentTime();
     if(Math.abs(off)>45){yt.seekTo(want,true);return}
-    const x=clamp(Math.round((G.v*(L-8)/G.r.len+off/40)*10)/10,.25,2);if(Math.abs(x-vRate)>=.1){vRate=x;yt.setPlaybackRate(x)}}catch{}}
+    const x=clamp(Math.round((G.v*(L-8)/R.len+off/40)*10)/10,.25,2);if(Math.abs(x-vRate)>=.1){vRate=x;yt.setPlaybackRate(x)}}catch{}}
 function dropFilm(){try{yt?.destroy()}catch{}yt=null;ytOK=false;ytId=''}
 $('vnext').onclick=()=>{if(films().length<2){$('vmsg').textContent='אין סרטון נוסף למסלול הזה.';return}vi++;fails=0;$('sheet').hidden=true;G.run=true;G.last=performance.now();setView('V')};
 $('vurl').addEventListener('change',e=>{const m=e.target.value.match(/(?:youtu\.be\/|[?&]v=|\/(?:embed|shorts|live)\/)([\w-]{11})/);if(!m){$('vmsg').textContent='זה לא נראה כמו קישור לסרטון ביוטיוב.';return}
@@ -943,6 +975,7 @@ const lampOn=()=>WX.lamp==='on'||WX.lamp==='auto'&&wxSeen();
 // head wind in m/s, minus = from behind. Chosen wind always blows along the road; real wind depends on the riding direction
 function wind(r,d,gust){let w=WX.w/3.6;
   if(WX.live){if(!LV)return 0;const i=clamp(Math.floor(d/STEP),0,r.p.length-2),a=r.p[Math.max(0,i-2)],b=r.p[Math.min(r.p.length-1,i+4)];w=LV.s*Math.cos((LV.dir-bearing(a,b))*rad)}
+  else if(r.dir<0)w=-w; // the wind you set blows from one side, so it is behind you on the way back
   return gust&&w?w*(1+.14*Math.sin(G.t*.55)+.08*Math.sin(G.t*1.4)):w}
 async function wxLive(force){if(!WX.live||!G||!force&&Date.now()-lvT<9e5)return;lvT=Date.now();const tok=++lvTok,q=at(G.r,G.d);if(force)LV=null;
   try{const c=(await getJSON(`https://api.open-meteo.com/v1/forecast?latitude=${q.lat.toFixed(3)}&longitude=${q.lon.toFixed(3)}&current=temperature_2m,is_day,weather_code,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms`)).current;
@@ -991,20 +1024,56 @@ function fxDraw(t){if($('fx').hidden||!G){fxOn=false;return}requestAnimationFram
 // photos stay on this phone only (localStorage), never in the public repository
 const ME=Object.assign({v:'back',img:{}},store.get('me',{}));const MEV=[['back','מאחור'],['side','מהצד'],['front','מקדימה'],['top','ממסוק'],['off','בלי']];
 const meImg=v=>/^data:image\/(webp|png|jpeg);base64,[\w+/=]+$/.test(ME.img[v]||'')?ME.img[v]:'';
-const SK='#d9a077',INK='#17181a';
-function meDraw(v){const c=bike().f,L=(d,s,w,i='')=>`<path d="${d}" stroke="${s}" stroke-width="${w}"${i&&` data-l="${i}"`}/>`,o=(b,x)=>`<svg viewBox="${b}" fill="none" stroke-linecap="round" stroke-linejoin="round">${x}</svg>`;
-  if(v==='side')return o('0 -62 200 178',L('M74 20L88 101',INK,11,'b')+drawBike(bike()).replace(/<g class="lamp".*?<\/g><\/g>/,'').replace(/^<svg[^>]*>|<\/svg>$/g,'')+L('M75 18Q88-14 116-20',c,23)+L('M116-18L126 6 146 24',SK,8)+L('M116-18L123-2',c,11)+L('M74 20L88 101',INK,11,'a')+`<circle cx="131" cy="-36" r="11" fill="${SK}"/><path d="M116-37q2-19 19-18 13 1 13 14z" fill="${c}"/>`);
-  if(v==='top')return o('0 0 100 190',L('M50 22V168',INK,7)+L('M50 50V150',c,5)+L('M26 52Q50 40 74 52',INK,6)+L('M42 122L40 92',INK,13,'a')+L('M58 122L60 92',INK,13,'b')+L('M30 88L27 54M70 88L73 54',SK,8)+`<path d="M24 92Q50 72 76 92L64 136Q50 146 36 136Z" fill="${c}"/><ellipse cx="50" cy="80" rx="14" ry="19" fill="#fff" stroke="${INK}" stroke-width="2"/>`+L('M44 68V92M50 65V95M56 68V92',INK,2));
-  const f=v==='front';return o('0 0 120 210',L('M60 132V200',INK,8)+(f?'':L('M36 86L30 74M84 86L90 74',SK,8))+L('M46 110L44 176',INK,14,'a')+L('M74 110L76 176',INK,14,'b')+`<path d="M34 56Q60 40 86 56L78 112Q60 124 42 112Z" fill="${c}"/>`+(f?L('M36 60L28 92 38 104M84 60L92 92 82 104',SK,8)+L('M32 106H88',INK,6)+`<circle cx="60" cy="112" r="6" fill="#ffd21f" stroke="${INK}" stroke-width="2"/><circle cx="60" cy="32" r="15" fill="${SK}"/><path d="M47 33h26" stroke="${INK}" stroke-width="6"/><path d="M43 27q1-21 17-21t17 21z" fill="${c}"/>`:L('M48 112H72',INK,8)+`<circle cx="60" cy="126" r="5" fill="#e00"/><path d="M43 36Q42 8 60 8t17 28q-17 9-34 0z" fill="#fff" stroke="${INK}" stroke-width="2"/>`+L('M53 14V34M60 12V36M67 14V34',INK,2)))}
+const SK='#c98f66',INK='#1b1c1f',BIB='#25272c';
+const shade=(c,k)=>'#'+[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16);return Math.round(k<0?v*(1+k):v+(255-v)*k).toString(16).padStart(2,'0')}).join('');
+let gid=0;
+// a limb is a dark stroke with a lighter one on the lit side, so it looks round
+const limb=(d,c,w,id='')=>`<g${id&&` data-l="${id}"`}><path d="${d}" stroke="${shade(c,-.28)}" stroke-width="${w}"/><path d="${d}" stroke="${c}" stroke-width="${(w*.72).toFixed(1)}" transform="translate(${(-w*.09).toFixed(1)} 0)"/><path d="${d}" stroke="${shade(c,.24)}" stroke-width="${(w*.22).toFixed(1)}" transform="translate(${(-w*.2).toFixed(1)} 0)"/></g>`;
+function meDraw(v){const J=bike().f,k='g'+(++gid),T3=bike().tire,o=(b,x)=>`<svg viewBox="${b}" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="${k}j" x1="0" x2="1" y1="0" y2=".25"><stop offset="0" stop-color="${shade(J,-.12)}"/><stop offset=".3" stop-color="${shade(J,.2)}"/><stop offset=".62" stop-color="${J}"/><stop offset="1" stop-color="${shade(J,-.45)}"/></linearGradient><linearGradient id="${k}b" x1="0" x2="1"><stop offset="0" stop-color="#141518"/><stop offset=".35" stop-color="#4a4d55"/><stop offset="1" stop-color="#0e0f11"/></linearGradient><radialGradient id="${k}h" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#e4e6ea"/><stop offset="1" stop-color="#8d929b"/></radialGradient><radialGradient id="${k}s" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs>${x}</svg>`,
+  P=(d,fill,x='')=>`<path d="${d}" fill="${fill}" ${x}/>`,L=(d,c,w,x='')=>`<path d="${d}" stroke="${c}" stroke-width="${w}" ${x}/>`,jer=`url(#${k}j)`,bib=`url(#${k}b)`,hel=`url(#${k}h)`,JD=shade(J,-.5);
+  if(v==='side'){const leg=i=>limb('M74 20L88 60',BIB,15,'t'+i)+limb('M88 60L88 96',SK,9,'c'+i)+limb('M88 92L88 97','#f4f4f2',8.5,'k'+i)+`<g data-l="s${i}"><path d="M-8 1Q-9-5-3-6L5-3Q13-1 14 3L-7 4Z" fill="#fafafa" stroke="${INK}" stroke-width="1.4"/></g>`;
+    return o('0 -64 200 180',leg('b')+drawBike(bike()).replace(/<g class="lamp".*?<\/g><\/g>/,'').replace(/^<svg[^>]*>|<\/svg>$/g,'')
+      +limb('M113-17L122 4 143 23',shade(SK,-.2),7)
+      +P('M64 24Q61 9 73-4Q88-22 108-28Q121-31 125-22Q126-13 116-7Q101 0 93 12Q89 24 82 29Q70 32 64 24Z',jer)+P('M63 25Q61 12 69 3L93 13Q90 25 82 30Q70 33 63 25Z',bib)+L('M71-1Q88-19 108-26','#fff',1.6,'opacity=".55"')+L('M79 3Q86-4 95-4',JD,1.4,'opacity=".7"')
+      +leg('a')+limb('M116-18L121-6',J,12)+limb('M121-6L126 5 146 23',SK,7.5)+`<circle cx="147" cy="24" r="4.6" fill="${INK}"/>`
+      +limb('M118-24L125-31',SK,9)+P('M120-41Q121-29 131-26Q139-26 140-32L143-35 141-38 141-45Z',SK)+L('M131-39L142-38',INK,4.6)+P('M112-38Q113-55 130-56Q146-55 147-42Q140-39 131-42Q121-38 112-38Z',hel,`stroke="${INK}" stroke-width="1.2"`)+L('M119-45Q129-52 140-48M118-41Q126-46 134-45',INK,1.8,'opacity=".75"')+L('M121-39L128-28',INK,1.4))}
+  if(v==='top'){const leg=(i,x,q)=>limb(`M${60+x*.55} 158L${60+x} 126`,BIB,15,'t'+i)+`<g data-l="s${i}"><path d="M${56.5+x} 104q3.5-7 7 0l.6 13q-4 4-8.2 0z" fill="#fafafa" stroke="${INK}" stroke-width="1.2"/></g>`,wh=(y)=>`<rect x="${60-T3*.8-1}" y="${y}" width="${T3*1.6+2}" height="64" rx="${T3*.8+1}" fill="#131416"/><rect x="${59.2-T3*.2}" y="${y+4}" width="1.6" height="56" rx=".8" fill="#6d7076"/>`;
+    return o('0 0 120 240',`<ellipse cx="70" cy="126" rx="46" ry="104" fill="url(#${k}s)"/>`+wh(8)+wh(166)+L('M60 60V170',shade(J,-.3),6)+L('M59 60V170',shade(J,.25),1.8)+L('M37 74Q33 56 42 53Q60 49 78 53Q87 56 83 74',INK,5.4)+L('M44 52Q60 48.500 76 52','#5a5d64',1.3)
+      +leg('a',-13)+leg('b',13)
+      +limb('M37 60L31 86 40 104',SK,8.5)+limb('M83 60L89 86 80 104',SK,8.5)+limb('M35 94L42 107',J,13)+limb('M85 94L78 107',J,13)+`<rect x="32" y="53" width="10" height="13" rx="4.5" fill="${INK}"/><rect x="78" y="53" width="10" height="13" rx="4.5" fill="${INK}"/>`
+      +P('M46 160Q42 182 52 187Q60 190 68 187Q78 182 74 160Z',bib)+P('M37 110Q38 98 50 95Q60 92 70 95Q82 98 83 110Q82 130 76 146Q75 160 74 166Q60 173 46 166Q45 160 44 146Q38 130 37 110Z',jer)
+      +L('M60 104V166',JD,1.3,'opacity=".45"')+L('M48 151Q60 156 72 151M54 153V167M66 153V167',JD,1.3,'opacity=".65"')+P('M39 118Q60 127 81 118L79.500 126Q60 135 40.500 126Z','#fff','opacity=".88"')
+      +`<ellipse cx="60" cy="96" rx="8" ry="7" fill="${shade(SK,-.15)}"/><ellipse cx="61.500" cy="89" rx="14" ry="19" fill="#000" opacity=".25"/><path d="M60 64Q73 65 73.500 82Q74 98 66 104Q60 107 54 104Q46 98 46.500 82Q47 65 60 64Z" fill="${hel}" stroke="${INK}" stroke-width="1"/>`+L('M53.500 71Q51 84 54 98M60 69V101M66.500 71Q69 84 66 98',INK,2.5,'opacity=".82"')+L('M56.700 73Q56 84 57 95',J,1.8))}
+  const f=v==='front',leg=(i,q)=>{const x=60+q*11;return limb(`M${x} 112L${x+q*4} 146`,BIB,16,'t'+i)+limb(`M${x+q*4} 146L${x} 176`,SK,10.5,'c'+i)+limb(`M${x} 170L${x} 177`,'#f4f4f2',9.5,'k'+i)+`<g data-l="s${i}"><path d="${f?'M-6 6Q-7-5 0-6Q7-5 6 6Q0 10-6 6Z':'M-5 5L-5-5Q0-8 5-5L5 5Q0 8-5 5Z'}" fill="#fafafa" stroke="${INK}" stroke-width="1.3"/><path d="M-9 7H9" stroke="${INK}" stroke-width="3"/></g>`},
+    W=`<rect x="${60-T3*.9-1.5}" y="134" width="${T3*1.8+3}" height="76" rx="${T3*.9+1.5}" fill="#131416"/><rect x="${57.5-T3*.4}" y="140" width="1.7" height="64" rx=".8" fill="#777b82"/>`,
+    base=`<ellipse cx="62" cy="209" rx="34" ry="7" fill="url(#${k}s)"/>`;
+  const helm=`<path d="M41 38Q40 9 60 8Q80 9 79 38Q74 45 60 45Q46 45 41 38Z" fill="${hel}" stroke="${INK}" stroke-width="1.100"/>`;
+  if(f)return o('0 0 120 216',base+W+L('M53 128L52 170M67 128L68 170',shade(J,-.15),4.5)+leg('a',-1)+leg('b',1)
+      +P('M34 62Q40 50 60 49Q80 50 86 62Q88 84 80 108Q60 120 40 108Q32 84 34 62Z',jer)+L('M60 53V112',JD,1.3,'opacity=".6"')+P('M36.500 82Q60 91 83.500 82L82 92Q60 101 38 92Z','#fff','opacity=".88"')
+      +limb('M37 64L30 82',J,13)+limb('M83 64L90 82',J,13)+limb('M30 82L27 96 33 110',SK,8.5)+limb('M90 82L93 96 87 110',SK,8.5)
+      +L('M35 113Q60 107 85 113M35 113Q28 122 33 134M85 113Q92 122 87 134',INK,5)+`<rect x="28" y="104" width="11" height="14" rx="5" fill="${INK}"/><rect x="81" y="104" width="11" height="14" rx="5" fill="${INK}"/><circle cx="60" cy="119" r="5.500" fill="#fff8d0" stroke="${INK}" stroke-width="2"/>`
+      +limb('M60 44V54',SK,13)+P('M46 32Q46 52 60 54Q74 52 74 32Z',SK)+P('M46 32Q46 52 60 54Q52 48 51 32Z',shade(SK,.18))+P('M45 33Q60 29 75 33Q75 42 67 42Q62 42 60 38Q58 42 53 42Q45 42 45 33Z',INK)+L('M49 35Q53 33.500 57 35','#8fb4d8',1.6)+L('M56 48.500Q60 50 64 48.500',shade(SK,-.4),1.5)
+      +`<path d="M42 32Q41 8 60 7Q79 8 78 32Q60 25 42 32Z" fill="${hel}" stroke="${INK}" stroke-width="1.100"/>`+L('M52 13Q49 20 49 26M60 11V24M68 13Q71 20 71 26',INK,2.6,'opacity=".8"'));
+  return o('0 0 120 216',base+W+leg('a',-1)+leg('b',1)
+      +limb('M36 66L27 82 31 98',SK,8.500)+limb('M84 66L93 82 89 98',SK,8.500)+limb('M39 61L31 78',J,13.5)+limb('M81 61L89 78',J,13.5)
+      +P('M42 104Q36 122 44 131Q53 135 60 128Q67 135 76 131Q84 122 78 104Z',bib)+L('M60 110V128','#000',1.5,'opacity=".6"')+P('M54 124Q60 121 66 124L64 133Q60 135 56 133Z',INK)
+      +P('M35 62Q42 50 60 49Q78 50 85 62Q86 84 79 109Q60 117 41 109Q34 84 35 62Z',jer)+L('M60 56V110',JD,1.3,'opacity=".4"')+L('M43 94Q60 100 77 94M54 97V111M66 97V111',JD,1.4,'opacity=".7"')+P('M36 72Q60 81 84 72L83.500 82Q60 91 36.500 82Z','#fff','opacity=".88"')
+      +`<circle cx="60" cy="139" r="3.600" fill="#ff2a1f"/><circle cx="60" cy="139" r="7" fill="#ff2a1f" opacity=".28"/>`+limb('M60 42V52',SK,13)+helm+L('M51 14Q47 25 50 38M60 11V40M69 14Q73 25 70 38',INK,2.800,'opacity=".8"')+L('M47 42Q60 47 73 42',J,2.4))}
 const mePic=v=>meImg(v)?`<img src="${meImg(v)}" alt="">`:meDraw(v);
 const meV=()=>view==='S'?'top':ME.v;let meA=0,meNow='';
 function mePos(){const e=$('me');if(e.hidden)return;const h=e.offsetHeight;if(isMap())e.style.top=view==='S'?`calc(50% - ${h/2}px)`:`calc(50% - ${h-14}px)`;else e.style.top=Math.max(0,$('dash').getBoundingClientRect().top-h-6)+'px'}
 function meShow(){txt('meb',ME.v==='off'?'אני: מוסתר':'אני: '+MEV.find(x=>x[0]===ME.v)[1]);const e=$('me'),on=!!G&&view!=='V'&&ME.v!=='off',v=meV();e.hidden=!on;$('rb').hidden=on;if(!on)return;
-  const k=v+bike().id+(meImg(v)?1:0);if(k!==meNow){meNow=k;e.innerHTML=mePic(v)}e.className=v==='top'?'t':'';e.style.height=view==='S'?'min(20vh,150px)':isMap()?'min(26vh,220px)':'';mePos()}
-function legs(e,v,a){const A=e.querySelector('[data-l=a]'),B=e.querySelector('[data-l=b]');if(!A)return;const s=Math.sin(a),k=(el,t)=>{
-    if(v==='side'){const hx=74,hy=20,fx=88+15*Math.cos(t),fy=84+15*Math.sin(t),dx=fx-hx,dy=fy-hy,d=Math.hypot(dx,dy),q=Math.sqrt(Math.max(0,43*43-d*d/4));el.setAttribute('d',`M${hx} ${hy}L${(hx+dx/2+dy/d*q).toFixed(1)} ${(hy+dy/2-dx/d*q).toFixed(1)} ${fx.toFixed(1)} ${fy.toFixed(1)}`)}};
-  if(v==='side'){k(A,a);k(B,a+Math.PI)}else if(v==='top'){A.setAttribute('d',`M42 122L40 ${(98-10*s).toFixed(1)}`);B.setAttribute('d',`M58 122L60 ${(98+10*s).toFixed(1)}`)}
-  else{A.setAttribute('d',`M46 110L42 ${(140-8*s).toFixed(1)} 47 ${(174-12*s).toFixed(1)}`);B.setAttribute('d',`M74 110L78 ${(140+8*s).toFixed(1)} 73 ${(174+12*s).toFixed(1)}`)}}
+  const k=v+bike().id+(meImg(v)?1:0);if(k!==meNow){meNow=k;e.innerHTML=mePic(v)}e.className=v==='top'?'t':'';e.style.height=view==='S'?`min(24vh,${Math.round(clamp(84+(CAM.S.z-16)*22,48,150))}px)`:isMap()?'min(26vh,220px)':'';mePos();dirV()}
+// the red arrow is only for riding without the figure
+function dirV(){try{map?.setLayoutProperty('dir','visibility',$('me').hidden?'visible':'none')}catch{}}
+const setL=(e,id,d)=>{const g=e.querySelector(`[data-l=${id}]`);if(g)for(const p of g.children)p.setAttribute('d',d)},movL=(e,id,t)=>e.querySelector(`[data-l=${id}]`)?.setAttribute('transform',t);
+// a: crank angle. t thigh, c calf, k sock, s shoe
+function legs(e,v,a){if(!e.querySelector('[data-l=ta]'))return;const F=n=>n.toFixed(1);
+  for(const[i,t,q]of[['a',a,-1],['b',a+Math.PI,1]]){const s=Math.sin(t);
+    if(v==='side'){const hx=75,hy=19,fx=88+15*Math.cos(t),fy=82+15*Math.sin(t),dx=fx-hx,dy=fy-hy,d=Math.hypot(dx,dy),h=Math.sqrt(Math.max(0,42*42-d*d/4)),kx=hx+dx/2+dy/d*h,ky=hy+dy/2-dx/d*h,m=u=>F(kx+(fx-kx)*u)+' '+F(ky+(fy-ky)*u);
+      setL(e,'t'+i,`M${hx} ${hy}L${F(kx)} ${F(ky)}`);setL(e,'c'+i,`M${m(.06)}L${m(.92)}`);setL(e,'k'+i,`M${m(.78)}L${m(.92)}`);movL(e,'s'+i,`translate(${F(fx)} ${F(fy+1)}) rotate(${F(8+10*s)})`)}
+    else if(v==='top'){const y=130-9*s,x=60+q*14;setL(e,'t'+i,`M${60+q*7} 160L${x} ${F(y)}`);movL(e,'s'+i,`translate(0 ${F(-10*Math.cos(t))})`)}
+    else{const x=60+q*11,ky=145-9*s,fy=178+13*s,kx=x+q*(4-1.5*s);setL(e,'t'+i,`M${x} 112L${F(kx)} ${F(ky)}`);setL(e,'c'+i,`M${F(kx)} ${F(ky)}L${x} ${F(fy-5)}`);setL(e,'k'+i,`M${x} ${F(fy-12)}L${x} ${F(fy-5)}`);movL(e,'s'+i,`translate(${x} ${F(fy)})`)}}}
 function meTick(dt,moving,x,q){const e=$('me');if(e.hidden)return;const p=e.firstElementChild;if(!p)return;if(moving&&x.p>5)meA=(meA+(x.c??80)/60*2*Math.PI*dt)%(2*Math.PI);const v=meV();legs(e,v,meA);
   if(p.tagName==='svg'&&v==='side'){p.querySelector('.cr')?.setAttribute('transform',`rotate(${meA/rad} 88 84)`)}
   const h=view==='S'?bearing(G.r.p[Math.min(G.r.p.length-2,q.i)],G.r.p[Math.min(G.r.p.length-1,q.i+2)])-cb:0,sway=moving&&!calm.matches?Math.sin(meA)*(v==='side'?.6:1.6):0;
@@ -1027,10 +1096,10 @@ let O=null,om=null,omk=null,osat=false;
 const oMsg=(t,bad)=>{$('ogps').hidden=!t;txt('ogps',t);$('ogps').className=bad?'bad':''};
 $('gin').onclick=()=>$('rsec').scrollIntoView({behavior:'smooth'});
 $('gout').onclick=()=>{if(!navigator.geolocation){alert('הדפדפן הזה לא תומך ב-GPS.');return}
-  O={t0:Date.now(),t:0,d:0,up:0,kj:0,v:0,rec:[],trk:[],last:null,alt:null,ref:null,run:true,done:false,km:0,fix:0,wt:0};$('home').hidden=true;$('oend').hidden=true;$('out').hidden=false;oUI();oMsg('מחפש GPS. צא למקום פתוח. חבר את הטלפון לכידון והשאר את המסך דולק.');awake();oMap();
+  O={t0:Date.now(),t:0,d:0,up:0,kj:0,v:0,rec:[],trk:[],last:null,alt:null,ref:null,run:true,done:false,km:0,fix:0,wt:0};$('home').hidden=true;$('oend').hidden=true;$('out').hidden=false;grZero();if(Date.now()-live.hT<8000){$('ohb').className='on';$('ohb').textContent='דופק מחובר'}oUI();oMsg('מחפש GPS. צא למקום פתוח. חבר את הטלפון לכידון והשאר את המסך דולק.');awake();oMap();
   O.w=navigator.geolocation.watchPosition(oPos,e=>oMsg(e.code===1?'אין הרשאת מיקום. בכרום: המנעול ליד הכתובת, הרשאות, מיקום, אישור.':'אין קליטת GPS כרגע.',true),{enableHighAccuracy:true,maximumAge:0,timeout:30000});O.i=setInterval(oUI,1000)};
 async function oMap(){const me=O;try{await needGL()}catch{return}if(O!==me||me.done)return;const ras=(u,m,a)=>({type:'raster',tiles:[u],tileSize:256,maxzoom:m,attribution:a});
-  om=new maplibregl.Map({container:'omap',center:O.last?[O.last.lon,O.last.lat]:[34.95,29.55],zoom:O.last?16.5:11,maxZoom:19,attributionControl:{compact:true},dragRotate:false,style:{version:8,sources:{osm:ras('https://tile.openstreetmap.org/{z}/{x}/{y}.png',19,'© OpenStreetMap'),sat:ras('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',18,'Esri, Maxar, Earthstar Geographics'),tr:{type:'geojson',data:oLine()}},
+  om=new maplibregl.Map({container:'omap',center:O.last?[O.last.lon,O.last.lat]:[34.95,29.55],zoom:O.last?16.5:11,maxZoom:19,attributionControl:{compact:true},dragRotate:false,style:{version:8,sources:{osm:ras('https://tile.openstreetmap.org/{z}/{x}/{y}.png',19,'© OpenStreetMap'),sat:{...ras('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',18,'Esri, Maxar, Earthstar Geographics'),tileSize:160},tr:{type:'geojson',data:oLine()}},
     layers:[{id:'osm',type:'raster',source:'osm'},{id:'sat',type:'raster',source:'sat',layout:{visibility:osat?'visible':'none'}},{id:'tr',type:'line',source:'tr',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#d7261e','line-width':6}}]}});
   const e=document.createElement('div');e.className='ome';e.innerHTML=mePic('top');omk=new maplibregl.Marker({element:e,rotationAlignment:'map'});if(O.last)omk.setLngLat([O.last.lon,O.last.lat]).addTo(om)}
 const oLine=()=>({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:O.trk.map(p=>[p[1],p[0]])}});
@@ -1047,13 +1116,17 @@ function oPos(p){const o=O;if(!o||o.done)return;const c=p.coords,cur={lat:c.lati
   if(o.alt!==null){if(o.alt>o.ref+3){climb=o.alt-o.ref;o.up+=climb;o.ref=o.alt}else if(o.alt<o.ref-3){o.ref=o.alt;o.dn=o.d}}
   const B=bike(),M=S.kg+B.kg,v=m/dt;if(!(o.dn&&o.d-o.dn<150))o.kj+=(M*9.81*B.crr+.6*B.cda*v*v)*m/970;o.kj+=M*9.81*climb/970;
   const z=o.trk.at(-1);if(hav(z,[cur.lat,cur.lon])>=8)o.trk.push([cur.lat,cur.lon,o.alt]);
-  const s=Math.round((Date.now()-o.t0)/1000),h=Date.now()-live.hT<8000?live.h:0;if(s-(o.rec.at(-1)?.[0]??-9)>=2){o.rec.push([s,+o.d.toFixed(1),0,h||0,-1,o.alt===null?null:+o.alt.toFixed(1),+cur.lat.toFixed(6),+cur.lon.toFixed(6),+(o.v*3.6).toFixed(1)]);if(o.rec.length%15===0)store.set('draft',oPack())}
+  const s=Math.round((Date.now()-o.t0)/1000),h=Date.now()-live.hT<8000?live.h:0;if(s-(o.rec.at(-1)?.[0]??-9)>=2){o.rec.push([s,+o.d.toFixed(1),0,h||0,Date.now()-live.cT<4000&&live.c!==null?live.c:-1,o.alt===null?null:+o.alt.toFixed(1),+cur.lat.toFixed(6),+cur.lon.toFixed(6),+(o.v*3.6).toFixed(1)]);if(o.rec.length%15===0)store.set('draft',oPack())}
   if(Math.floor(o.d/1000)>o.km){o.km=Math.floor(o.d/1000);speak(`${o.km===1?'קילומטר אחד':o.km+' קילומטר'}. מהירות ממוצעת ${Math.round(o.d/o.t*3.6)}`)}
   oMove(cur,bearing([a.lat,a.lon],[cur.lat,cur.lon]))}
 function oMove(c,h){if(!om||!omk)return;try{omk.setLngLat([c.lon,c.lat]);if(!omk._map)omk.addTo(om);if(h!==null)omk.setRotation(h);om.easeTo({center:[c.lon,c.lat],zoom:Math.max(15,om.getZoom()),duration:700});om.getSource('tr')?.setData(oLine())}catch{}}
 function oUI(){const o=O;if(!o||o.done)return;if(o.last&&o.run&&Date.now()-o.fix>12000){o.v=0;oMsg('אין קליטת GPS כרגע.',true)}
-  txt('o-v',(o.v*3.6).toFixed(1));txt('o-d',(o.d/1000).toFixed(2));txt('o-t',clock(o.t));txt('o-h',Date.now()-live.hT<8000?live.h:'--');txt('o-a',o.t>5?(o.d/o.t*3.6).toFixed(1):'0');txt('o-u',Math.round(o.up))}
+  txt('o-v',(o.v*3.6).toFixed(1));txt('o-d',(o.d/1000).toFixed(2));txt('o-t',clock(o.t));txt('o-h',Date.now()-live.hT<8000?live.h:'--');txt('o-a',o.t>5?(o.d/o.t*3.6).toFixed(1):'0');txt('o-u',Math.round(o.up));
+  const c=Date.now()-live.cT<4000?live.c:null;gear(o.run?o.v:0,c,o.v>1);txt('o-c',c??'--');txt('o-g',GR.C?`${GR.R}×${GR.C}`:'--');txt('o-k',Math.round(kcal(o.kj)))}
 const oPack=()=>({name:'רכיבת חוץ',out:1,t0:O.t0,t:O.t,d:O.d,up:O.up,kj:O.kj,rec:O.rec});
+const oHr=async d=>{const c=await(await(await d.gatt.connect()).getPrimaryService(0x180d)).getCharacteristic(0x2a37);c.addEventListener('characteristicvaluechanged',hrData);await c.startNotifications();$('ohb').className='on';$('ohb').textContent='דופק מחובר';cm('חיישן הדופק מחובר.')};
+$('ocb').onclick=()=>pick($('ocb'),{filters:[{services:[0x1816]}]},async d=>{const c=await(await(await d.gatt.connect()).getPrimaryService(0x1816)).getCharacteristic(0x2a5b);c.addEventListener('characteristicvaluechanged',cscData());await c.startNotifications();$('ocb').className='on';$('ocb').textContent='קדנס מחובר';cm('חיישן הקדנס מחובר. ההילוך יופיע כשתדווש.')},'חבר חיישן קדנס');
+$('ohb').onclick=()=>pick($('ohb'),{filters:[{services:[0x180d]}]},oHr,'חבר דופק');
 $('ops').onclick=()=>{O.run=!O.run;O.v=0;O.last=null;txt('ops',O.run?'הפסקה':'המשך');oMsg(O.run?'':'הרכיבה בהפסקה');oUI()};
 $('ofn').onclick=()=>{const o=O;if(!o.arm&&o.d>100){o.arm=1;txt('ofn','בטוח? לחץ שוב');setTimeout(()=>{o.arm=0;if(O===o&&!o.done)txt('ofn','סיים')},4000);return}
   o.done=true;navigator.geolocation.clearWatch(o.w);clearInterval(o.i);lock?.release?.().catch?.(()=>{});txt('ofn','סיים');txt('ops','הפסקה');const a=oPack(),ok=o.d>=50&&o.rec.length>1;let t=ok?'כל הכבוד! סיכום רכיבת החוץ':'הרכיבה קצרה מדי, ולכן לא נשמרה';if(ok&&!saveRide(a))t='סיכום הרכיבה (לא נשמר בטלפון, הורד את הקובץ)';hist();
@@ -1075,7 +1148,18 @@ const accel=(v,p,g,m,b,w=0)=>{const a=Math.atan(g/100);return(p*.97/Math.max(v,1
 const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,z=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${z}`:`${m}:${z}`};
 const txt=(i,v)=>{const e=$(i);if(e.textContent!==String(v))e.textContent=v};
 function flash(t,ms=5000){$('warn').textContent=t;$('warn').hidden=false;clearTimeout(flash.t);flash.t=setTimeout(()=>$('warn').hidden=true,ms)}
-function setView(v){view=v;$('ride').classList.toggle('v',v==='V');$('ride').classList.toggle('m',isMap());for(const k of 'VP3SR')$('v'+k).className=k===v?'on':'';$('photo').hidden=v!=='P';$('map').hidden=!isMap();camUI();$('vid').hidden=v!=='V';fxKey='';fxGo();meShow();if(v==='V')film();else try{yt?.pauseVideo?.()}catch{}box();$('cap').hidden=v!=='P'||!$('cap').textContent;if(isMap()){if(mapFail)mapFail=false,mapR=null;map3d();map?.resize();terr();mt=0;if(map&&mapR===G.r)moveMap(at(G.r,G.d));if(v==='S'&&G.r.approx)flash('הכביש המדויק לא נטען, ולכן המיקום על המפה משוער.')}}
+// Turn round anywhere: what was ridden stays as it is, and the rest of the road is laid out in the new direction.
+// oi: for every 20 m step, which step of the original road it is
+function turn(){if(!G||G.done||!G.run)return;const old=G.r,o=G.o||old,oi=old.oi||o.p.map((_,i)=>i),k=clamp(Math.round(G.d/STEP),0,old.p.length-1),pos=oi[k],dir=-G.dir,rest=[];
+  for(let i=pos+dir;i>=0&&i<o.p.length;i+=dir)rest.push(i);
+  if(rest.length<3){flash(dir<0?'אתה עוד ממש בהתחלה, אין לאן לחזור.':'אתה כבר בסוף המסלול.');return}
+  const r={name:o.name,key:o.key,approx:o.approx,o,dir,oi:[...oi.slice(0,k+1),...rest],p:[...old.p.slice(0,k+1),...rest.map(i=>o.p[i])],e:[...old.e.slice(0,k+1),...rest.map(i=>o.e[i])],g:[...old.g.slice(0,k+1),...rest.map(i=>dir*o.g[i])]};
+  r.len=(r.p.length-1)*STEP;r.up=0;for(let i=1;i<r.e.length;i++)r.up+=Math.max(0,r.e[i]-r.e[i-1]);
+  G.o=o;G.dir=dir;G.r=r;G.tk=k;G.tp=pos;G.d=Math.min(G.d,r.len);G.pd=G.d;G.v=Math.min(G.v,2.5);if(mapR===old)mapR=r;brg=(brg+180)%360;street.clear();shotNow=null;tidy(o);mt=0;
+  $('tb').textContent=dir<0?'המשך קדימה':'פנה חזרה';const left=((r.len-G.d)/1000).toFixed(1);
+  if(view==='V'&&dir<0)setView('3');flash(dir<0?`פנית חזרה. עוד ${left} ק"מ עד ההתחלה.`:`חזרת לכיוון המקורי. עוד ${left} ק"מ עד הסוף.`,4000);speak(dir<0?'פנית חזרה':'ממשיכים קדימה')}
+$('tb').onclick=turn;
+function setView(v){if(v==='V'&&G?.dir<0){flash('הסרט מצולם רק בכיוון המקורי, ולכן בדרך חזרה אין סרט.');v='3'}view=v;$('ride').classList.toggle('v',v==='V');$('ride').classList.toggle('m',isMap());for(const k of 'VP3SR')$('v'+k).className=k===v?'on':'';$('photo').hidden=v!=='P';$('map').hidden=!isMap();camUI();$('vid').hidden=v!=='V';fxKey='';fxGo();meShow();if(v==='V')film();else try{yt?.pauseVideo?.()}catch{}box();$('cap').hidden=v!=='P'||!$('cap').textContent;if(isMap()){if(mapFail)mapFail=false,mapR=null;map3d();map?.resize();terr();mt=0;if(map&&mapR===G.r)moveMap(at(G.r,G.d));if(v==='S'&&G.r.approx)flash('הכביש המדויק לא נטען, ולכן המיקום על המפה משוער.')}}
 // the film never sits under the numbers: it gets the free part of the screen
 function box(){const e=$('vid'),w=innerWidth,h=innerHeight;if(view!=='V')return;if(w>h){e.style.cssText=`inset:0 auto 0 0;width:${$('hud').getBoundingClientRect().left}px;height:100%`}
   else{const t=$('bar').parentElement.getBoundingClientRect().bottom,b=$('dash').getBoundingClientRect().top;e.style.cssText=`inset:${t}px 0 auto 0;width:100%;height:${Math.max(200,b-t)}px`}}
@@ -1085,13 +1169,13 @@ const awake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(G&&!G.done||O&&!O.done))awake()});
 function start(r){
   r.key??=r.name;
-  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,ku:0,kw:0,cg:[0,0],rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:false,still:0,dw:150,erg:0,hrs:0,bike:bike(),wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
+  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,ku:0,kw:0,cg:[0,0],rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:false,still:0,dw:150,erg:0,hrs:0,bike:bike(),o:null,dir:1,wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
   {const h=okImg(BK.img[G.bike.id]);$('rb').className='pic '+(h?'ph':'dr');$('rb').innerHTML=bikePic(G.bike);G.wh=[...$('rb').querySelectorAll('.wh')];G.cr=$('rb').querySelector('.cr')}
-  shots=[];line=[];street.clear();shotNow=null;imgTok++;face=0;mapR=null;brg=0;for(const i of ['i0','i1']){$(i).classList.remove('show');$(i).removeAttribute('src')}
+  grZero();grDraw();$('tb').textContent='פנה חזרה';shots=[];line=[];street.clear();shotNow=null;imgTok++;face=0;mapR=null;brg=0;for(const i of ['i0','i1']){$(i).classList.remove('show');$(i).removeAttribute('src')}
   $('photo').style.visibility='hidden';$('cap').textContent='';$('cap').hidden=true;$('sheet').hidden=true;$('warn').hidden=true;$('ride').hidden=false;$('home').hidden=true;
   $('demo').hidden=!G.demo||!!WO;$('dw').textContent=G.dw;wStart();ergUI();vi=0;fails=0;dropFilm();setView(wxSeen()&&!WX.live?(r.approx?'R':'3'):Object.keys(ME.img).length&&ME.v!=='off'&&!r.approx?(ME.v==='top'?'S':'3'):films().length?'V':'P');awake();wxLive(true);wxShow();
   if(r.approx)flash('הכביש המדויק לא נטען משירות המפות: פרופיל הגובה משוער ואין תמונות.',7000);
-  else{const me=r;wikiPhotos(r).then(()=>{if(G?.r===me&&!line.length&&!S.map)flash('לא נמצאו תמונות לאורך המסלול הזה. נסה לוויין או תלת-ממד.')})}
+  else{const me=r;wikiPhotos(r).then(()=>{if(G&&(G.o||G.r)===me&&!line.length&&!S.map)flash('לא נמצאו תמונות לאורך המסלול הזה. נסה לוויין או תלת-ממד.')})}
 }
 const fresh=()=>{const n=Date.now();
   if(G.demo&&!T.ok){const s=G.t,p=G.v>.2||G.run?Math.max(0,G.dw+8*Math.sin(s/3)+5*Math.sin(s*1.7)):0;return{p,c:Math.round(82+4*Math.sin(s/7)),h:Math.round(clamp(95+G.dw*.28+Math.min(s,240)*.05,70,185))}}
@@ -1110,11 +1194,12 @@ function tick(){
     if(G.rec.length%30===0&&!G.demo)store.set('draft',pack())}}
   if(G.cr&&moving){G.wa=(G.wa+Math.min(G.v*170*dt,24))%360;G.ca=(G.ca+(x.p>5?(x.c??80):0)*6*dt)%360;for(const w of G.wh)w.style.transform=`rotate(${G.wa}deg)`;G.cr.setAttribute('transform',`rotate(${G.ca} 88 84)`)}
   const q=at(G.r,G.d);const wg=WX.via==='g'&&moving?.6*B.cda*((G.v+W)*Math.abs(G.v+W)-G.v*G.v)/(m*9.81)*100:0;control(clamp(q.g*(q.g>0?S.diff:S.diff/2)/100+wg,-10,20),G.erg,WX.via==='g'||!moving?0:W);wxTick();meTick(dt,moving,x,q);
+  if(G.demo)gear(G.v,82,x.p>5,true);else gear(Date.now()-live.wT<3000?live.ws:0,x.c,x.p>=10);grDraw();
   txt('n-v',(G.v*3.6).toFixed(1));txt('n-p',Math.round(x.p));txt('n-h',x.h||'--');txt('n-c',x.c??'--');txt('n-g',(Math.round(q.g*10)/10||0).toFixed(1)+'%');$('grb').style.background=col(q.g);
   txt('n-d',(G.d/1000).toFixed(G.d>=1e4?1:2));txt('n-dt',`מ-${(G.r.len/1000).toFixed(1)} ק"מ`);txt('n-t',clock(G.t));$('n-t').style.fontSize=G.t>=3600?'min(17px,4.4vw)':'';$('n-t').style.lineHeight=G.t>=3600?'1.6':'';txt('n-a',Math.round(G.up));G.kw+=((moving?x.p:0)-G.kw)*Math.min(1,dt/5);txt('n-k',Math.round(kcal(G.kj)));txt('n-kr',Math.round(kcal(G.kw*3.6)/10)*10);
   if(S.hr&&x.h>S.hr){G.hrs+=dt;if(G.hrs>3&&Date.now()-(G.hv||0)>30000){G.hv=Date.now();speak(`הדופק ${x.h}, מעל הגבול שקבעת. הורד קצב`,true)}if(G.hrs>3)flash(`דופק ${x.h}, מעל הגבול שקבעת. הורד קצב.`,2500)}else G.hrs=0;
   profile(G.d);if(view==='V')pace();if(view==='P'){photos(G.d)}if(isMap()&&map)moveMap(q);if(!isMap()&&(view==='R'||$('photo').style.visibility==='hidden'))road(G.d,q.g);
-  if(G.d>=G.r.len){if(G.wo){G.base+=G.d;G.d=G.pd=0;shotNow=null;flash('סוף המסלול. מתחילים אותו שוב, האימון ממשיך.')}else finish()}
+  if(G.d>=G.r.len){if(G.wo){G.base+=G.d;G.d=G.pd=0;shotNow=null;if(G.o){const o=G.o;if(mapR===G.r)mapR=o;G.r=o;G.o=null;G.dir=1;street.clear();tidy(o);$('tb').textContent='פנה חזרה'}flash('סוף המסלול. מתחילים אותו שוב, האימון ממשיך.')}else finish()}
 }
 setInterval(tick,50);
 $('dm').onclick=()=>$('dw').textContent=G.dw=Math.max(0,G.dw-20);$('dp').onclick=()=>$('dw').textContent=G.dw=Math.min(500,G.dw+20);
@@ -1125,7 +1210,7 @@ $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():docu
 // food calories: pedalling work (kJ) / 24% body efficiency / 4.184. Hills, headwind and intervals are already in the watts
 const kcal=kj=>kj/.24/4.184;
 function pack(){return{name:`${G.r.name}${G.wn?', '+G.wn:''}, אופני ${G.bike.n}`,t0:G.t0,t:G.t,d:G.base+G.d,up:G.up,kj:G.kj,ku:G.ku,cq:G.cg[1]>30?Math.round(G.cg[0]/G.cg[1]*100):undefined,rec:G.rec}}
-function stats(a){return allStats(a).filter(x=>!a.out||!/ואט|קדנס/.test(x[1]))}
+function stats(a){return allStats(a).filter(x=>!a.out||!/ואט/.test(x[1])&&!(/קדנס/.test(x[1])&&x[0]==='--'))}
 function allStats(a){const f=i=>a.rec.map(x=>x[i]),avg=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:0,p=f(2),h=f(3).filter(v=>v>0),c=f(4).filter(v=>v>0);
   let np=0;if(p.length>=30){const r=[];let s=0;p.forEach((v,i)=>{s+=v;if(i>=30)s-=p[i-30];if(i>=29)r.push((s/30)**4)});np=avg(r)**.25}
   return[[(a.d/1000).toFixed(2),'ק"מ'],[clock(a.t),'זמן רכיבה'],[(a.t?a.d/a.t*3.6:0).toFixed(1),'קמ"ש ממוצע'],[Math.round(a.up),"מ' טיפוס"],[Math.round(avg(p)),'ואט ממוצע'],[Math.round(np)||'--','ואט מנורמל'],[h.length?`${Math.round(avg(h))} / ${Math.max(...h)}`:'--','דופק ממוצע / מרבי'],[Math.round(avg(c))||'--','קדנס ממוצע'],[p.length?p.reduce((m,v)=>Math.max(m,v),0):'--','ואט מרבי'],[Math.round(kcal(a.kj)),'קלוריות (הערכה)'],...(a.ku===undefined?[]:[[Math.round(kcal(a.ku)),'מהן בעליות'],[a.d>=500?Math.round(kcal(a.kj)/a.d*1000):'--','קלוריות לק"מ'],[a.t>=60?Math.round(kcal(a.kj)/a.t*3600):'--','קלוריות לשעה']]),...(a.cq===undefined?[]:[[a.cq+'%','מהזמן בקדנס הנכון']])]}
@@ -1136,7 +1221,7 @@ $('end').onclick=()=>finish();
 $('ftpb').onclick=()=>{const v=+$('ftpb').dataset.v;S.ftp=v;$('s-ftp').value=v;store.set('set',S);listW();$('ftpt').textContent=`ה-FTP עודכן ל-${v} ואט, וכל האימונים הותאמו.`;$('ftpb').hidden=true};
 let shown=null;
 function saveRide(a){const l=store.get('hist',[]);l.unshift(a);while(l.length&&!store.set('hist',l.slice(0,30))){if(l.length===1)return false;l.pop()}try{localStorage.removeItem('ride.draft')}catch{}return true}
-function finish(){G.done=true;if(G.test){clearTimeout(vTimer);TTS?.cancel();speak('המבחן הסתיים. כל הכבוד!',true)}try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?'הגעת לסוף המסלול!':'סיכום הרכיבה';
+function finish(){G.done=true;if(G.test){clearTimeout(vTimer);TTS?.cancel();speak('המבחן הסתיים. כל הכבוד!',true)}try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?(G.dir<0?'חזרת לנקודת ההתחלה!':'הגעת לסוף המסלול!'):'סיכום הרכיבה';
   if(G.demo)t+=' (הדגמה, לא נשמרת)';else if(a.rec.length&&!saveRide(a))t+=' (לא נשמר בטלפון, הורד את הקובץ)';sheet(t,a,true);const nf=G.test&&!G.demo?ftpFrom(a.rec):0;if(nf>=50&&nf<=600){$('ftpt').textContent=`לפי המבחן, ה-FTP שלך הוא בערך ${nf} ואט (עכשיו מוגדר ${S.ftp}).`;$('ftpb').dataset.v=nf;$('ftpb').textContent='עדכן ל-'+nf;$('ftpb').hidden=false;$('ftpr').hidden=false}lock?.release?.();hist()}
 $('back').onclick=()=>{dropFilm();G=null;wxShow();WO=null;listW();map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
 function tcx(a){const iso=s=>new Date(a.t0+s*1000).toISOString();
@@ -1147,8 +1232,11 @@ $('tcx').onclick=()=>tcx(shown);
 function hist(){const l=store.get('hist',[]),h=$('hist');h.textContent='';if(!l.length){h.textContent='הרכיבה הראשונה שלך תופיע כאן.';return}
   l.forEach(a=>{const e=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),k=document.createElement('button');b.textContent=a.name;s.textContent=`${new Date(a.t0).toLocaleDateString('he-IL')}, ${(a.d/1000).toFixed(1)} ק"מ, ${clock(a.t)}, ${Math.round(a.up)} מ' טיפוס, ${Math.round(kcal(a.kj||0))} קלוריות`;k.textContent='הורד קובץ';k.className='lt';k.onclick=()=>tcx(a);e.append(b,s,k);h.append(e)})}
 {const d=store.get('draft',null);if(d?.rec?.length)saveRide(d)} // a ride cut off mid-way is kept
+function grList(){const[a,b]=grOf(BK.cur);$('b-r').innerHTML=RINGS.map(r=>`<option value="${r}"${r===a?' selected':''}>${r}</option>`).join('');$('b-c').innerHTML=Object.entries(CASS).map(([k,v])=>`<option value="${k}"${k===b?' selected':''}>${k.replace(/^12\//,'')} (${v.split(' ').length})</option>`).join('')}
+for(const i of['b-r','b-c'])$(i).onchange=()=>{(BK.gr??={})[BK.cur]=[$('b-r').value,$('b-c').value];store.set('bikes',BK);GR.adj=0;grZero()};
+$('bikes').addEventListener('click',()=>{GR.adj=0;grZero();grList()});grList();
 hist();wxShow();
-window.__t={get O(){return O},WX,control,accel,wind,get LV(){return LV},get G(){return G},get line(){return line},T,live};
+window.__t={GR,turn,oPos,cscData,bikeData,powerData,setP,get O(){return O},WX,control,accel,wind,get LV(){return LV},get G(){return G},get line(){return line},T,live};
 }
 </script>
 </body>
