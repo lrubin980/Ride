@@ -87,6 +87,17 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 @media(orientation:landscape) and (max-height:560px){#w-x{display:none}#wo{padding:4px 10px}#wo svg{height:14px;margin:2px 0}#wo button{min-height:38px}#wo .l b.num{font-size:23px}#ride.w #rb{display:none}}
 #nums b.good{color:#a8d08d}#nums b.off{color:#ff9a3c}
 #own form,#set form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;align-items:end}
+#ptl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}#ptl div{background:var(--soft);border-radius:12px;padding:12px 14px}#ptl b{display:block;font-size:30px;line-height:1.1;font-weight:800;direction:ltr;text-align:right}#ptl span{font-size:14.5px;color:var(--mut);line-height:1.3;display:block}
+#pftp{background:var(--y);border-radius:12px;padding:12px 14px;margin-bottom:16px}#pftp p{margin:0 0 8px;font-weight:700}#pftp p:last-child{margin:0}
+#pmt{margin-bottom:10px}#prg{max-width:190px;margin-bottom:12px}#pdl{font-weight:700;margin:10px 0 0}
+.ch{margin:0 0 20px}.ch .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:5px}.ch .hd b{font-size:17px}.ch .hd span{font-size:14.5px;color:var(--mut);text-align:left}
+.pl{position:relative;height:120px;direction:ltr;margin-inline-start:0;padding-left:40px;touch-action:pan-y}.pl.big{height:190px}.pl .in{position:relative;height:100%}.pl svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pl i{position:absolute;left:-40px;width:34px;text-align:right;font:12.5px/1 Rubik,Arial,sans-serif;color:var(--mut);transform:translateY(-50%);font-variant-numeric:tabular-nums}.pl u{position:absolute;top:0;bottom:0;width:1.5px;background:var(--ink);text-decoration:none;pointer-events:none}.pl em{position:absolute;width:10px;height:10px;border-radius:50%;border:2px solid #fff;transform:translate(-50%,-50%);pointer-events:none;box-sizing:content-box}
+.xl{display:flex;justify-content:space-between;direction:ltr;padding-left:40px;font-size:12.5px;color:var(--mut);margin-top:5px}
+.zn{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px 10px;align-items:center;font-size:15px}.zn .b{height:16px;border-radius:0 0 0 0;display:block}.zn .b i{display:block;height:100%;min-width:2px;background:#2a78d6;border-radius:4px 0 0 4px}.zn .v{font-variant-numeric:tabular-nums;font-size:14px}
+.bt{width:100%;border-collapse:collapse;font-size:16px}.bt td,.bt th{padding:7px 0;border-bottom:1px solid #e2dfd5;text-align:right;font-weight:400}.bt th{color:var(--mut);font-size:14px}.bt td:nth-child(2){font-weight:700}
+#an{position:fixed;inset:0;z-index:7;background:var(--bg);overflow:auto;padding:16px max(16px,4vw) 40px}#an[hidden]{display:none}#an>div{max-width:720px;margin:auto}#anx{position:sticky;top:0;z-index:2;width:100%;margin-bottom:14px}#ans{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 22px}#ans b{display:block;font-size:24px;line-height:1.1;direction:ltr;text-align:right}#ans span{font-size:14px;color:var(--mut)}
+#shc:not(:empty),#oec:not(:empty){margin-top:24px}
 #hist div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid #d9d6cb}
 #hist b{flex:1 1 150px}
 #hist button{min-height:44px}
@@ -166,7 +177,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 #wxp>div{background:#fff;color:var(--ink);border-radius:16px;padding:18px;width:min(100%,520px)}
 #wxp h3{font-size:17px;margin:14px 0 6px}#wxp .chips{gap:6px}#wxp .chips button{padding:6px 12px}#wxl{width:100%}
 .lamp{opacity:0}.lamp.on{opacity:1}.lamp .r{animation:bl .9s steps(2,jump-none) infinite}@keyframes bl{from{opacity:1}to{opacity:.25}}
-#sheet{position:absolute;inset:0;background:rgba(23,24,26,.8);display:grid;place-items:center;padding:16px;overflow:auto}
+#sheet{position:absolute;inset:0;background:rgba(23,24,26,.8);display:grid;place-items:safe center;padding:16px;overflow:auto}
 #sheet>div{background:#fff;color:var(--ink);border-radius:16px;padding:20px;width:min(100%,520px)}
 #sum,#oes{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 16px}
 #sum b,#oes b{display:block;font-size:26px;line-height:1.1;direction:ltr;text-align:right}
@@ -289,12 +300,23 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <p class="note" style="margin-top:12px">המהירות מחושבת מההספק, מהמשקל ומהשיפוע. ב-100% הטריינר נותן את השיפוע המלא, וב-50% חצי ממנו.</p>
 </section>
 
+<section class="band" id="psec">
+<h2>ההתקדמות שלי</h2>
+<div id="ptl"></div>
+<div id="pftp"></div>
+<div id="pmt" class="chips"></div>
+<select id="prg" aria-label="תקופה"><option value="90">3 חודשים אחרונים</option><option value="365">שנה אחרונה</option><option value="9999">הכול</option></select>
+<div id="pcv"></div>
+<p id="pdl" role="status"></p>
+</section>
+
 <section class="band">
 <h2>הרכיבות שלי</h2>
 <div id="hist"></div>
 </section>
 </main>
 
+<section id="an" hidden aria-label="גרפים של הרכיבה"><div><button type="button" id="anx">סגור</button><h2 id="ant"></h2><div id="ans"></div><div id="anc"></div></div></section>
 <section id="plan" hidden aria-label="תכנון מסלול על המפה">
 <div id="ptop">
 <form id="pf"><input type="text" id="pq" placeholder="חפש עיר, עיירה או מדינה" aria-label="חיפוש מקום" autocomplete="off" enterkeyhint="search"><button>חפש</button><button type="button" id="px" class="lt">סגור</button></form>
@@ -325,7 +347,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <div><b id="o-h">--</b><span>דופק</span></div><div><b id="o-a">0</b><span>קמ"ש ממוצע</span></div><div><b id="o-u">0</b><span>מ' טיפוס</span></div>
 <div><b id="o-c">--</b><span>קדנס</span></div><div><b id="o-g">--</b><span>הילוך</span></div><div><b id="o-k">0</b><span>קלוריות</span></div>
 </div><div class="row" id="osn"><button type="button" id="ocb" class="lt">חבר חיישן קדנס</button><button type="button" id="ohb" class="lt">חבר דופק</button></div><div class="row"><button type="button" id="ops" class="on">הפסקה</button><button type="button" id="ofn" class="lt">סיים</button></div></div>
-<div id="oend" hidden><h2 id="oet"></h2><div id="oes"></div><div class="row"><button type="button" id="osv" class="on">שמור כמסלול לרכיבה על ה-KICKR</button><button type="button" id="otc" class="lt">הורד קובץ לסטרבה</button><button type="button" id="obk">חזרה לדף הבית</button></div><p id="oem" role="status" style="margin-top:10px;font-weight:700"></p></div>
+<div id="oend" hidden><h2 id="oet"></h2><div id="oes"></div><div class="row"><button type="button" id="osv" class="on">שמור כמסלול לרכיבה על ה-KICKR</button><button type="button" id="otc" class="lt">הורד קובץ לסטרבה</button><button type="button" id="obk">חזרה לדף הבית</button></div><p id="oem" role="status" style="margin-top:10px;font-weight:700"></p><div id="oec"></div></div>
 </section>
 <section id="ride" hidden>
 <div id="stage">
@@ -389,6 +411,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <div id="sum"></div>
 <div id="ftpr" hidden style="background:var(--y);border-radius:12px;padding:12px 14px;margin-bottom:14px"><p id="ftpt" style="font-weight:700"></p><button id="ftpb"></button></div>
 <div class="row"><button id="go">המשך</button><button id="end" class="lt">סיים ושמור</button><button id="vo2" type="button" class="lt"></button><button id="tcx" class="lt" hidden>הורד קובץ לסטרבה</button><button id="back" hidden>חזרה למסלולים</button></div>
+<div id="shc"></div>
 <div id="vset" style="margin-top:16px"><div class="row"><button id="vnext" class="lt">נסה סרטון אחר</button></div>
 <label style="margin-top:12px">או הדבק קישור לסרטון מיוטיוב<input type="text" id="vurl" dir="ltr" autocomplete="off"></label><p id="vmsg" role="status" style="margin:6px 0 0"></p></div>
 </div></div>
@@ -1130,7 +1153,7 @@ $('ohb').onclick=()=>pick($('ohb'),{filters:[{services:[0x180d]}]},oHr,'חבר �
 $('ops').onclick=()=>{O.run=!O.run;O.v=0;O.last=null;txt('ops',O.run?'הפסקה':'המשך');oMsg(O.run?'':'הרכיבה בהפסקה');oUI()};
 $('ofn').onclick=()=>{const o=O;if(!o.arm&&o.d>100){o.arm=1;txt('ofn','בטוח? לחץ שוב');setTimeout(()=>{o.arm=0;if(O===o&&!o.done)txt('ofn','סיים')},4000);return}
   o.done=true;navigator.geolocation.clearWatch(o.w);clearInterval(o.i);lock?.release?.().catch?.(()=>{});txt('ofn','סיים');txt('ops','הפסקה');const a=oPack(),ok=o.d>=50&&o.rec.length>1;let t=ok?'כל הכבוד! סיכום רכיבת החוץ':'הרכיבה קצרה מדי, ולכן לא נשמרה';if(ok&&!saveRide(a))t='סיכום הרכיבה (לא נשמר בטלפון, הורד את הקובץ)';hist();
-  $('oet').textContent=t;$('oes').innerHTML=ok?stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join(''):'';$('oem').textContent='';$('osv').hidden=!ok||o.d<250;$('osv').disabled=false;$('otc').hidden=!ok;$('oend').hidden=false};
+  $('oet').textContent=t;$('oes').innerHTML=ok?stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join(''):'';graphs(ok?a:{},$('oec'));$('oem').textContent='';$('osv').hidden=!ok||o.d<250;$('osv').disabled=false;$('otc').hidden=!ok;$('oend').hidden=false};
 $('otc').onclick=()=>tcx(oPack());
 $('osv').onclick=()=>{const t=O.trk,flat=t.every(p=>p[2]===null),fst=t.find(p=>p[2]!==null)?.[2]??0;let e=fst;const raw=t.map(p=>[+p[0].toFixed(5),+p[1].toFixed(5),+(e=p[2]??e).toFixed(1)]),d=new Date(O.t0),n=`הרכיבה שלי ${d.getDate()}.${d.getMonth()+1}`;
   try{const r=build(n,raw),id='my'+Date.now(),k=Math.max(1,Math.ceil(raw.length/8)),pts=raw.filter((_,i)=>i%k===0||i===raw.length-1).map(p=>[p[0],p[1]]);mys=[{id,n,km:+(r.len/1000).toFixed(1),up:Math.round(r.up),rt:false,pts},...mys];
@@ -1209,28 +1232,83 @@ $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():docu
 
 // food calories: pedalling work (kJ) / 24% body efficiency / 4.184. Hills, headwind and intervals are already in the watts
 const kcal=kj=>kj/.24/4.184;
-function pack(){return{name:`${G.r.name}${G.wn?', '+G.wn:''}, אופני ${G.bike.n}`,t0:G.t0,t:G.t,d:G.base+G.d,up:G.up,kj:G.kj,ku:G.ku,cq:G.cg[1]>30?Math.round(G.cg[0]/G.cg[1]*100):undefined,rec:G.rec}}
+function pack(){return{name:`${G.r.name}${G.wn?', '+G.wn:''}, אופני ${G.bike.n}`,t0:G.t0,t:G.t,d:G.base+G.d,up:G.up,kj:G.kj,ku:G.ku,test:G.test||undefined,cq:G.cg[1]>30?Math.round(G.cg[0]/G.cg[1]*100):undefined,rec:G.rec}}
 function stats(a){return allStats(a).filter(x=>!a.out||!/ואט/.test(x[1])&&!(/קדנס/.test(x[1])&&x[0]==='--'))}
 function allStats(a){const f=i=>a.rec.map(x=>x[i]),avg=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:0,p=f(2),h=f(3).filter(v=>v>0),c=f(4).filter(v=>v>0);
   let np=0;if(p.length>=30){const r=[];let s=0;p.forEach((v,i)=>{s+=v;if(i>=30)s-=p[i-30];if(i>=29)r.push((s/30)**4)});np=avg(r)**.25}
   return[[(a.d/1000).toFixed(2),'ק"מ'],[clock(a.t),'זמן רכיבה'],[(a.t?a.d/a.t*3.6:0).toFixed(1),'קמ"ש ממוצע'],[Math.round(a.up),"מ' טיפוס"],[Math.round(avg(p)),'ואט ממוצע'],[Math.round(np)||'--','ואט מנורמל'],[h.length?`${Math.round(avg(h))} / ${Math.max(...h)}`:'--','דופק ממוצע / מרבי'],[Math.round(avg(c))||'--','קדנס ממוצע'],[p.length?p.reduce((m,v)=>Math.max(m,v),0):'--','ואט מרבי'],[Math.round(kcal(a.kj)),'קלוריות (הערכה)'],...(a.ku===undefined?[]:[[Math.round(kcal(a.ku)),'מהן בעליות'],[a.d>=500?Math.round(kcal(a.kj)/a.d*1000):'--','קלוריות לק"מ'],[a.t>=60?Math.round(kcal(a.kj)/a.t*3600):'--','קלוריות לשעה']]),...(a.cq===undefined?[]:[[a.cq+'%','מהזמן בקדנס הנכון']])]}
-const sheet=(t,a,done)=>{$('sht').textContent=t;$('sum').innerHTML=stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');$('vo2').hidden=done||!G?.wo;$('go').hidden=$('end').hidden=$('vset').hidden=done;$('vmsg').textContent='';$('end').textContent=G?.demo?'סיים הדגמה':'סיים ושמור';$('tcx').hidden=$('back').hidden=!done;if(done&&G?.demo)$('tcx').hidden=true;$('ftpr').hidden=true;$('sheet').hidden=false};
+const sheet=(t,a,done)=>{$('sht').textContent=t;$('sum').innerHTML=stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');$('vo2').hidden=done||!G?.wo;$('go').hidden=$('end').hidden=$('vset').hidden=done;$('vmsg').textContent='';$('end').textContent=G?.demo?'סיים הדגמה':'סיים ושמור';$('tcx').hidden=$('back').hidden=!done;if(done&&G?.demo)$('tcx').hidden=true;$('ftpr').hidden=true;$('shc').textContent='';$('sheet').hidden=false;$('sheet').scrollTop=0};
 $('stop').onclick=()=>{clearTimeout(vTimer);TTS?.cancel();G.run=false;try{yt?.pauseVideo?.()}catch{}control(0,0);sheet('הרכיבה בהפסקה',pack(),false)};
 $('go').onclick=()=>{G.run=true;G.last=performance.now();$('sheet').hidden=true};
 $('end').onclick=()=>finish();
-$('ftpb').onclick=()=>{const v=+$('ftpb').dataset.v;S.ftp=v;$('s-ftp').value=v;store.set('set',S);listW();$('ftpt').textContent=`ה-FTP עודכן ל-${v} ואט, וכל האימונים הותאמו.`;$('ftpb').hidden=true};
+$('ftpb').onclick=()=>{const v=+$('ftpb').dataset.v;ftpTo(v);$('ftpt').textContent=`ה-FTP עודכן ל-${v} ואט, וכל האימונים הותאמו.`;$('ftpb').hidden=true};
 let shown=null;
-function saveRide(a){const l=store.get('hist',[]);l.unshift(a);while(l.length&&!store.set('hist',l.slice(0,30))){if(l.length===1)return false;l.pop()}try{localStorage.removeItem('ride.draft')}catch{}return true}
+/* ---------- graphs and progress ---------- */
+const BD=[[5,'5 שניות'],[60,'דקה'],[300,'5 דקות'],[1200,'20 דקות'],[3600,'שעה']];
+const bestOf=(p,n)=>{if(p.length<n)return 0;let s=0,m=0;for(let i=0;i<p.length;i++){s+=p[i];if(i>=n)s-=p[i-n];if(i>=n-1&&s>m)m=s}return Math.round(m/n)};
+// one short line for each ride, kept long after its full recording is gone
+function digest(a){const f=i=>a.rec.map(x=>x[i]),av=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:0,p=a.out?[]:f(2),h=f(3).filter(v=>v>0),b=BD.map(([n])=>bestOf(p,n)),e=a.test?Math.round(b[1]*.75):Math.round(b[3]*.95);
+  return{t0:a.t0,d:Math.round(a.d),t:Math.round(a.t),p:Math.round(av(p)),h:Math.round(av(h)),b,e,o:a.out?1:0}}
+let prog=store.get('prog',[]);
+function progAdd(a){if(!(a?.rec?.length>=60)||prog.some(x=>x.t0===a.t0))return;prog.push(digest(a));prog.sort((x,y)=>x.t0-y.t0);prog=prog.slice(-600);store.set('prog',prog)}
+for(const a of store.get('hist',[]))progAdd(a);
+// every change of the FTP setting, one a day
+let ftpl=store.get('ftpl',null)||[{t:Date.now(),v:S.ftp}];
+function ftpLog(){const l=ftpl.at(-1);if(l?.v===S.ftp)return;if(l&&new Date(l.t).toDateString()===new Date().toDateString()&&ftpl.length>1)l.v=S.ftp,l.t=Date.now();else ftpl.push({t:Date.now(),v:S.ftp});store.set('ftpl',ftpl)}
+store.set('ftpl',ftpl);
+function ftpTo(v){S.ftp=v;$('s-ftp').value=v;store.set('set',S);ftpLog();listW();progress()}
+const ftpEst=()=>{const l=prog.filter(x=>x.e>0&&Date.now()-x.t0<90*864e5);return l.length?l.reduce((m,x)=>x.e>m.e?x:m):null};
+function ticks(lo,hi,n=3){const r=(hi-lo)/n||1,k=10**Math.floor(Math.log10(r)),u=[1,2,2.5,5,10].map(x=>x*k).find(x=>x>=r),a=Math.floor(lo/u+1e-9)*u,o=[];for(let v=a;v<hi+u*.999;v+=u)o.push(+v.toFixed(4));return o}
+// pts: [[x 0..1, value or null]]. Returns the plot; show(i) moves its marker
+function plot(pts,{c,lo,hi,area,dots,big,line}){const v=pts.map(p=>p[1]).filter(x=>x!==null),mn=lo??Math.min(...v,line??Infinity),mx=hi??Math.max(...v,line??-Infinity),T=ticks(mn===mx?mn-5:mn,mn===mx?mx+5:mx),A=T[0],B=T.at(-1),Y=x=>100-(x-A)/(B-A)*100,w=document.createElement('div');w.className='pl'+(big?' big':'');
+  let d='',on=false;for(const[x,y]of pts){if(y===null){on=false;continue}d+=`${on?'L':'M'}${(x*1000).toFixed(1)} ${Y(y).toFixed(2)}`;on=true}
+  const base=area&&d?`<path d="${d}L1000 100L0 100Z" fill="${c}" opacity=".16"/>`:'';
+  w.innerHTML=`<div class="in"><svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">${T.map(t=>`<path d="M0 ${Y(t)}H1000" stroke="${t===T[0]?'#b9b6ac':'#e6e3da'}" stroke-width="1" vector-effect="non-scaling-stroke"/>`).join('')}${line?`<path d="M0 ${Y(line)}H1000" stroke="#5c5e62" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>`:''}${base}<path d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>${T.map(t=>`<i style="top:${Y(t)}%">${t}</i>`).join('')}${dots?pts.map(([x,y])=>`<em style="left:${x*100}%;top:${Y(y)}%;background:${c}"></em>`).join(''):''}<u hidden></u></div>`;
+  const u=w.querySelector('u'),inn=w.firstElementChild;w.show=i=>{u.hidden=i===null;if(i!==null)u.style.left=pts[i][0]*100+'%'};
+  w.pick=fn=>{const go=e=>{const r=inn.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width,0,1);let b=0;pts.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(pts[b][0]-x))b=i});fn(b)};w.onpointerdown=w.onpointermove=go;w.onpointerleave=()=>fn(null)};return w}
+function chBox(t,sub){const e=document.createElement('div');e.className='ch';e.innerHTML='<div class="hd"><b></b><span></span></div>';e.querySelector('b').textContent=t;e.sub=x=>e.querySelector('span').textContent=x;e.sub(sub);return e}
+function xl(l){const e=document.createElement('div');e.className='xl';for(const t of l){const s=document.createElement('span');s.textContent=t;e.append(s)}return e}
+// all graphs of one ride share the time line, and one finger reads them all
+function graphs(a,box){box.textContent='';if(!(a.rec?.length>=20))return;const R=a.rec,N=Math.min(240,R.length),av=l=>l.reduce((s,v)=>s+v,0)/l.length,raw=i=>R.map(r=>r[i]),
+    bin=(i,ok)=>Array.from({length:N},(_,k)=>{const l=R.slice(Math.floor(k*R.length/N),Math.floor((k+1)*R.length/N)).map(r=>r[i]).filter(ok);return[N>1?k/(N-1):0,l.length?av(l):null]});
+  const M=[];const add=(t,i,ok,c,un,o={},fx=0)=>{const v=raw(i).filter(ok);if(v.length<R.length*.1||v.length<10)return;const pts=bin(i,ok),f=x=>x.toFixed(fx)+' '+un,s=o.alt?`${f(Math.min(...v))} עד ${f(Math.max(...v))}`:`ממוצע ${f(av(v))}, שיא ${f(v.reduce((m,x)=>Math.max(m,x)))}`,e=chBox(t,s),p=plot(pts,{c,...o});e.append(p);box.append(e);M.push({e,p,pts,f,s})};
+  const num=Number.isFinite;if(!a.out)add('הספק',2,num,'#2a78d6','ואט',{lo:0,line:S.ftp});add('דופק',3,v=>v>0,'#e34948','פעימות');add('מהירות',8,num,'#1baf7a','קמ"ש',{lo:0},1);add('קדנס',4,v=>v>0,'#4a3aa7','סל"ד');add('גובה',5,num,'#5c5e62',"מ'",{area:1,alt:1});
+  if(!M.length)return;if(!a.out){const n=document.createElement('p');n.className='note';n.style.margin='-14px 0 18px';n.textContent=`הקו המקווקו: ה-FTP שלך, ${S.ftp} ואט.`;M[0].e.after(n)}
+  box.append(xl(['0:00',clock(a.t/2),clock(a.t)]));const tip=document.createElement('p');tip.className='note';tip.style.margin='6px 0 22px';tip.textContent='העבר אצבע על גרף כדי לראות את המספרים בכל רגע.';box.append(tip);
+  const show=k=>{for(const m of M){m.p.show(k);const v=k===null?null:m.pts[k][1];m.e.sub(k===null?m.s:`${clock(k/(N-1)*a.t)}: ${v===null?'--':m.f(v)}`)}};for(const m of M)m.p.pick(show);
+  if(a.out)return;const p=raw(2),Z=[['התאוששות',0,56],['סיבולת',56,76],['טמפו',76,91],['סף',91,106],['VO2 Max',106,121],['ספרינט',121,1e9]],cn=Z.map(z=>p.filter(v=>v>0&&v>=z[1]*S.ftp/100&&v<z[2]*S.ftp/100).length),sum=cn.reduce((x,y)=>x+y,0)||1,mx=Math.max(...cn,1);
+  const z=chBox('זמן בכל עוצמה','לפי ה-FTP שלך'),g=document.createElement('div');g.className='zn';g.innerHTML=Z.map((q,i)=>`<span>${q[0]}</span><span class="b"><i style="width:${cn[i]/mx*100}%${cn[i]?'':';visibility:hidden'}"></i></span><span class="v">${clock(cn[i]/p.length*a.t)} (${Math.round(cn[i]/sum*100)}%)</span>`).join('');z.append(g);box.append(z);
+  const B=BD.map(([n,t],i)=>[t,bestOf(p,n),i]).filter(x=>x[1]>0);if(B.length){const t=chBox('ההספק הכי חזק שלך','ברכיבה הזאת'),tb=document.createElement('table');tb.className='bt';tb.innerHTML='<tr><th>משך</th><th>ואט</th><th>ואט לק"ג</th><th></th></tr>'+B.map(([n,w,i])=>`<tr><td>${n}</td><td>${w}</td><td>${(w/S.kg).toFixed(1)}</td><td>${prog.length>1&&prog.every(x=>x.b[i]<=w)?'שיא אישי':''}</td></tr>`).join('');t.append(tb);box.append(t)}}
+function openAn(a){$('ant').textContent=a.name;$('ans').innerHTML=stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');$('an').hidden=false;$('an').scrollTop=0;document.body.style.overflow='hidden';graphs(a,$('anc'))}
+$('anx').onclick=()=>{$('an').hidden=true;document.body.style.overflow='';$('anc').textContent=''};
+const PM=[['ftp','FTP','ואט'],['b20','ואט, 20 דקות','ואט'],['p','ואט ממוצע','ואט'],['v','מהירות','קמ"ש'],['h','דופק','פעימות'],['ef','ואט לכל פעימה','']];let pmk='ftp';
+function progress(){const now=Date.now(),wk=prog.filter(x=>now-x.t0<7*864e5),e=ftpEst(),b20=prog.filter(x=>now-x.t0<90*864e5).reduce((m,x)=>Math.max(m,x.b[3]),0),km=wk.reduce((s,x)=>s+x.d,0)/1000;
+  $('ptl').innerHTML=[[S.ftp,'ואט, ה-FTP שלי'],[(S.ftp/S.kg).toFixed(1),'ואט לכל ק"ג'],[b20||'--','ואט, 20 הדקות הכי חזקות ב-3 חודשים'],[km.toFixed(km<100?1:0),`ק"מ בשבוע האחרון, ${wk.length===1?'רכיבה אחת':wk.length+' רכיבות'}`]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
+  const F=$('pftp');F.textContent='';const para=t=>{const p=document.createElement('p');p.textContent=t;F.append(p)},btn=(t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;F.append(b)};
+  if(e&&e.e>=S.ftp+3&&e.e<=600){para(`הרכיבה שלך ב-${new Date(e.t0).toLocaleDateString('he-IL')} מראה FTP של ${e.e} ואט לפחות, והמוגדר הוא ${S.ftp}.`);btn('עדכן את ה-FTP ל-'+e.e,()=>ftpTo(e.e))}
+  else{para(e?`אין כרגע רכיבה שמראה יותר מה-FTP המוגדר, ${S.ftp} ואט. למדידה מדויקת עשה מבחן.`:'כדי לקבוע את ה-FTP, עשה מבחן, או רכיבה של 20 דקות לפחות במאמץ חזק.');btn('עשה מבחן FTP',()=>{wcat='all';WO=allW().find(w=>w.test);listW();$('rsec').scrollIntoView({behavior:'smooth'})})}
+  $('pmt').innerHTML=PM.map(([k,n])=>`<button type="button" class="${k===pmk?'on':'lt'}" data-k="${k}" aria-pressed="${k===pmk}">${n}</button>`).join('');
+  const from=now-$('prg').value*864e5,m=PM.find(x=>x[0]===pmk),fx=pmk==='ef'?2:pmk==='v'?1:0,get={ftp:null,b20:x=>x.b[3],p:x=>x.p,v:x=>x.o?0:x.d/x.t*3.6,h:x=>x.h,ef:x=>x.h&&x.p?x.p/x.h:0}[pmk];
+  let D;if(pmk==='ftp'){const pre=ftpl.filter(x=>x.t<from).at(-1);D=[...(pre?[{t:from,v:pre.v}]:[]),...ftpl.filter(x=>x.t>=from)].map(x=>[x.t,x.v])}else D=prog.filter(x=>x.t0>=from).map(x=>[x.t0,get(x)]).filter(x=>x[1]>0);
+  const box=$('pcv');box.textContent='';$('pdl').textContent='';const dt=t=>new Date(t).toLocaleDateString('he-IL',{day:'numeric',month:'numeric',year:'2-digit'}),f=v=>v.toFixed(fx)+(m[2]?' '+m[2]:'');
+  if(D.length<2){$('pdl').textContent=D.length?`עכשיו: ${f(D[0][1])}. הגרף יופיע ${pmk==='ftp'?'כשה-FTP ישתנה':'אחרי עוד רכיבה אחת'}.`:'עוד אין נתונים. הגרף יתמלא מהרכיבות שלך.';return}
+  const a=D[0][0],z=D.at(-1)[0],pts=D.map(([t,v])=>[(t-a)/((z-a)||1),v]),c=chBox(m[1],'האחרון: '+f(D.at(-1)[1])),p=plot(pts,{c:pmk==='h'?'#e34948':pmk==='v'?'#1baf7a':'#2a78d6',dots:D.length<=40,big:1});c.append(p,xl([dt(a),dt(z)]));box.append(c);
+  p.pick(i=>{p.show(i);c.sub(i===null?'האחרון: '+f(D.at(-1)[1]):`${dt(D[i][0])}: ${f(D[i][1])}`)});
+  const n=pmk==='ftp'?1:Math.min(3,Math.floor(D.length/2)),mean=l=>l.reduce((s,x)=>s+x[1],0)/l.length,x=mean(D.slice(0,n)),y=mean(D.slice(-n)),q=Math.round((y/x-1)*100);
+  $('pdl').textContent=`${n>1?`${n} הרכיבות הראשונות מול ${n} האחרונות: `:''}מ-${f(x)} ל-${f(y)}, ${Math.abs(q)<1?'בלי שינוי':(q>0?'עלייה':'ירידה')+' של '+Math.abs(q)+'%'}.`+({v:' המהירות תלויה גם בעליות ובירידות של המסלול.',h:' דופק נמוך יותר באותם ואטים הוא סימן לכושר טוב יותר.',ef:' כשהמספר עולה, הלב עובד פחות לאותו כוח.'}[pmk]||'')}
+$('pmt').onclick=e=>{const b=e.target.closest('[data-k]');if(b){pmk=b.dataset.k;progress()}};$('prg').onchange=()=>progress();
+$('s-ftp').addEventListener('change',()=>{ftpLog();progress()});$('s-kg').addEventListener('change',()=>progress());
+function saveRide(a){progAdd(a);const l=store.get('hist',[]);l.unshift(a);while(l.length&&!store.set('hist',l.slice(0,30))){if(l.length===1)return false;l.pop()}try{localStorage.removeItem('ride.draft')}catch{}return true}
 function finish(){G.done=true;if(G.test){clearTimeout(vTimer);TTS?.cancel();speak('המבחן הסתיים. כל הכבוד!',true)}try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?(G.dir<0?'חזרת לנקודת ההתחלה!':'הגעת לסוף המסלול!'):'סיכום הרכיבה';
-  if(G.demo)t+=' (הדגמה, לא נשמרת)';else if(a.rec.length&&!saveRide(a))t+=' (לא נשמר בטלפון, הורד את הקובץ)';sheet(t,a,true);const nf=G.test&&!G.demo?ftpFrom(a.rec):0;if(nf>=50&&nf<=600){$('ftpt').textContent=`לפי המבחן, ה-FTP שלך הוא בערך ${nf} ואט (עכשיו מוגדר ${S.ftp}).`;$('ftpb').dataset.v=nf;$('ftpb').textContent='עדכן ל-'+nf;$('ftpb').hidden=false;$('ftpr').hidden=false}lock?.release?.();hist()}
+  if(G.demo)t+=' (הדגמה, לא נשמרת)';else if(a.rec.length&&!saveRide(a))t+=' (לא נשמר בטלפון, הורד את הקובץ)';sheet(t,a,true);graphs(a,$('shc'));const nt=!G.test&&!G.demo?digest(a).e:0,nf=G.test&&!G.demo?ftpFrom(a.rec):nt>=S.ftp+3?nt:0;if(nf>=50&&nf<=600){$('ftpt').textContent=nt?`20 הדקות החזקות שלך מראות FTP של ${nf} ואט לפחות (עכשיו מוגדר ${S.ftp}).`:`לפי המבחן, ה-FTP שלך הוא בערך ${nf} ואט (עכשיו מוגדר ${S.ftp}).`;$('ftpb').dataset.v=nf;$('ftpb').textContent='עדכן ל-'+nf;$('ftpb').hidden=false;$('ftpr').hidden=false}lock?.release?.();hist()}
 $('back').onclick=()=>{dropFilm();G=null;wxShow();WO=null;listW();map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
 function tcx(a){const iso=s=>new Date(a.t0+s*1000).toISOString();
   const x=`<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="Biking"><Id>${iso(0)}</Id><Lap StartTime="${iso(0)}"><TotalTimeSeconds>${Math.round(a.t)}</TotalTimeSeconds><DistanceMeters>${a.d.toFixed(1)}</DistanceMeters><Calories>${Math.round(kcal(a.kj))}</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>`+
   a.rec.map(r=>`<Trackpoint><Time>${iso(r[0])}</Time><Position><LatitudeDegrees>${r[6]}</LatitudeDegrees><LongitudeDegrees>${r[7]}</LongitudeDegrees></Position>${r[5]===null?'':`<AltitudeMeters>${r[5]}</AltitudeMeters>`}<DistanceMeters>${r[1]}</DistanceMeters>${r[3]?`<HeartRateBpm><Value>${r[3]}</Value></HeartRateBpm>`:''}${r[4]>=0?`<Cadence>${Math.min(254,r[4])}</Cadence>`:''}<Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${(r[8]/3.6).toFixed(2)}</Speed>${a.out?'':`<Watts>${r[2]}</Watts>`}</TPX></Extensions></Trackpoint>`).join('')+'</Track></Lap></Activity></Activities></TrainingCenterDatabase>';
   const l=document.createElement('a'),d=new Date(a.t0);l.href=URL.createObjectURL(new Blob([x],{type:'application/vnd.garmin.tcx+xml'}));l.download=`ride-${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}.tcx`;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),5000)}
 $('tcx').onclick=()=>tcx(shown);
-function hist(){const l=store.get('hist',[]),h=$('hist');h.textContent='';if(!l.length){h.textContent='הרכיבה הראשונה שלך תופיע כאן.';return}
-  l.forEach(a=>{const e=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),k=document.createElement('button');b.textContent=a.name;s.textContent=`${new Date(a.t0).toLocaleDateString('he-IL')}, ${(a.d/1000).toFixed(1)} ק"מ, ${clock(a.t)}, ${Math.round(a.up)} מ' טיפוס, ${Math.round(kcal(a.kj||0))} קלוריות`;k.textContent='הורד קובץ';k.className='lt';k.onclick=()=>tcx(a);e.append(b,s,k);h.append(e)})}
+function hist(){progress();const l=store.get('hist',[]),h=$('hist');h.textContent='';if(!l.length){h.textContent='הרכיבה הראשונה שלך תופיע כאן.';return}
+  l.forEach(a=>{const e=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span'),k=document.createElement('button');b.textContent=a.name;s.textContent=`${new Date(a.t0).toLocaleDateString('he-IL')}, ${(a.d/1000).toFixed(1)} ק"מ, ${clock(a.t)}, ${Math.round(a.up)} מ' טיפוס, ${Math.round(kcal(a.kj||0))} קלוריות`;k.textContent='הורד קובץ';k.className='lt';k.onclick=()=>tcx(a);const w=document.createElement('button');w.textContent='גרפים';w.onclick=()=>openAn(a);e.append(b,s,w,k);h.append(e)})}
 {const d=store.get('draft',null);if(d?.rec?.length)saveRide(d)} // a ride cut off mid-way is kept
 function grList(){const[a,b]=grOf(BK.cur);$('b-r').innerHTML=RINGS.map(r=>`<option value="${r}"${r===a?' selected':''}>${r}</option>`).join('');$('b-c').innerHTML=Object.entries(CASS).map(([k,v])=>`<option value="${k}"${k===b?' selected':''}>${k.replace(/^12\//,'')} (${v.split(' ').length})</option>`).join('')}
 for(const i of['b-r','b-c'])$(i).onchange=()=>{(BK.gr??={})[BK.cur]=[$('b-r').value,$('b-c').value];store.set('bikes',BK);GR.adj=0;grZero()};
