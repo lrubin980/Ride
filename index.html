@@ -170,6 +170,8 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <div id="wcat" class="chips"></div>
 <div id="wos"></div>
 <p id="wd" role="status"></p>
+<div class="row"><button type="button" id="vo"></button><button type="button" id="vot" class="lt">נסה את הקול</button></div>
+<p id="vom" role="status" class="note"></p>
 <p class="note">ההספקים מחושבים לפי FTP של <span id="wftp" class="num"></span> ואט. לא יודע מה ה-FTP שלך? בחר "מבחן FTP". באימונים חזקים: אם יש כאב בחזה, סחרחורת או קוצר נשימה חריג, עצור מיד. עם בעיית לב או אחרי הפסקה ארוכה, שאל רופא לפני כן.</p>
 <details><summary>בנה אימון משלך</summary>
 <form id="wmk">
@@ -276,7 +278,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <h2 id="sht"></h2>
 <div id="sum"></div>
 <div id="ftpr" hidden style="background:var(--y);border-radius:12px;padding:12px 14px;margin-bottom:14px"><p id="ftpt" style="font-weight:700"></p><button id="ftpb"></button></div>
-<div class="row"><button id="go">המשך</button><button id="end" class="lt">סיים ושמור</button><button id="tcx" class="lt" hidden>הורד קובץ לסטרבה</button><button id="back" hidden>חזרה למסלולים</button></div>
+<div class="row"><button id="go">המשך</button><button id="end" class="lt">סיים ושמור</button><button id="vo2" type="button" class="lt"></button><button id="tcx" class="lt" hidden>הורד קובץ לסטרבה</button><button id="back" hidden>חזרה למסלולים</button></div>
 <div id="vset" style="margin-top:16px"><div class="row"><button id="vnext" class="lt">נסה סרטון אחר</button></div>
 <label style="margin-top:12px">או הדבק קישור לסרטון מיוטיוב<input type="text" id="vurl" dir="ltr" autocomplete="off"></label><p id="vmsg" role="status" style="margin:6px 0 0"></p></div>
 </div></div>
@@ -511,6 +513,23 @@ $('wmk').addEventListener('submit',e=>{e.preventDefault();const v=i=>+$('m-'+i).
 $('s-ftp').addEventListener('input',()=>listW());
 listW();
 let ac=null;
+/* spoken coaching, with the phone's own Hebrew voice */
+const TTS=window.speechSynthesis;let utt=null,said=0,vTimer=0,voiceOn=store.get('voice',true);
+const heVoice=()=>TTS?.getVoices().find(v=>/^(he|iw)([-_]|$)/i.test(v.lang));TTS?.getVoices();
+// now: cut off what is being said. Otherwise a new line waits its turn by being dropped
+function speak(t,now,force){if(!TTS||!voiceOn&&!force)return false;if(!now&&(TTS.speaking||TTS.pending))return false;
+  clearTimeout(vTimer);const busy=TTS.speaking||TTS.pending;if(busy)TTS.cancel();
+  utt=new SpeechSynthesisUtterance(t.replace(/VO2 Max/g,'וי או טו מקס').replace(/דק'/g,'דקות').replace(/(\d+)-(\d+)/g,'$1 עד $2').replace(/[▲▼]/g,''));
+  const v=heVoice();if(v)utt.voice=v;utt.lang='he-IL';const u=utt;vTimer=setTimeout(()=>TTS.speak(u),busy?120:0);said=Date.now();return true}
+function voUI(){$('vo').textContent=voiceOn?'קול מדריך: פועל':'קול מדריך: כבוי';$('vo').className=voiceOn?'on':'lt';$('vo2').textContent=voiceOn?'השתק את הקול':'הפעל את הקול'}
+$('vo').onclick=$('vo2').onclick=()=>{voiceOn=!voiceOn;store.set('voice',voiceOn);if(!voiceOn){clearTimeout(vTimer);TTS?.cancel()}voUI()};
+$('vot').onclick=()=>{const m=$('vom');if(!TTS){m.textContent='הדפדפן הזה לא יודע לדבר. פתח את האפליקציה בכרום.';return}
+  m.textContent='';let ok=false;speak('שלום, אני אלווה אותך באימון. סובב מהר יותר.',true,true);const u=utt;u.onstart=()=>ok=true;
+  u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))m.textContent='הקול בעברית לא זמין. בהגדרות הטלפון חפש "המרת טקסט לדיבור" והתקן שם עברית.'};
+  setTimeout(()=>{if(u!==utt||m.textContent)return;if(!ok||TTS.getVoices().length&&!heVoice())m.textContent='לא שמעת עברית? בהגדרות הטלפון חפש "המרת טקסט לדיבור" והתקן שם עברית. בדוק גם שהמדיה לא מושתקת.'},2500)};
+voUI();
+const mins=m=>{const s=Math.round(m*60);return s===30?'חצי דקה':s<60?s+' שניות':s===60?'דקה אחת':s===120?'שתי דקות':s%60===30?`${Math.floor(m)} דקות וחצי`:`${Math.round(m)} דקות`};
+function saySeg(q){const w=Math.round((q[1]+(q[2]-q[1])*0)*S.ftp/100*G.wo.k);speak(q[0]<1?`${q[3].replace(/ \d+ מתוך \d+/,'')}, ${mins(q[0])}, ${w} ואט`:`${q[3]}. ${mins(q[0])}, ${w} ואט, קדנס ${cadT(q)}`,true)}
 function beep(f,ms=130){try{ac??=new AudioContext();if(ac.state==='suspended')ac.resume();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+ms/1000)}catch{}}
 // W: the running workout. i: segment, t: seconds inside it, k: the rider's own easier/harder factor
 function wStart(){const w=WO;G.wo=w?{w,i:0,t:0,k:1,low:0,ease:false,fail:0,cs:null,ps:null,m:'',mt:0,last:-1,tot:wLen(w)*60}:null;$('wo').hidden=!w;$('ride').classList.toggle('w',!!w);$('n-p').className=$('n-c').className='';if(w)$('w-g').innerHTML='';if(!w)return;
@@ -522,7 +541,7 @@ function wTick(dt,x){const o=G.wo;if(!o)return;o.t+=dt;
   if(!o.w.test&&T.ok&&dt){ // legs giving up: ease the trainer until the cadence is back
     if(x.c!==null&&x.c<45)o.low+=dt;else o.low=0;if(o.low>4&&q[0]>1)o.ease=true;else if(x.c===null||x.c>=60)o.ease=false}
   const tg=o.ease?Math.round(base*.5):base;G.erg=tg;if(G.demo)G.dw=tg;
-  const s=Math.ceil(left);if(s!==o.last){o.last=s;if(s<=3&&s>0&&dt)beep(660)}
+  const s=Math.ceil(left);if(s!==o.last){o.last=s;if(s<=3&&s>0&&dt)beep(660);if(!o.hi&&dt){o.hi=1;saySeg(q)}const nx=o.w.s[o.i+1];if(s===10&&q[0]>=1&&dt&&nx)speak(`עוד עשר שניות, ${nx[3].replace(/ \d+ מתוך \d+/,'')}`,true)}
   coach(o,q,tg,dt,x);txt('w-n',o.ease?'הקלה, העלה קדנס':q[3]);txt('w-t',tg+' W');txt('w-c',clock(s));const nx=o.w.s[o.i+1];
   txt('w-x',nx?`אחר כך: ${nx[3]}, ${Math.round(nx[1]*S.ftp/100*o.k)} ואט, קדנס ${cadT(nx)}`+(o.k!==1?`. עוצמה ${Math.round(o.k*100)}%`:''):'הקטע האחרון');
   let d=o.t;for(let i=0;i<o.i;i++)d+=o.w.s[i][0]*60;$('w-p').setAttribute('width',Math.min(300,d/(o.w.test?1260:o.tot)*300).toFixed(1));
@@ -535,9 +554,13 @@ function coach(o,q,tg,dt,x){const[lo,hi]=cadOf(q),c=x.c;txt('w-kt','קדנס '+c
   $('n-c').className=o.cs===null||settle?'':inC?'good':'off';
   const[m,k]=o.ease?['סובב מהר יותר','up']:settle?[`עכשיו ${cadT(q)} סל"ד`,'']:o.cs!==null&&o.cs<lo-2?['סובב מהר יותר ▲','up']:o.cs!==null&&o.cs>hi+2?['סובב לאט יותר ▼','dn']:q[0]>=1&&off>tol?[`תן עוד ${Math.round(off/5)*5} ואט`,'up']:q[0]>=1&&off<-tol?['פחות כוח','dn']:['מצוין, תמשיך','good'];
   const id=k+m.replace(/\d+/g,'');if(id!==o.m){o.mt+=dt;if(o.mt<1.2&&o.m&&!settle)return;o.m=id;o.mt=0}else o.mt=0;
-  txt('w-km',m);$('w-km').className=k}
-function wNext(){const o=G.wo;o.last=-1;o.low=0;if(++o.i<o.w.s.length){beep(990,260);return true}
-  if(o.w.test){finish();return false}G.wo=null;G.wdone=true;G.erg=0;if(G.demo){G.dw=150;$('dw').textContent=150}$('wo').hidden=true;$('n-p').className=$('n-c').className='';ergUI();box();beep(1200,500);flash('סיימת את האימון! אפשר להמשיך לרכוב חופשי, או ללחוץ עצור.',9000);return false}
+  txt('w-km',m);$('w-km').className=k;
+  // aloud: a new correction at once, a repeat every 20 seconds, praise only after a correction
+  if(settle&&!o.ease||q[0]*60-o.t<13)return;const now=Date.now(),line=o.ease?'הקלתי לך. סובב מהר יותר, ואני אחזיר את ההתנגדות':m;
+  if(k==='good'){if(o.vm&&o.vm!=='ok'&&now-said>4000&&speak('מצוין, תמשיך כך'))o.vm='ok'}
+  else if((id!==o.vm&&now-said>5000||now-said>20000)&&speak(line))o.vm=id}
+function wNext(){const o=G.wo;o.last=-1;o.low=0;o.vm='';if(++o.i<o.w.s.length){beep(990,260);saySeg(o.w.s[o.i]);return true}
+  if(o.w.test){finish();return false}G.wo=null;G.wdone=true;G.erg=0;if(G.demo){G.dw=150;$('dw').textContent=150}$('wo').hidden=true;$('n-p').className=$('n-c').className='';ergUI();box();beep(1200,500);speak('כל הכבוד, סיימת את האימון!',true);flash('סיימת את האימון! אפשר להמשיך לרכוב חופשי, או ללחוץ עצור.',9000);return false}
 $('w-').onclick=()=>{G.wo.k=Math.max(.5,+(G.wo.k-.05).toFixed(2));wTick(0,{p:live.p,c:null})};
 $('w+').onclick=()=>{G.wo.k=Math.min(1.5,+(G.wo.k+.05).toFixed(2));wTick(0,{p:live.p,c:null})};
 $('w-s').onclick=()=>{if(!G.wo||!G.run)return;G.wo.t=0;if(wNext())wTick(0,{p:live.p,c:null})};
@@ -767,7 +790,7 @@ function tick(){
   const q=at(G.r,G.d);control(clamp(q.g*(q.g>0?S.diff:S.diff/2)/100,-10,20),G.erg);
   txt('n-v',(G.v*3.6).toFixed(1));txt('n-p',Math.round(x.p));txt('n-h',x.h||'--');txt('n-c',x.c??'--');txt('n-g',(Math.round(q.g*10)/10||0).toFixed(1)+'%');$('grb').style.background=col(q.g);
   txt('n-d',(G.d/1000).toFixed(G.d>=1e4?1:2));txt('n-dt',`מ-${(G.r.len/1000).toFixed(1)} ק"מ`);txt('n-t',clock(G.t));$('n-t').style.fontSize=G.t>=3600?'min(17px,4.4vw)':'';$('n-t').style.lineHeight=G.t>=3600?'1.6':'';txt('n-a',Math.round(G.up));G.kw+=((moving?x.p:0)-G.kw)*Math.min(1,dt/5);txt('n-k',Math.round(kcal(G.kj)));txt('n-kr',Math.round(kcal(G.kw*3.6)/10)*10);
-  if(S.hr&&x.h>S.hr){G.hrs+=dt;if(G.hrs>3)flash(`דופק ${x.h}, מעל הגבול שקבעת. הורד קצב.`,2500)}else G.hrs=0;
+  if(S.hr&&x.h>S.hr){G.hrs+=dt;if(G.hrs>3&&Date.now()-(G.hv||0)>30000){G.hv=Date.now();speak(`הדופק ${x.h}, מעל הגבול שקבעת. הורד קצב`,true)}if(G.hrs>3)flash(`דופק ${x.h}, מעל הגבול שקבעת. הורד קצב.`,2500)}else G.hrs=0;
   profile(G.d);if(view==='V')pace();if(view==='P'){photos(G.d)}if(view==='3'&&map)moveMap(q);if(view!=='3'&&(view==='R'||$('photo').style.visibility==='hidden'))road(G.d,q.g);
   if(G.d>=G.r.len){if(G.wo){G.base+=G.d;G.d=G.pd=0;shotNow=null;flash('סוף המסלול. מתחילים אותו שוב, האימון ממשיך.')}else finish()}
 }
@@ -783,14 +806,14 @@ function pack(){return{name:`${G.r.name}${G.wn?', '+G.wn:''}, אופני ${G.bik
 function stats(a){const f=i=>a.rec.map(x=>x[i]),avg=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:0,p=f(2),h=f(3).filter(v=>v>0),c=f(4).filter(v=>v>0);
   let np=0;if(p.length>=30){const r=[];let s=0;p.forEach((v,i)=>{s+=v;if(i>=30)s-=p[i-30];if(i>=29)r.push((s/30)**4)});np=avg(r)**.25}
   return[[(a.d/1000).toFixed(2),'ק"מ'],[clock(a.t),'זמן רכיבה'],[(a.t?a.d/a.t*3.6:0).toFixed(1),'קמ"ש ממוצע'],[Math.round(a.up),"מ' טיפוס"],[Math.round(avg(p)),'ואט ממוצע'],[Math.round(np)||'--','ואט מנורמל'],[h.length?`${Math.round(avg(h))} / ${Math.max(...h)}`:'--','דופק ממוצע / מרבי'],[Math.round(avg(c))||'--','קדנס ממוצע'],[p.length?p.reduce((m,v)=>Math.max(m,v),0):'--','ואט מרבי'],[Math.round(kcal(a.kj)),'קלוריות (הערכה)'],...(a.ku===undefined?[]:[[Math.round(kcal(a.ku)),'מהן בעליות'],[a.d>=500?Math.round(kcal(a.kj)/a.d*1000):'--','קלוריות לק"מ'],[a.t>=60?Math.round(kcal(a.kj)/a.t*3600):'--','קלוריות לשעה']]),...(a.cq===undefined?[]:[[a.cq+'%','מהזמן בקדנס הנכון']])]}
-const sheet=(t,a,done)=>{$('sht').textContent=t;$('sum').innerHTML=stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');$('go').hidden=$('end').hidden=$('vset').hidden=done;$('vmsg').textContent='';$('end').textContent=G?.demo?'סיים הדגמה':'סיים ושמור';$('tcx').hidden=$('back').hidden=!done;if(done&&G?.demo)$('tcx').hidden=true;$('ftpr').hidden=true;$('sheet').hidden=false};
-$('stop').onclick=()=>{G.run=false;try{yt?.pauseVideo?.()}catch{}control(0,0);sheet('הרכיבה בהפסקה',pack(),false)};
+const sheet=(t,a,done)=>{$('sht').textContent=t;$('sum').innerHTML=stats(a).map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');$('vo2').hidden=done||!G?.wo;$('go').hidden=$('end').hidden=$('vset').hidden=done;$('vmsg').textContent='';$('end').textContent=G?.demo?'סיים הדגמה':'סיים ושמור';$('tcx').hidden=$('back').hidden=!done;if(done&&G?.demo)$('tcx').hidden=true;$('ftpr').hidden=true;$('sheet').hidden=false};
+$('stop').onclick=()=>{clearTimeout(vTimer);TTS?.cancel();G.run=false;try{yt?.pauseVideo?.()}catch{}control(0,0);sheet('הרכיבה בהפסקה',pack(),false)};
 $('go').onclick=()=>{G.run=true;G.last=performance.now();$('sheet').hidden=true};
 $('end').onclick=()=>finish();
 $('ftpb').onclick=()=>{const v=+$('ftpb').dataset.v;S.ftp=v;$('s-ftp').value=v;store.set('set',S);listW();$('ftpt').textContent=`ה-FTP עודכן ל-${v} ואט, וכל האימונים הותאמו.`;$('ftpb').hidden=true};
 let shown=null;
 function saveRide(a){const l=store.get('hist',[]);l.unshift(a);while(l.length&&!store.set('hist',l.slice(0,30))){if(l.length===1)return false;l.pop()}try{localStorage.removeItem('ride.draft')}catch{}return true}
-function finish(){G.done=true;try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?'הגעת לסוף המסלול!':'סיכום הרכיבה';
+function finish(){G.done=true;if(G.test){clearTimeout(vTimer);TTS?.cancel();speak('המבחן הסתיים. כל הכבוד!',true)}try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?'הגעת לסוף המסלול!':'סיכום הרכיבה';
   if(G.demo)t+=' (הדגמה, לא נשמרת)';else if(a.rec.length&&!saveRide(a))t+=' (לא נשמר בטלפון, הורד את הקובץ)';sheet(t,a,true);const nf=G.test&&!G.demo?ftpFrom(a.rec):0;if(nf>=50&&nf<=600){$('ftpt').textContent=`לפי המבחן, ה-FTP שלך הוא בערך ${nf} ואט (עכשיו מוגדר ${S.ftp}).`;$('ftpb').dataset.v=nf;$('ftpb').textContent='עדכן ל-'+nf;$('ftpb').hidden=false;$('ftpr').hidden=false}lock?.release?.();hist()}
 $('back').onclick=()=>{dropFilm();G=null;WO=null;listW();map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
 function tcx(a){const iso=s=>new Date(a.t0+s*1000).toISOString();
