@@ -98,6 +98,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 .bt{width:100%;border-collapse:collapse;font-size:16px}.bt td,.bt th{padding:7px 0;border-bottom:1px solid #e2dfd5;text-align:right;font-weight:400}.bt th{color:var(--mut);font-size:14px}.bt td:nth-child(2){font-weight:700}
 #mu{position:fixed;inset:0;z-index:8;background:rgba(23,24,26,.72);display:grid;align-items:end;overflow:auto}#mu[hidden]{display:none}#mu>div{background:#fff;color:var(--ink);border-radius:18px 18px 0 0;padding:18px 18px 26px;width:min(100%,560px);margin:auto auto 0}
 #mun{margin:12px 0;font-weight:700;overflow-wrap:anywhere}#muc{flex-wrap:nowrap;margin-bottom:12px}#muc button{flex:1;min-height:58px;font-size:22px}#muc #mug{flex:2;font-size:19px}#muc[hidden],#muv[hidden]{display:none}#muv{margin-bottom:12px}#mua a{display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}#wxr #mub{padding:6px 10px;vertical-align:bottom}
+.rv{background:var(--soft);border-radius:14px;padding:16px;margin-bottom:24px}.rv h2{font-size:24px;margin:0 0 8px}.rv h3{font-size:18px;margin:14px 0 4px;display:flex;align-items:center;gap:8px}.rv h3::before{content:'';width:12px;height:12px;border-radius:50%;background:#1c6dd0}.rv h3.g::before{background:#2c7a3f}.rv h3.x::before{background:#e07b00}.rv ul{margin:0;padding-inline-start:22px}.rv li{margin:4px 0}.rv .row{margin-top:16px}.rv table{background:#fff;border-radius:10px;font-size:15px}.rv td,.rv th{padding:7px 8px}.rv .note{margin:8px 0 0}
 #an{position:fixed;inset:0;z-index:7;background:var(--bg);overflow:auto;padding:16px max(16px,4vw) 40px}#an[hidden]{display:none}#an>div{max-width:720px;margin:auto}#anx{position:sticky;top:0;z-index:2;width:100%;margin-bottom:14px}#ans{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;margin:0 0 22px}#ans b{display:block;font-size:24px;line-height:1.1;direction:ltr;text-align:right}#ans span{font-size:14px;color:var(--mut)}
 #shc:not(:empty),#oec:not(:empty){margin-top:24px}
 #hist div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:12px 0;border-bottom:1px solid #d9d6cb}
@@ -242,6 +243,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <h2>אימונים אישיים</h2>
 <p>בחר אימון ואחריו מסלול. ה-KICKR מחזיק אותך על הוואטים של כל קטע, והמסך אומר לך מתי לסובב מהר יותר או לאט יותר. אפשר גם לרכוב בלי אימון.</p>
 <div id="wcat" class="chips"></div>
+<select id="wln" aria-label="אורך האימון" style="max-width:210px;margin-bottom:12px"><option value="a">כל האורכים</option><option value="s">עד 45 דקות</option><option value="m">46 עד 70 דקות</option><option value="l">יותר מ-70 דקות</option></select>
 <div id="wos"></div>
 <p id="wd" role="status"></p>
 <div class="row"><button type="button" id="vo"></button><button type="button" id="vot" class="lt">נסה את הקול</button></div>
@@ -631,18 +633,71 @@ const WOS=[
  {id:'vo2',n:'VO2 Max 5 × 3',c:'קטעים חזקים של 3 דקות. מעלה את צריכת החמצן המרבית.',s:[warm(12),...sets(5,[seg(3,113,113,'VO2 Max')],rest(3)),cool()]},
  {id:'vo2s',n:'VO2 Max 30/30',c:'חצי דקה חזק וחצי דקה קל. אינטנסיבי, אבל עובר מהר.',s:[warm(12),...Array.from({length:3},(_,k)=>[...sets(8,[seg(.5,120,120,'חזק')],rest(.5)),...rest(k<2?4:1)]).flat(),cool()]},
  {id:'spr',n:'ספרינטים',c:'שמונה התפרצויות של חצי דקה עם מנוחה ארוכה ביניהן.',s:[warm(12),...sets(8,[seg(.5,150,150,'ספרינט')],rest(3.5,55)),cool()]}];
-{const g={ftp:'str',rec:'end',end1:'end',end2:'end',tempo:'end',ss1:'str',ss2:'str',thr:'str',ou:'str',vo2:'vo2',vo2s:'vo2',spr:'vo2'};WOS.forEach(w=>w.g=g[w.id])}
+{const g={ftp:'str',rec:'end',end1:'end',end2:'end',tempo:'end',ss1:'ss',ss2:'ss',thr:'str',ou:'str',vo2:'vo2',vo2s:'vo2',spr:'spr'};WOS.forEach(w=>w.g=g[w.id])}
 WOS.push(
  {id:'c1',g:'cad',n:'מדרגות קדנס 80-90-100-110',c:'הוואטים כמעט לא משתנים, רק מהירות הרגליים עולה. מלמד לסובב חלק.',s:[warm(8),...sets(3,[seg(2,68,68,'מדרגה',80),seg(2,68,68,'מדרגה',90),seg(2,68,68,'מדרגה',100),seg(1,68,68,'מדרגה',110)],rest(3,50,85)),cool(6)]},
  {id:'c2',g:'cad',n:'רגליים מהירות',c:'שמונה קטעים של דקה בקדנס 110 על התנגדות קלה.',s:[warm(8),...sets(8,[seg(1,65,65,'מהיר',110)],rest(2,55,85)),cool(6)]},
  {id:'c3',g:'cad',n:'כוח בקדנס נמוך',c:'הילוך כבד בקדנס 60, כמו עלייה תלולה. אם הברך כואבת, עוצרים.',s:[warm(12),...sets(4,[seg(5,82,82,'כוח',60)],rest(4,55,90)),cool()]},
  {id:'c4',g:'cad',n:'הכנה לעליות',c:'בכל טיפוס עוברים בין קדנס 70 כבד לקדנס 90 קליל, באותם ואטים.',s:[warm(),...sets(3,[seg(3,88,88,'טיפוס כבד',70),seg(3,88,88,'טיפוס קליל',90),seg(3,88,88,'טיפוס כבד',70),seg(3,88,88,'טיפוס קליל',90)],rest(5,55,85)),cool()]},
  {id:'c5',g:'cad',n:'אימון בוקר קצר',c:'קצת מהכול לפני העבודה: קדנס וגם ואטים שמשתנים.',s:[warm(6),...sets(3,[seg(3,80,80,'קצב',80),seg(2,95,95,'חזק',95),seg(1,65,65,'מהיר',110),seg(2,55,55,'קל',85)],[]),cool(5)]},
- {id:'att',g:'vo2',n:'התקפות בטיפוס',c:'טיפוס יציב, התקפה של דקה ומיד חזרה לקצב, כמו בטור.',s:[warm(12),...sets(3,[seg(4,86,86,'טיפוס',80),seg(1,120,120,'התקפה',100),seg(4,84,84,'חזרה לקצב',85)],rest(5,50,85)),cool()]},
+ {id:'att',g:'race',n:'התקפות בטיפוס',c:'טיפוס יציב, התקפה של דקה ומיד חזרה לקצב, כמו בטור.',s:[warm(12),...sets(3,[seg(4,86,86,'טיפוס',80),seg(1,120,120,'התקפה',100),seg(4,84,84,'חזרה לקצב',85)],rest(5,50,85)),cool()]},
  {id:'pyr',g:'vo2',n:'פירמידה 1-2-3-4-3-2-1',c:'המאמצים מתארכים ואז מתקצרים, עם מנוחה באותו אורך.',s:[warm(12),...[1,2,3,4,3,2,1].flatMap((m,i)=>[seg(m,107,107,`מאמץ ${m} דק'`,95),...(i<6?rest(m,50,85):[])]),cool()]},
  {id:'v40',g:'vo2',n:'VO2 Max 40/20',c:'40 שניות חזק, 20 שניות קל. קשה, רק ליום שבו אתה רענן.',s:[warm(12),...Array.from({length:3},(_,k)=>[...sets(8,[seg(2/3,115,115,'חזק',100)],rest(1/3,50,90)),...rest(k<2?5:1,50,85)]).flat(),cool()]},
  {id:'end3',g:'end',n:'סיבולת עם קדנס משתנה',c:'שעה נוחה. כל 5 דקות משנים את מהירות הרגליים.',s:[warm(8),...sets(3,[seg(5,66,66,'סיבולת',75),seg(5,66,66,'סיבולת',85),seg(5,66,66,'סיבולת',95)],[]),cool(7)]});
-const WC=[['all','הכול'],['cad','קדנס'],['end','סיבולת'],['str','כוח וסף'],['vo2','VO2 Max וספרינטים'],['own','שלי']];let wcat='all';
+// k sets of (on), with (off) between them
+const I=(k,m,p,n,r,rp=50,c)=>sets(k,[seg(m,p,p,n,c)],rest(r,rp)),grp=(k,f,r)=>Array.from({length:k},(_,i)=>[...f(i),...(i<k-1?rest(r):[])]).flat();
+for(const[id,g,n,c,...q]of[
+ ['e45','end','סיבולת קצרה 45 דקות','קצב נוח ורציף, ליום עם מעט זמן.',warm(7),seg(32,65,65,'סיבולת'),cool(6)],
+ ['e75','end','סיבולת 75 דקות','שלושה קטעים נוחים עם דקה קלה ביניהם.',warm(),...I(3,18,68,'סיבולת',1,50),cool(9)],
+ ['e120','end','סיבולת שעתיים','לסוף שבוע. שותים ואוכלים תוך כדי, ושומרים על קצב שיחה.',warm(),...sets(4,[seg(20,64,64,'סיבולת'),seg(4,73,73,'קצת יותר חזק')],[]),cool(14)],
+ ['ewv','end','סיבולת עם גלים','כל 8 דקות נוחות באות 2 דקות בטמפו.',warm(8),...sets(5,[seg(8,66,66,'סיבולת'),seg(2,82,82,'טמפו')],[]),cool(7)],
+ ['ebr','end','סיבולת עם האצות','רכיבה נוחה עם חצי דקה מהירה מדי פעם, שמעירה את הרגליים.',warm(8),...sets(6,[seg(7,66,66,'סיבולת'),seg(.5,112,112,'האצה',105)],[]),cool(7)],
+ ['epr','end','סיבולת מתגברת','כל רבע שעה קצת יותר חזק, עד טמפו.',seg(15,55,60,'קל'),seg(15,67,67,'סיבולת'),seg(15,75,75,'סיבולת גבוהה'),seg(10,84,84,'טמפו'),cool(7)],
+ ['etp3','end','טמפו (Tempo) 3 × 12','מאמץ בינוני בשלושה חלקים, מתאים כהתחלה.',warm(),...I(3,12,80,'טמפו',4,55),cool()],
+ ['etp40','end','טמפו (Tempo) 40 דקות ברצף','ריכוז וקצב אחיד, בלי הפסקות.',warm(),seg(40,79,79,'טמפו'),cool()],
+ ['s46','ss','סוויט ספוט (Sweet Spot) 4 × 6','היכרות עם סוויט ספוט: קטעים קצרים שקל להחזיק.',warm(),...I(4,6,89,'סוויט ספוט',3,55),cool(7)],
+ ['s58','ss','סוויט ספוט (Sweet Spot) 5 × 8','חמישה קטעים קצרים שמצטברים ל-40 דקות עבודה.',warm(),...I(5,8,90,'סוויט ספוט',3,55),cool()],
+ ['s312','ss','סוויט ספוט (Sweet Spot) 3 × 12','הצעד הבא אחרי 3 × 10.',warm(),...I(3,12,90,'סוויט ספוט',4,55),cool()],
+ ['s315','ss','סוויט ספוט (Sweet Spot) 3 × 15','45 דקות עבודה. אימון בסיס מצוין לטיפוסים.',warm(),...I(3,15,89,'סוויט ספוט',5,55),cool()],
+ ['s130','ss','סוויט ספוט (Sweet Spot) 30 דקות ברצף','קטע אחד ארוך, כמו טיפוס של חצי שעה.',warm(12),seg(30,88,88,'סוויט ספוט'),cool()],
+ ['s230','ss','סוויט ספוט (Sweet Spot) 2 × 30','ארוך וקשה, למי שכבר מסיים 2 × 20 בנוח.',warm(12),...I(2,30,88,'סוויט ספוט',6,55),cool(10)],
+ ['sca','ss','סוויט ספוט עם שינויי קדנס','אותם ואטים, פעם כבד ופעם קליל.',warm(),...grp(3,()=>[seg(4,89,89,'כבד',72),seg(4,89,89,'קליל',95),seg(4,89,89,'כבד',72)],4),cool()],
+ ['sbu','ss','סוויט ספוט עם פריצות','בכל 3 דקות באה חצי דקה חזקה, ואז חוזרים לקצב.',warm(),...grp(3,()=>sets(3,[seg(3,88,88,'סוויט ספוט'),seg(.5,115,115,'פריצה',100)],[]),5),cool()],
+ ['t55','str','סף (Threshold) 5 × 5','קטעים קצרים על הסף, כניסה טובה לאימוני סף.',warm(),...I(5,5,100,'סף',3),cool()],
+ ['t48','str','סף (Threshold) 4 × 8','32 דקות על הסף. קלאסיקה להעלאת FTP.',warm(),...I(4,8,99,'סף',4),cool()],
+ ['t215','str','סף (Threshold) 2 × 15','שני קטעים ארוכים קצת מתחת ל-FTP.',warm(12),...I(2,15,96,'סף',6),cool()],
+ ['t220','str','סף (Threshold) 2 × 20','האימון המוכר ביותר לשיפור FTP. קשה.',warm(12),...I(2,20,95,'סף',7),cool(10)],
+ ['tld','str','סולם יורד 10-8-6-4','הקטעים מתקצרים והוואטים עולים.',warm(),seg(10,95,95,'סף 10 דק\''),...rest(4),seg(8,98,98,'סף 8 דק\''),...rest(4),seg(6,102,102,'סף 6 דק\''),...rest(4),seg(4,106,106,'סף 4 דק\''),cool()],
+ ['ou11','str','מעל ומתחת לסף, דקה-דקה','מחליפים כל דקה בין קצת מתחת לקצת מעל.',warm(),...grp(4,()=>sets(4,[seg(1,91,91,'מתחת לסף'),seg(1,108,108,'מעל הסף')],[]),4),cool()],
+ ['tlo','str','סף בקדנס נמוך','כוח לעליות תלולות, בקדנס 65. אם הברך כואבת, עוצרים.',warm(12),...I(3,8,94,'סף כבד',5,50,65),cool()],
+ ['tup','str','טיפוס מדורג','טיפוס רצוף של 35 דקות שמתחזק עד הפסגה.',warm(12),seg(10,86,86,'רגלי ההר'),seg(10,91,91,'אמצע'),seg(10,96,96,'לקראת הסוף'),seg(5,102,102,'הפסגה'),cool(10)],
+ ['v52','vo2','VO2 Max קצר 5 × 2','חצי שעה וקצת, ליום שאין בו זמן.',warm(10),...I(5,2,112,'VO2 Max',2),cool(5)],
+ ['s210','ss','סוויט ספוט קצר 2 × 10','הרבה תועלת בפחות מ-40 דקות.',warm(8),...I(2,10,90,'סוויט ספוט',4,55),cool(6)],
+ ['t35','str','סף קצר 3 × 5','נגיעה בסף בלי להתרוקן.',warm(10),...I(3,5,100,'סף',3),cool(6)],
+ ['p615','spr','ספרינטים קצר 6 × 15 שניות','חצי שעה עם שש התפרצויות.',warm(10),...I(6,.25,175,'ספרינט',2.75,55,110),cool(5)],
+ ['v62','vo2','VO2 Max 6 × 2','היכרות עם VO2 Max. קצר, עם מנוחה ארוכה.',warm(12),...I(6,2,113,'VO2 Max',3),cool()],
+ ['v44','vo2','VO2 Max 4 × 4','הפורמט המוכר ביותר לשיפור הלב והריאות.',warm(12),...I(4,4,108,'VO2 Max',4),cool()],
+ ['v54','vo2','VO2 Max 5 × 4','הצעד הבא אחרי 4 × 4.',warm(12),...I(5,4,108,'VO2 Max',4),cool()],
+ ['v63','vo2','VO2 Max 6 × 3','18 דקות של מאמץ גבוה. קשה.',warm(12),...I(6,3,112,'VO2 Max',3),cool()],
+ ['v45','vo2','VO2 Max 4 × 5','קטעים ארוכים, קרוב לסף מלמעלה.',warm(12),...I(4,5,106,'VO2 Max',5),cool()],
+ ['v82','vo2','VO2 Max 8 × 2','מאמץ ומנוחה באותו אורך.',warm(12),...I(8,2,116,'VO2 Max',2),cool()],
+ ['v11','vo2','VO2 Max דקה-דקה','שלוש סדרות של חמש דקות חזקות, דקה כן ודקה לא.',warm(12),...grp(3,()=>I(5,1,119,'חזק',1),5),cool()],
+ ['vfs','vo2','VO2 Max עם פתיחה חזקה','דקה חזקה מאוד ואז שתי דקות להחזיק. הדופק עולה מהר.',warm(12),...grp(5,()=>[seg(1,120,120,'פתיחה',100),seg(2,107,107,'להחזיק')],3),cool()],
+ ['p15','spr','ספרינטים של 15 שניות','עשר התפרצויות קצרות. הרבה מנוחה, בלי לחסוך.',warm(12),...I(10,.25,180,'ספרינט',2.75,55,110),cool()],
+ ['p60','spr','דקות אנאירוביות 6 × 1','דקה כמעט מלאה, ואז 4 דקות מנוחה.',warm(12),...I(6,1,132,'חזק מאוד',4,50,105),cool()],
+ ['ptm','spr','ספרינט מתוך טמפו','מאיצים כשהרגליים כבר עייפות, כמו בסוף מרוץ.',warm(),...sets(5,[seg(5,80,80,'טמפו'),seg(.25,175,175,'ספרינט',110),seg(2,55,55,'קל')],[]),cool()],
+ ['cpy','cad','פירמידת קדנס','עולים מ-70 עד 110 וחוזרים, באותם ואטים.',warm(8),...[70,80,90,100,110,100,90,80,70].map(x=>seg(3,70,70,'מדרגה',x)),cool(6)],
+ ['cth','cad','קדנס גבוה במאמץ','סוויט ספוט בקדנס 100. מקל על הברכיים ומעמיס על הנשימה.',warm(),...I(4,6,87,'קליל ומהיר',4,55,100),cool()],
+ ['cen','cad','שעה של רגליים חלקות','סיבולת עם 2 דקות מהירות בכל 6 דקות.',warm(8),...sets(7,[seg(4,65,65,'נוח',85),seg(2,65,65,'מהיר',105)],[]),cool(8)],
+ ['rcr','race','קריטריום','האצות של 15 שניות מכל פינה, כמו במרוץ בעיר.',warm(12),...grp(4,()=>sets(6,[seg(.25,150,150,'האצה',105),seg(.75,76,76,'בדבוקה',90)],[]),4),cool()],
+ ['rbr','race','הבריחה','תוקפים, מתנתקים, ומחזיקים לבד עד הסיום.',warm(12),seg(10,75,75,'בדבוקה'),seg(1,130,130,'התקפה',105),seg(12,94,94,'בבריחה'),seg(3,80,80,'נושמים'),seg(8,97,97,'הפער מצטמצם'),seg(.5,150,150,'ספרינט',110),cool(10)],
+ ['rtt','race','נג"ש 30 דקות','נגד השעון: פתיחה רגועה, קצב אחיד וסיום חזק.',warm(14),seg(5,92,92,'פתיחה'),seg(20,96,96,'קצב'),seg(5,101,101,'סיום'),cool(10)],
+ ['rmt','race','שלב הררי','שלושה הרים בשעה וחצי, וכל אחד קשה מהקודם.',warm(12),seg(14,84,84,'הר ראשון',80),seg(6,52,52,'ירידה'),seg(14,89,89,'הר שני',80),seg(6,52,52,'ירידה'),seg(14,93,93,'הר שלישי',78),seg(1,120,120,'לפסגה',90),cool(12)],
+ ['rpo','race',"סיום על הפוג'ו",'כמו מילאנו סן רמו: רכיבה ארוכה, טיפוס, התקפה וספרינט.',warm(),seg(25,68,68,'לאורך הים'),seg(6,95,95,'הצ\'יפרסה'),seg(5,75,75,'למטה'),seg(5,102,102,"הפוג'ו"),seg(1,125,125,'התקפה',100),seg(2,70,70,'ירידה'),seg(.5,160,160,'ספרינט',110),cool(9)]])WOS.push({id,g,n,c,s:q});
+// how hard: the usual training load, 100 = an hour at FTP
+const wLoad=w=>{let t=0,x=0;for(const q of w.s){const p=(q[1]+q[2])/200;t+=q[0];x+=q[0]*p**4}return t/60*Math.sqrt(x/t)*100};
+const wHard=w=>{if(w.test)return'קשה מאוד';const l=wLoad(w),m=Math.max(...w.s.map(q=>q[1]))/100,v=l+(m>1.03?18:0);return v<42?'קל':v<68?'בינוני':v<92?'קשה':'קשה מאוד'};
+const WC=[['all','הכול'],['end','סיבולת וטמפו'],['ss','סוויט ספוט'],['str','סף ו-FTP'],['vo2','VO2 Max'],['spr','ספרינטים'],['cad','קדנס'],['race','כמו במרוץ'],['own','שלי']];let wcat='all';
 let mine=store.get('wos',[]),WO=null;
 const mkS=m=>[...(m.w?[warm(m.w)]:[]),...sets(m.r,[seg(m.a,m.p,m.p,'מאמץ',m.k||undefined)],m.b?rest(m.b):[]),...(m.c?[cool(m.c)]:[])];
 const allW=()=>[...WOS,...mine.map(m=>({id:m.id,n:m.n,c:`${m.r} × ${m.a} דקות ב-${m.p}% מה-FTP${m.k?`, קדנס ${m.k}`:''}.`,s:mkS(m),own:1,g:'own'}))];
@@ -651,8 +706,8 @@ const zc=p=>p<56?'#9a9da1':p<76?'#8ec5e8':p<88?'#a8d08d':p<95?'#ffd21f':p<106?'#
 function wGraph(w){const L=w.test?21:wLen(w);let x=0;const mx=w.test?150:Math.max(110,...w.s.map(q=>Math.max(q[1],q[2])));
   return w.s.map(q=>{const a=x/L*300,b=(x+=q[0])/L*300;return a>=300?'':`<path d="M${a.toFixed(1)} 50V${(50-q[1]/mx*50).toFixed(1)}L${(b-.8).toFixed(1)} ${(50-q[2]/mx*50).toFixed(1)}V50Z" fill="${zc((q[1]+q[2])/2)}" stroke="#17181a" stroke-width=".5" vector-effect="non-scaling-stroke"/>`}).join('')}
 function listW(){$('wftp').textContent=S.ftp;$('wos').innerHTML='';$('wcat').innerHTML=WC.filter(([k])=>k!=='own'||mine.length).map(([k,n])=>`<button type="button" class="${k===wcat?'on':'lt'}" data-g="${k}" aria-pressed="${k===wcat}">${n}</button>`).join('');
-  for(const w of allW()){if(wcat!=='all'&&w.g!==wcat)continue;const b=document.createElement('button'),t=document.createElement('b'),c=document.createElement('span'),l=document.createElement('strong');b.type='button';b.dataset.w=w.id;const on=WO?.id===w.id;b.className=on?'on':'';b.setAttribute('aria-pressed',on);
-    t.textContent=w.n;c.textContent=w.c;l.textContent=w.test?'עד 20 דקות בערך':`${Math.round(wLen(w))} דקות`;b.append(t,l,c);b.insertAdjacentHTML('beforeend',`<svg class="wg" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true">${wGraph(w)}</svg>`);$('wos').append(b)}
+  for(const w of allW()){if(wcat!=='all'&&w.g!==wcat)continue;const ln=wLen(w),lim=$('wln').value;if(lim==='s'&&ln>45||lim==='m'&&(ln<=45||ln>70)||lim==='l'&&ln<=70)continue;const b=document.createElement('button'),t=document.createElement('b'),c=document.createElement('span'),l=document.createElement('strong');b.type='button';b.dataset.w=w.id;const on=WO?.id===w.id;b.className=on?'on':'';b.setAttribute('aria-pressed',on);
+    t.textContent=w.n;c.textContent=w.c;l.textContent=w.test?'עד 20 דקות בערך':`${Math.round(ln)} דקות, ${wHard(w)}`;b.append(t,l,c);b.insertAdjacentHTML('beforeend',`<svg class="wg" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true">${wGraph(w)}</svg>`);$('wos').append(b)}
   $('wsel').hidden=!WO;$('wd').textContent='';
   if(WO){$('wseln').textContent='האימון שנבחר: '+WO.n;const pk=WO.s.filter(x=>x[3]!=='חימום').map(x=>x[1]),d=$('wd');
     d.textContent=WO.test?'נבחר מבחן FTP. בחר מסלול כדי להתחיל. ':`נבחר ${WO.n}. החלק החזק: ${Math.round(Math.max(...pk)*S.ftp/100)} ואט. בחר מסלול כדי להתחיל. `;
@@ -660,8 +715,9 @@ function listW(){$('wftp').textContent=S.ftp;$('wos').innerHTML='';$('wcat').inn
     if(WO.own){const x=document.createElement('button');x.type='button';x.className='lt';x.textContent='מחק את האימון';x.onclick=()=>{mine=mine.filter(m=>m.id!==WO.id);store.set('wos',mine);WO=null;if(!mine.length&&wcat==='own')wcat='all';listW()};r.append(x)}d.append(r)}}
 $('wos').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const x=$('wos').scrollLeft;WO=WO?.id===b.dataset.w?null:allW().find(w=>w.id===b.dataset.w);listW();$('wos').scrollLeft=x});
 $('wcat').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){wcat=b.dataset.g;listW();$('wos').scrollLeft=0}});
+$('wln').onchange=()=>{listW();$('wos').scrollLeft=0};
 $('woff').onclick=()=>{WO=null;listW()};
-$('wmk').addEventListener('submit',e=>{e.preventDefault();const v=i=>+$('m-'+i).value,m={id:'m'+Date.now(),n:$('m-n').value.trim()||'האימון שלי',w:v('w'),r:v('r'),a:v('a'),p:v('p'),b:v('b'),c:v('c'),k:v('k')};if(wcat!=='own')wcat='all';
+$('wmk').addEventListener('submit',e=>{e.preventDefault();const v=i=>+$('m-'+i).value,m={id:'m'+Date.now(),n:$('m-n').value.trim()||'האימון שלי',w:v('w'),r:v('r'),a:v('a'),p:v('p'),b:v('b'),c:v('c'),k:v('k')};if(wcat!=='own')wcat='all';$('wln').value='a';
   mine.push(m);store.set('wos',mine);WO=allW().find(w=>w.id===m.id);listW();$('wos').lastElementChild.scrollIntoView({block:'center'})});
 $('s-ftp').addEventListener('input',()=>listW());
 listW();
@@ -688,7 +744,9 @@ function beep(f,ms=130){try{ac??=new AudioContext();if(ac.state==='suspended')ac
 function wStart(){const w=WO;G.wo=w?{w,i:0,t:0,k:1,low:0,ease:false,fail:0,cs:null,ps:null,m:'',mt:0,last:-1,tot:wLen(w)*60}:null;$('wo').hidden=!w;$('ride').classList.toggle('w',!!w);$('n-p').className=$('n-c').className='';if(w)$('w-g').innerHTML='';if(!w)return;
   $('w-g').setAttribute('viewBox','0 0 300 50');$('w-g').innerHTML=wGraph(w)+'<rect id="w-p" x="0" y="0" width="0" height="50" fill="#17181a" opacity=".6"/>';$('w-s').hidden=!!w.test;$('w-').hidden=$('w+').hidden=!!w.test;wTick(0,{p:0,c:null})}
 const wTarget=()=>{const o=G.wo,q=o.w.s[o.i];return Math.max(30,Math.round((q[1]+(q[2]-q[1])*o.t/(q[0]*60))*S.ftp/100*o.k))};
-function wTick(dt,x){const o=G.wo;if(!o)return;o.t+=dt;
+// averages of each finished segment: name, minutes, target W, W, heart rate, cadence, % of FTP
+function segEnd(o){const a=o.sa,q=o.w.s[o.i];o.sa=null;if(a&&q&&a[0]>=12)G.sg.push([q[3],+(a[0]/60).toFixed(1),Math.round(a[4]/a[0]),Math.round(a[1]/a[0]),a[5]?Math.round(a[2]/a[5]):0,a[6]?Math.round(a[3]/a[6]):0,Math.round((q[1]+q[2])/2)])}
+function wTick(dt,x){const o=G.wo;if(!o)return;if(dt){const a=o.sa??=[0,0,0,0,0,0,0];a[0]+=dt;a[1]+=x.p*dt;a[4]+=wTarget()*dt;if(x.h){a[2]+=x.h*dt;a[5]+=dt}if(x.c>0){a[3]+=x.c*dt;a[6]+=dt}}o.t+=dt;
   while(o.t>=o.w.s[o.i][0]*60){o.t-=o.w.s[o.i][0]*60;if(!wNext())return}
   const q=o.w.s[o.i],left=q[0]*60-o.t,base=wTarget();
   if(!o.w.test&&T.ok&&dt){ // legs giving up: ease the trainer until the cadence is back
@@ -703,7 +761,7 @@ function wTick(dt,x){const o=G.wo;if(!o)return;o.t+=dt;
 function coach(o,q,tg,dt,x){const[lo,hi]=cadOf(q),c=x.c;txt('w-kt','קדנס '+cadT(q));if(!dt)return;
   o.cs=c===null?null:o.cs===null?c:o.cs+(c-o.cs)*Math.min(1,dt/1.2);o.ps=o.ps===null?x.p:o.ps+(x.p-o.ps)*Math.min(1,dt/2);
   const settle=o.t<Math.min(7,q[0]*15),inC=o.cs!==null&&o.cs>=lo-2&&o.cs<=hi+2,off=tg-o.ps,tol=Math.max(12,tg*.1);
-  if(!settle&&o.cs!==null){G.cg[1]+=dt;if(inC)G.cg[0]+=dt}
+  if(!settle&&o.cs!==null){G.cg[1]+=dt;if(inC)G.cg[0]+=dt}if(!settle&&q[0]>=1){G.pg[1]+=dt;if(Math.abs(off)<=tol)G.pg[0]+=dt}
   $('n-c').className=o.cs===null||settle?'':inC?'good':'off';
   const[m,k]=o.ease?['סובב מהר יותר','up']:settle?[`עכשיו ${cadT(q)} סל"ד`,'']:o.cs!==null&&o.cs<lo-2?['סובב מהר יותר ▲','up']:o.cs!==null&&o.cs>hi+2?['סובב לאט יותר ▼','dn']:q[0]>=1&&off>tol?[`תן עוד ${Math.round(off/5)*5} ואט`,'up']:q[0]>=1&&off<-tol?['פחות כוח','dn']:['מצוין, תמשיך','good'];
   const id=k+m.replace(/\d+/g,'');if(id!==o.m){o.mt+=dt;if(o.mt<1.2&&o.m&&!settle)return;o.m=id;o.mt=0}else o.mt=0;
@@ -712,7 +770,7 @@ function coach(o,q,tg,dt,x){const[lo,hi]=cadOf(q),c=x.c;txt('w-kt','קדנס '+c
   if(settle&&!o.ease||q[0]*60-o.t<13)return;const now=Date.now(),line=o.ease?'הקלתי לך. סובב מהר יותר, ואני אחזיר את ההתנגדות':m;
   if(k==='good'){if(o.vm&&o.vm!=='ok'&&now-said>4000&&speak('מצוין, תמשיך כך'))o.vm='ok'}
   else if((id!==o.vm&&now-said>5000||now-said>20000)&&speak(line))o.vm=id}
-function wNext(){const o=G.wo;o.last=-1;o.low=0;o.vm='';if(++o.i<o.w.s.length){beep(990,260);saySeg(o.w.s[o.i]);return true}
+function wNext(){const o=G.wo;segEnd(o);o.last=-1;o.low=0;o.vm='';if(++o.i<o.w.s.length){beep(990,260);saySeg(o.w.s[o.i]);return true}
   if(o.w.test){finish();return false}G.wo=null;G.wdone=true;G.erg=0;if(G.demo){G.dw=150;$('dw').textContent=150}$('wo').hidden=true;$('n-p').className=$('n-c').className='';ergUI();box();beep(1200,500);speak('כל הכבוד, סיימת את האימון!',true);flash('סיימת את האימון! אפשר להמשיך לרכוב חופשי, או ללחוץ עצור.',9000);return false}
 $('w-').onclick=()=>{G.wo.k=Math.max(.5,+(G.wo.k-.05).toFixed(2));wTick(0,{p:live.p,c:null})};
 $('w+').onclick=()=>{G.wo.k=Math.min(1.5,+(G.wo.k+.05).toFixed(2));wTick(0,{p:live.p,c:null})};
@@ -1243,7 +1301,7 @@ addEventListener('pagehide',keepNow);document.addEventListener('visibilitychange
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(G&&!G.done||O&&!O.done))awake()});
 function start(r){
   r.key??=r.name;
-  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,ku:0,kw:0,cg:[0,0],rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:false,still:0,dw:150,erg:0,hrs:0,bike:bike(),o:null,dir:1,wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
+  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,ku:0,kw:0,cg:[0,0],pg:[0,0],sg:[],rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:false,still:0,dw:150,erg:0,hrs:0,bike:bike(),o:null,dir:1,wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
   {const h=okImg(BK.img[G.bike.id]);$('rb').className='pic '+(h?'ph':'dr');$('rb').innerHTML=bikePic(G.bike);G.wh=[...$('rb').querySelectorAll('.wh')];G.cr=$('rb').querySelector('.cr')}
   grZero();grDraw();$('tb').textContent='פנה חזרה';shots=[];line=[];street.clear();shotNow=null;imgTok++;face=0;mapR=null;brg=0;for(const i of ['i0','i1']){$(i).classList.remove('show');$(i).removeAttribute('src')}
   $('photo').style.visibility='hidden';$('cap').textContent='';$('cap').hidden=true;$('sheet').hidden=true;$('warn').hidden=true;$('ride').hidden=false;$('home').hidden=true;
@@ -1283,7 +1341,7 @@ $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():docu
 
 // food calories: pedalling work (kJ) / 24% body efficiency / 4.184. Hills, headwind and intervals are already in the watts
 const kcal=kj=>kj/.24/4.184;
-function pack(){return{name:`${G.r.name}${G.wn?', '+G.wn:''}, אופני ${G.bike.n}`,t0:G.t0,t:G.t,d:G.base+G.d,tot:Math.round(G.base+G.r.len),part:G.d<G.r.len&&!G.wdone&&!G.test||undefined,up:G.up,kj:G.kj,ku:G.ku,test:G.test||undefined,cq:G.cg[1]>30?Math.round(G.cg[0]/G.cg[1]*100):undefined,rec:G.rec}}
+function pack(){return{name:`${G.r.name}${G.wn?', '+G.wn:''}, אופני ${G.bike.n}`,t0:G.t0,t:G.t,d:G.base+G.d,tot:Math.round(G.base+G.r.len),part:G.d<G.r.len&&!G.wdone&&!G.test||undefined,up:G.up,kj:G.kj,ku:G.ku,key:G.r.key,ftp:S.ftp,wn:G.wn||undefined,wd:G.wdone?1:undefined,rt:G.o?1:undefined,pq:G.pg[1]>30?Math.round(G.pg[0]/G.pg[1]*100):undefined,sg:G.sg.length?[...G.sg]:undefined,test:G.test||undefined,cq:G.cg[1]>30?Math.round(G.cg[0]/G.cg[1]*100):undefined,rec:G.rec}}
 function stats(a){return allStats(a).filter(x=>!a.out||!/ואט/.test(x[1])&&!(/קדנס/.test(x[1])&&x[0]==='--'))}
 function allStats(a){const f=i=>a.rec.map(x=>x[i]),avg=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:0,p=f(2),h=f(3).filter(v=>v>0),c=f(4).filter(v=>v>0);
   let np=0;if(p.length>=30){const r=[];let s=0;p.forEach((v,i)=>{s+=v;if(i>=30)s-=p[i-30];if(i>=29)r.push((s/30)**4)});np=avg(r)**.25}
@@ -1319,8 +1377,40 @@ function plot(pts,{c,lo,hi,area,dots,big,line}){const v=pts.map(p=>p[1]).filter(
   w.pick=fn=>{const go=e=>{const r=inn.getBoundingClientRect(),x=clamp((e.clientX-r.left)/r.width,0,1);let b=0;pts.forEach((p,i)=>{if(Math.abs(p[0]-x)<Math.abs(pts[b][0]-x))b=i});fn(b)};w.onpointerdown=w.onpointermove=go;w.onpointerleave=()=>fn(null)};return w}
 function chBox(t,sub){const e=document.createElement('div');e.className='ch';e.innerHTML='<div class="hd"><b></b><span></span></div>';e.querySelector('b').textContent=t;e.sub=x=>e.querySelector('span').textContent=x;e.sub(sub);return e}
 function xl(l){const e=document.createElement('div');e.className='xl';for(const t of l){const s=document.createElement('span');s.textContent=t;e.append(s)}return e}
+const avg=l=>l.length?l.reduce((s,v)=>s+v,0)/l.length:0;
+function npOf(p){if(p.length<30)return avg(p);let s=0,x=0,n=0;for(let i=0;i<p.length;i++){s+=p[i];if(i>=30)s-=p[i-30];if(i>=29){x+=(s/30)**4;n++}}return(x/n)**.25}
+// plain rules, no guessing: each line says what was measured
+function review(a){if(a.out||!(a.rec?.length>=300))return null;const F=a.ftp||S.ftp,R=a.rec,p=R.map(r=>r[2]),h=R.map(r=>r[3]),c=R.map(r=>r[4]).filter(v=>v>0),ap=avg(p),np=npOf(p),f=np/F,vi=np/(ap||1),load=a.t/36*f*f,good=[],fix=[],next=[],m=R.length>>1,W=!!a.wn;
+  const type=f<.6?'התאוששות':f<.76?'סיבולת':f<.88?'טמפו':f<.95?'סוויט ספוט':f<=1.05?'סף':'מעל הסף';
+  if(W&&a.wd)good.push('סיימת את כל האימון.');else if(W&&!a.test)fix.push('האימון לא הושלם. אם היה קשה מדי, לחץ "קל יותר" באמצע במקום לעצור.');
+  if(a.pq!==undefined)a.pq>=80?good.push(`היית ביעד הוואטים ${a.pq}% מהזמן.`):a.pq<65&&fix.push(`היית ביעד הוואטים רק ${a.pq}% מהזמן. נסה להחזיק קדנס קבוע, כי כשהקדנס קופץ גם הוואטים קופצים.`);
+  if(a.cq!==undefined)a.cq>=75?good.push(`קדנס בטווח הנכון ${a.cq}% מהזמן.`):a.cq<55&&fix.push(`הקדנס היה בטווח רק ${a.cq}% מהזמן. החלף הילוך מוקדם יותר, לפני שהרגליים נתקעות.`);
+  else if(c.length>200){const x=Math.round(avg(c));x>=80&&x<=98?good.push(`קדנס ממוצע ${x}, טוב לשרירים ולברכיים.`):x<75&&fix.push(`קדנס ממוצע ${x}, נמוך. נסה הילוך קל יותר ולהגיע ל-80 ומעלה, גם בעליות.`)}
+  const hs=(a.sg||[]).filter(q=>q[6]>=85&&q[1]>=1);if(hs.length>=3){const t=hs[0][6],same=hs.filter(q=>q[6]===t);if(same.length>=3){const x=same[0][3]/(same[0][2]||1),y=same.at(-1)[3]/(same.at(-1)[2]||1);y>=x*.96?good.push(`הקטע האחרון היה חזק כמו הראשון (${same.at(-1)[3]} ואט מול ${same[0][3]}).`):fix.push(`הכוח ירד מהקטע הראשון לאחרון: ${same[0][3]} ואט מול ${same.at(-1)[3]}. בפעם הבאה הורד 3% עד 5% בעוצמה וסיים את כולם.`)}}
+  if(!W&&a.t>=900){const g=(i,j)=>R[j][5]-R[i][5],up1=g(0,m),up2=g(m,R.length-1),x=avg(p.slice(0,m)),y=avg(p.slice(m)),q=y/(x||1);
+    if(q>=.95&&q<=1.1)good.push('חילקת את הכוח יפה: חצי ראשון ושני כמעט שווים.');else if(q>1.1)good.push(`סיימת חזק: בחצי השני ${Math.round(y)} ואט מול ${Math.round(x)} בראשון.`);else if(!(up2<up1-40))fix.push(`התחלת חזק מדי: ${Math.round(x)} ואט בחצי הראשון ו-${Math.round(y)} בשני. ברבע הראשון שמור כוח.`)}
+  const s0=300,rs=R.slice(s0).filter(r=>r[3]>0&&r[2]>0);if(vi<1.12&&rs.length>1200&&rs.length>(R.length-s0)*.8){const k=rs.length>>1,e=l=>avg(l.map(r=>r[2]))/avg(l.map(r=>r[3])),d=Math.round((e(rs.slice(0,k))/e(rs.slice(k))-1)*100);
+    if(d<5)good.push('הדופק נשאר יציב ביחס לכוח. סימן לסיבולת טובה.');else if(d>8)fix.push(`לקראת הסוף הדופק עלה ב-${d}% ביחס לכוח. שתה יותר, שים מאוורר, או רכב קצת יותר לאט.`)}
+  const pr=HL.find(x=>x.t0<a.t0&&x.key&&x.key===a.key&&!x.part&&!a.part&&!x.rt&&!a.rt&&!x.wn&&!W&&Math.abs(x.d-a.d)<a.d*.02);if(pr){const d=Math.round(pr.t-a.t);d>5?good.push(`מהיר ב-${clock(d)} מהפעם הקודמת במסלול הזה.`):d<-5&&fix.push(`איטי ב-${clock(-d)} מהפעם הקודמת במסלול הזה.`)}
+  const old=prog.filter(x=>x.t0!==a.t0&&!x.o);if(old.length>=3)for(const[n,i]of[['20 דקות',3],['5 דקות',2],['דקה',1]]){const b=bestOf(p,BD[i][0]);if(b&&old.every(x=>x.b[i]<b)){good.push(`שיא חדש ל-${n}: ${b} ואט.`);break}}
+  if(!fix.length)fix.push('לא מצאתי משהו שצריך תיקון.');
+  if(f>1.05&&a.t>=2400&&!a.test)next.push('החזקת יותר מה-FTP לאורך זמן, אז הוא כנראה גבוה מהמוגדר. עשה מבחן FTP.');
+  next.push(load<40?'העומס היה קל. אפשר להתאמן גם מחר.':load<80?'העומס היה בינוני. מחר עדיף משהו קל, כמו "סיבולת קצרה".':load<130?'העומס היה גבוה. מחר יום קל: "התאוששות" או מנוחה.':'העומס היה גבוה מאוד. תן לגוף יום או יומיים של מנוחה.');
+  const wk=HL.filter(x=>a.t0-x.t0<7*864e5&&x.t0<=a.t0&&!x.out),hard=wk.filter(x=>(x.sg||[]).some(q=>q[6]>=105)).length;if(load<80&&wk.length>=3&&!hard)next.push('בשבוע האחרון לא היה אימון חזק. כשאתה רענן, נסה "VO2 Max 4 × 4".');else if(hard>=3)next.push(`היו ${hard} אימונים חזקים בשבוע. שלב יותר רכיבות סיבולת.`);
+  return{type,f,np,load,vi,good,fix,next}}
+// the ride as text, for a person or for Claude to read
+function asText(a){const v=review(a),n=Math.min(60,a.rec.length),st=stats(a).map(([x,l])=>`${l}: ${x}`).join('\n'),ls=(t,l)=>l?.length?`\n${t}\n${l.map(x=>'- '+x).join('\n')}\n`:'';
+  const rows=Array.from({length:n},(_,k)=>{const l=a.rec.slice(Math.floor(k*a.rec.length/n),Math.floor((k+1)*a.rec.length/n)),q=(i,o=()=>true)=>{const z=l.map(r=>r[i]).filter(o);return z.length?Math.round(avg(z)):'-'};return[clock(k/n*a.t),a.out?'-':q(2),q(3,x=>x>0),q(4,x=>x>0),q(8),q(5,Number.isFinite)].join(' | ')});
+  return`קלוד, נתח את הרכיבה שלי: מה היה טוב, מה לא טוב, ומה לשפר בפעם הבאה.\n\n${a.name}\n${new Date(a.t0).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'})}${a.part?'\nהמסלול לא הושלם':''}\nFTP מוגדר: ${a.ftp||S.ftp} ואט, משקל: ${S.kg} ק"ג\n\n${st}\n${v?`עוצמה (IF): ${v.f.toFixed(2)}, עומס (TSS): ${Math.round(v.load)}\n`:''}${a.sg?'\nקטעי האימון (שם | דקות | יעד ואט | ואט | דופק | קדנס)\n'+a.sg.map(q=>q.slice(0,6).join(' | ')).join('\n')+'\n':''}${v?ls('מה האפליקציה מצאה טוב',v.good)+ls('מה האפליקציה מצאה לשפר',v.fix):''}\nמהלך הרכיבה (זמן | ואט | דופק | קדנס | קמ"ש | גובה)\n${rows.join('\n')}`}
+function reviewBox(a,box){const v=review(a),e=document.createElement('div');e.className='rv';const add=(t,x,c='')=>{const n=document.createElement(t);n.textContent=x;n.className=c;e.append(n);return n},list=(t,l,c)=>{if(!l.length)return;add('h3',t,c);const u=document.createElement('ul');for(const x of l){const i=document.createElement('li');i.textContent=x;u.append(i)}e.append(u)};
+  add('h2','ניתוח הרכיבה');if(v){add('p',`${a.wn?'האימון: '+a.wn:'סוג המאמץ: '+v.type}. עוצמה ממוצעת ${Math.round(v.f*100)}% מה-FTP, עומס ${Math.round(v.load)} (100 הוא שעה מלאה על ה-FTP).`);list('מה היה טוב',v.good,'g');list('מה לשפר',v.fix,'x');list('מה הלאה',v.next,'n')}
+  else add('p',a.out?'ברכיבת חוץ אין נתוני ואט, ולכן הניתוח כאן מוגבל. אפשר לשלוח לקלוד את הדופק, המהירות והגובה.':'הרכיבה קצרה מדי לניתוח. צריך לפחות 5 דקות.');
+  if(a.sg?.length){const d=document.createElement('details'),q=document.createElement('summary'),t=document.createElement('table');q.textContent='קטע אחרי קטע';t.className='bt';t.innerHTML='<tr><th>קטע</th><th>יעד</th><th>ואט</th><th>דופק</th><th>קדנס</th></tr>'+a.sg.map(x=>'<tr><td></td>'+[x[2],x[3],x[4]||'--',x[5]||'--'].map(y=>`<td>${+y||'--'}</td>`).join('')+'</tr>').join('');[...t.querySelectorAll('tr')].slice(1).forEach((r,i)=>r.firstChild.textContent=`${a.sg[i][0]}, ${mins(a.sg[i][1])}`);d.append(q,t);e.append(d)}
+  const r=document.createElement('div'),b=document.createElement('button'),m=document.createElement('p');r.className='row';b.type='button';b.className='on';b.textContent='העתק לקלוד לניתוח מעמיק';m.setAttribute('role','status');m.className='note';
+  b.onclick=async()=>{const t=asText(a);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{const x=document.createElement('textarea');x.value=t;e.append(x);x.select();try{ok=document.execCommand('copy')}catch{}x.remove()}m.textContent=ok?'הועתק. פתח את השיחה עם קלוד, לחץ לחיצה ארוכה בשורת הכתיבה, ובחר "הדבק".':'ההעתקה לא הצליחה. נסה את "שתף".'};
+  r.append(b);if(navigator.share){const z=document.createElement('button');z.type='button';z.className='lt';z.textContent='שתף';z.onclick=()=>navigator.share({title:a.name,text:asText(a)}).catch(()=>{});r.append(z)}e.append(r,m);box.append(e)}
 // all graphs of one ride share the time line, and one finger reads them all
-function graphs(a,box){box.textContent='';if(!(a.rec?.length>=20))return;const R=a.rec,N=Math.min(240,R.length),av=l=>l.reduce((s,v)=>s+v,0)/l.length,raw=i=>typeof i==='number'?R.map(r=>r[i]):i,
+function graphs(a,box){box.textContent='';if(!(a.rec?.length>=20))return;reviewBox(a,box);const R=a.rec,N=Math.min(240,R.length),av=l=>l.reduce((s,v)=>s+v,0)/l.length,raw=i=>typeof i==='number'?R.map(r=>r[i]):i,
     bin=(X,ok)=>Array.from({length:N},(_,k)=>{const l=X.slice(Math.floor(k*R.length/N),Math.floor((k+1)*R.length/N)).filter(ok);return[N>1?k/(N-1):0,l.length?av(l):null]});
   const M=[];const add=(t,i,ok,c,un,o={},fx=0)=>{const X=raw(i),v=X.filter(ok);if(v.length<R.length*.1||v.length<10)return;const pts=bin(X,ok),f=x=>x.toFixed(fx)+' '+un,s=o.tot?`סך הכול ${f(v.at(-1))}`:o.alt?`${f(Math.min(...v))} עד ${f(Math.max(...v))}`:`ממוצע ${f(av(v))}, שיא ${f(v.reduce((m,x)=>Math.max(m,x)))}`,e=chBox(t,s),p=plot(pts,{c,...o});e.append(p);box.append(e);M.push({e,p,pts,f,s})};
   const num=Number.isFinite;if(!a.out)add('הספק',2,num,'#2a78d6','ואט',{lo:0,line:S.ftp});add('דופק',3,v=>v>0,'#e34948','פעימות');if(!a.out){let q=0;const w=a.t/R.length/1000;add('קלוריות',R.map(r=>q+=kcal(r[2]*w)),num,'#c2410c','קלוריות',{lo:0,area:1,tot:1})}add('מהירות',8,num,'#1baf7a','קמ"ש',{lo:0},1);add('קדנס',4,v=>v>0,'#4a3aa7','סל"ד');add('גובה',5,num,'#5c5e62',"מ'",{area:1,alt:1});
@@ -1338,7 +1428,7 @@ function progress(){const now=Date.now(),wk=prog.filter(x=>now-x.t0<7*864e5),e=f
   $('ptl').innerHTML=[[S.ftp,'ואט, ה-FTP שלי'],[(S.ftp/S.kg).toFixed(1),'ואט לכל ק"ג'],[b20||'--','ואט, 20 הדקות הכי חזקות ב-3 חודשים'],[km.toFixed(km<100?1:0),`ק"מ בשבוע האחרון, ${wk.length===1?'רכיבה אחת':wk.length+' רכיבות'}`]].map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('');
   const F=$('pftp');F.textContent='';const para=t=>{const p=document.createElement('p');p.textContent=t;F.append(p)},btn=(t,fn)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=fn;F.append(b)};
   if(e&&e.e>=S.ftp+3&&e.e<=600){para(`הרכיבה שלך ב-${new Date(e.t0).toLocaleDateString('he-IL')} מראה FTP של ${e.e} ואט לפחות, והמוגדר הוא ${S.ftp}.`);btn('עדכן את ה-FTP ל-'+e.e,()=>ftpTo(e.e))}
-  else{para(e?`אין כרגע רכיבה שמראה יותר מה-FTP המוגדר, ${S.ftp} ואט. למדידה מדויקת עשה מבחן.`:'כדי לקבוע את ה-FTP, עשה מבחן, או רכיבה של 20 דקות לפחות במאמץ חזק.');btn('עשה מבחן FTP',()=>{wcat='all';WO=allW().find(w=>w.test);listW();$('rsec').scrollIntoView({behavior:'smooth'})})}
+  else{para(e?`אין כרגע רכיבה שמראה יותר מה-FTP המוגדר, ${S.ftp} ואט. למדידה מדויקת עשה מבחן.`:'כדי לקבוע את ה-FTP, עשה מבחן, או רכיבה של 20 דקות לפחות במאמץ חזק.');btn('עשה מבחן FTP',()=>{wcat='all';$('wln').value='a';WO=allW().find(w=>w.test);listW();$('rsec').scrollIntoView({behavior:'smooth'})})}
   $('pmt').innerHTML=PM.map(([k,n])=>`<button type="button" class="${k===pmk?'on':'lt'}" data-k="${k}" aria-pressed="${k===pmk}">${n}</button>`).join('');
   const from=now-$('prg').value*864e5,m=PM.find(x=>x[0]===pmk),fx=pmk==='ef'?2:pmk==='v'?1:0,get={ftp:null,b20:x=>x.b[3],p:x=>x.p,v:x=>x.o?0:x.d/x.t*3.6,h:x=>x.h,k:x=>x.k??Math.round(kcal(x.p*x.t/1000)),ef:x=>x.h&&x.p?x.p/x.h:0}[pmk];
   let D;if(pmk==='ftp'){const pre=ftpl.filter(x=>x.t<from).at(-1);D=[...(pre?[{t:from,v:pre.v}]:[]),...ftpl.filter(x=>x.t>=from)].map(x=>[x.t,x.v])}else D=prog.filter(x=>x.t0>=from).map(x=>[x.t0,get(x)]).filter(x=>x[1]>0);
@@ -1357,7 +1447,7 @@ function dropRide(a){HL=HL.filter(x=>x.t0!==a.t0);store.set('hist',HL.slice(0,5)
 async function loadRides(){const old=store.get('hist',[]);let ok=true;for(const a of old)if(await db('rides','readwrite',o=>o.put(a,a.t0))===null)ok=false;
   const l=await db('rides','readonly',o=>o.getAll());if(Array.isArray(l)){const m=new Map([...HL,...l].map(a=>[a.t0,a]));HL=[...m.values()].sort((x,y)=>y.t0-x.t0);for(const a of l)progAdd(a);if(ok&&old.length>5)store.set('hist',old.slice(0,5))}
   const d=await db('kv','readonly',o=>o.get('draft'));if(d?.t0&&d.t0!==G?.t0&&d.t0!==O?.t0){if(d.rec?.length>=10&&!HL.some(a=>a.t0===d.t0&&a.rec.length>=d.rec.length))saveRide(d);else draftDel()}hist()}
-function finish(){G.done=true;if(G.test){clearTimeout(vTimer);TTS?.cancel();speak('המבחן הסתיים. כל הכבוד!',true)}try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?(G.dir<0?'חזרת לנקודת ההתחלה!':'הגעת לסוף המסלול!'):'סיכום הרכיבה';
+function finish(){G.done=true;if(G.wo)segEnd(G.wo);if(G.test){clearTimeout(vTimer);TTS?.cancel();speak('המבחן הסתיים. כל הכבוד!',true)}try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?(G.dir<0?'חזרת לנקודת ההתחלה!':'הגעת לסוף המסלול!'):'סיכום הרכיבה';
   if(G.demo)t+=' (הדגמה, לא נשמרת)';else if(a.rec.length<10)t='הרכיבה קצרה מדי, ולכן לא נשמרה';else if(saveRide(a))t+=': נשמרה בהיסטוריה';else t+=' (לא נשמר בטלפון, הורד את הקובץ)';sheet(t,a,true);graphs(a,$('shc'));const nt=!G.test&&!G.demo?digest(a).e:0,nf=G.test&&!G.demo?ftpFrom(a.rec):nt>=S.ftp+3?nt:0;if(nf>=50&&nf<=600){$('ftpt').textContent=nt?`20 הדקות החזקות שלך מראות FTP של ${nf} ואט לפחות (עכשיו מוגדר ${S.ftp}).`:`לפי המבחן, ה-FTP שלך הוא בערך ${nf} ואט (עכשיו מוגדר ${S.ftp}).`;$('ftpb').dataset.v=nf;$('ftpb').textContent='עדכן ל-'+nf;$('ftpb').hidden=false;$('ftpr').hidden=false}lock?.release?.();hist()}
 $('back').onclick=()=>{dropFilm();G=null;wxShow();WO=null;listW();map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
 function tcx(a){const iso=s=>new Date(a.t0+s*1000).toISOString();
@@ -1374,7 +1464,7 @@ function grList(){const[a,b]=grOf(BK.cur);$('b-r').innerHTML=RINGS.map(r=>`<opti
 for(const i of['b-r','b-c'])$(i).onchange=()=>{(BK.gr??={})[BK.cur]=[$('b-r').value,$('b-c').value];store.set('bikes',BK);GR.adj=0;grZero()};
 $('bikes').addEventListener('click',()=>{GR.adj=0;grZero();grList()});grList();
 hist();wxShow();
-window.__t={aud,db,get HL(){return HL},GR,turn,oPos,cscData,bikeData,powerData,setP,get O(){return O},WX,control,accel,wind,get LV(){return LV},get G(){return G},get line(){return line},T,live};
+window.__t={WOS,wLen,wHard,wLoad,review,asText,digest,aud,db,get HL(){return HL},GR,turn,oPos,cscData,bikeData,powerData,setP,get O(){return O},WX,control,accel,wind,get LV(){return LV},get G(){return G},get line(){return line},T,live};
 }
 </script>
 </body>
