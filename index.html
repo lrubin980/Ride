@@ -67,6 +67,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
 #wos button.on{background:var(--y);border-color:var(--ink)}
 #wos b{font-size:19px;line-height:1.2}#wos span{font-size:15px;flex:1}
 .wg{display:block;width:100%;height:46px;margin-top:10px;direction:ltr}
+#wtb{margin-bottom:16px}#wth{background:var(--y);border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:500}#wth[hidden],#wtc[hidden]{display:none}#wth p{margin:0 0 10px}#wtc{display:flex;gap:8px;align-items:center;margin:0 8px 8px;padding:6px 12px;border-radius:12px;background:rgba(23,24,26,.85);font-weight:700}#wtc span{flex:1}#wtc button{pointer-events:auto;min-height:44px;padding:4px 14px;background:var(--y);color:var(--ink)}#ride.v #wtc{margin:0 5px 4px;padding:3px 8px;font-size:13px}#ride.v #wtc button{min-height:34px}
 #wrd{display:grid;gap:10px}#wrd button{display:flex;gap:12px;align-items:center;text-align:start;background:var(--soft);color:var(--ink);padding:10px;border-radius:14px;font-weight:400;border:3px solid transparent}#wrd button.on{background:var(--y);border-color:var(--ink)}#wrd img{flex:0 0 112px;width:112px;height:80px;object-fit:cover;border-radius:9px}#wrd button>span{min-width:0;display:block}#wrd b{display:block;font-size:19px;line-height:1.2}#wrd span span{display:block;font-size:14.5px;line-height:1.3;margin:2px 0}#wrd strong{font-size:14.5px}
 #wsel{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:500;display:flex;gap:10px;align-items:center;justify-content:space-between}
 #wsel button{background:#fff;color:var(--ink);flex:none}
@@ -273,6 +274,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 <section class="band" id="rsec">
 <h2>בחר מסלול</h2>
 <div id="wsel" hidden><span id="wseln"></span><button type="button" id="woff">בלי אימון</button></div>
+<div id="wtb"><button type="button" id="wtg" class="lt" aria-pressed="false">צפה בהדגמה בלי לרכוב</button><div id="wth" hidden><p>מצב הדגמה פועל. לחץ על כל מסלול או אימון, ורוכב אחר ירכב אותו במקומך. שום דבר לא נשמר.</p><button type="button" id="wtr">הפתע אותי</button></div></div>
 <div id="cats"></div>
 <div id="routes"></div>
 <p id="rmsg" role="status" style="margin-top:12px"></p>
@@ -387,6 +389,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 </div>
 <div id="wxr"><button type="button" id="wxb">מזג אוויר</button> <button type="button" id="meb"></button> <button type="button" id="tb">פנה חזרה</button> <button type="button" id="mub" aria-label="מוזיקה"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true" style="display:block"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M9 18V5l12-2v13"/></svg></button></div>
 <div id="nc" role="status" hidden><span id="nct"></span><button id="ncb" type="button">חבר KICKR</button><button id="dgo" type="button">הדגמה</button></div>
+<div id="wtc" hidden><span>הדגמה, אתה צופה</span><button type="button" id="wts"></button></div>
 <div class="row" id="demo" style="padding:0 8px" hidden>
 <button dir="ltr" id="dm" aria-label="פחות ואט">−20</button><span style="background:rgba(23,24,26,.82);border-radius:8px;padding:8px 12px">הדגמה, <span id="dw" class="num"></span> ואט</span><button dir="ltr" id="dp" aria-label="יותר ואט">+20</button>
 </div>
@@ -793,7 +796,7 @@ function segEnd(o){const a=o.sa,q=o.w.s[o.i];o.sa=null;if(a&&q&&a[0]>=12)G.sg.pu
 function wTick(dt,x){const o=G.wo;if(!o)return;if(dt){const a=o.sa??=[0,0,0,0,0,0,0];a[0]+=dt;a[1]+=x.p*dt;a[4]+=wTarget()*dt;if(x.h){a[2]+=x.h*dt;a[5]+=dt}if(x.c>0){a[3]+=x.c*dt;a[6]+=dt}}o.t+=dt;
   while(o.t>=o.w.s[o.i][0]*60){o.t-=o.w.s[o.i][0]*60;if(!wNext())return}
   const q=o.w.s[o.i],left=q[0]*60-o.t,base=wTarget();
-  if(!o.w.test&&T.ok&&dt){ // legs giving up: ease the trainer until the cadence is back
+  if(!o.w.test&&T.ok&&!G.demo&&dt){ // legs giving up: ease the trainer until the cadence is back
     if(x.c!==null&&x.c<45)o.low+=dt;else o.low=0;if(o.low>4&&q[0]>1)o.ease=true;else if(x.c===null||x.c>=60)o.ease=false}
   const tg=o.ease?Math.round(base*.5):base;G.erg=tg;if(G.demo)G.dw=tg;
   const s=Math.ceil(left);if(s!==o.last){o.last=s;if(s<=3&&s>0&&dt)beep(660);if(!o.hi&&dt){o.hi=1;saySeg(q)}const nx=o.w.s[o.i+1];if(s===10&&q[0]>=1&&dt&&nx)speak(`עוד עשר שניות, ${nx[3].replace(/ \d+ מתוך \d+/,'')}`,true)}
@@ -869,7 +872,7 @@ async function pump(){if(T.busy)return;T.busy=true;
   T.busy=false}
 const u16=v=>[v&255,(v>>8)&255];
 // wind: head wind in m/s (minus = tail wind). FTMS carries it next to the grade; the older Wahoo protocol has its own command
-function control(grade,watts,wind=0){if(!T.cp)return;
+function control(grade,watts,wind=0){if(!T.cp||G?.watch)return;
   const w=Math.round(clamp(wind,-20,20)*2)/2;
   if(T.kind==='wahoo'){if(watts){if(T.sentW!==null)T.sentW=''}else if(T.sentW!==w&&(w||T.sentW!==null)){T.sentW=w;T.nextW=new Uint8Array([0x47,...u16(Math.round((w+32.768)*1000))]);pump()}}
   const key=watts?'w'+watts:'g'+grade.toFixed(1)+(T.kind==='ftms'?'/'+w:'');if(key===T.sent)return;T.sent=key;
@@ -1316,7 +1319,13 @@ $('dgo').onclick=()=>{G.demo=true;$('demo').hidden=!!G.wo;wait()};
 // the yellow line: trainer missing, or waiting for the first pedal stroke
 function wait(){const off=!T.ok&&!G.demo,h=G.demo||(!off&&G.v>.3);if($('nc').hidden!==h){$('nc').hidden=h;box()}if(h)return;
   txt('nct',off?'הטריינר לא מחובר':'סובב את הפדלים, והרכיבה תזוז');if($('ncb').hidden===off){$('ncb').hidden=$('dgo').hidden=!off;box()}}
-let G=null,view='P',lock=null;
+let G=null,view='P',lock=null,watch=false;
+// watching: somebody else rides, the trainer is left alone, and nothing is saved
+function watchUI(){$('wtg').className=watch?'on':'lt';$('wtg').setAttribute('aria-pressed',watch);$('wtg').textContent=watch?'צא ממצב הדגמה':'צפה בהדגמה בלי לרכוב';$('wth').hidden=!watch}
+$('wtg').onclick=()=>{watch=!watch;watchUI()};
+$('wtr').onclick=()=>{const l=ROUTES.filter(r=>FILMS[r.id]),r=l[Math.floor(Math.random()*l.length)];open(async()=>Object.assign(await loadRoute(r),WO?{fit:1}:{}))};
+const fastUI=()=>{$('wts').textContent=`מהירות ×${G.fast}`};
+$('wts').onclick=()=>{G.fast={1:4,4:10,10:1}[G.fast];fastUI()};
 const accel=(v,p,g,m,b,w=0)=>{const a=Math.atan(g/100);return(p*.97/Math.max(v,1.2)-m*9.81*(Math.sin(a)+b.crr*Math.cos(a))-.5*1.2*b.cda*(v+w)*Math.abs(v+w))/m};
 const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),m=Math.floor(s/60)%60,z=String(s%60).padStart(2,'0');return h?`${h}:${String(m).padStart(2,'0')}:${z}`:`${m}:${z}`};
 const txt=(i,v)=>{const e=$(i);if(e.textContent!==String(v))e.textContent=v};
@@ -1345,23 +1354,23 @@ addEventListener('pagehide',keepNow);document.addEventListener('visibilitychange
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(G&&!G.done||O&&!O.done))awake()});
 function start(r){
   r.key??=r.name;
-  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,ku:0,kw:0,cg:[0,0],pg:[0,0],sg:[],rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:false,still:0,dw:150,erg:0,hrs:0,bike:bike(),o:null,dir:1,wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
+  G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,ku:0,kw:0,cg:[0,0],pg:[0,0],sg:[],rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:watch,watch,fast:1,still:0,dw:150,erg:0,hrs:0,bike:bike(),o:null,dir:1,wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
   // a road matched to the workout is joined where its hills meet the efforts
   if(r.fit&&WO){const b=bestOff(WO,d=>at(r,d).g,r.len),k=Math.round(b.o/STEP);if(k>5&&r.p.length-k>20){const c={name:r.name,key:r.key,approx:r.approx,o:r,dir:1,oi:r.p.map((_,i)=>i).slice(k),p:r.p.slice(k),e:r.e.slice(k),g:r.g.slice(k)};c.len=(c.p.length-1)*STEP;c.up=0;for(let i=1;i<c.e.length;i++)c.up+=Math.max(0,c.e[i]-c.e[i-1]);G.o=r;G.r=c;G.tk=0;G.tp=k}}
   {const h=okImg(BK.img[G.bike.id]);$('rb').className='pic '+(h?'ph':'dr');$('rb').innerHTML=bikePic(G.bike);G.wh=[...$('rb').querySelectorAll('.wh')];G.cr=$('rb').querySelector('.cr')}
   grZero();grDraw();$('tb').textContent='פנה חזרה';shots=[];line=[];street.clear();shotNow=null;imgTok++;face=0;mapR=null;brg=0;for(const i of ['i0','i1']){$(i).classList.remove('show');$(i).removeAttribute('src')}
   $('photo').style.visibility='hidden';$('cap').textContent='';$('cap').hidden=true;$('sheet').hidden=true;$('warn').hidden=true;$('ride').hidden=false;$('home').hidden=true;
-  $('demo').hidden=!G.demo||!!WO;$('dw').textContent=G.dw;wStart();ergUI();vi=0;fails=0;dropFilm();setView(wxSeen()&&!WX.live?(r.approx?'R':'3'):Object.keys(ME.img).length&&ME.v!=='off'&&!r.approx?(ME.v==='top'?'S':'3'):films().length?'V':'P');awake();wxLive(true);wxShow();
+  $('demo').hidden=!G.demo||!!WO;$('dw').textContent=G.dw;wStart();ergUI();$('wtc').hidden=!watch;if(watch){G.dw=Math.round(S.ftp*.75);$('dw').textContent=G.dw;$('demo').hidden=true;fastUI()}vi=0;fails=0;dropFilm();setView(wxSeen()&&!WX.live?(r.approx?'R':'3'):Object.keys(ME.img).length&&ME.v!=='off'&&!r.approx?(ME.v==='top'?'S':'3'):films().length?'V':'P');awake();wxLive(true);wxShow();
   if(G.o&&!r.approx)flash(`מתחילים בק"מ ${(G.tp*STEP/1000).toFixed(1)} של ${r.name}, כדי שהמאמצים ייפלו על העליות.`,7000);
   if(r.approx)flash('הכביש המדויק לא נטען משירות המפות: פרופיל הגובה משוער ואין תמונות.',7000);
   else{const me=r;wikiPhotos(r).then(()=>{if(G&&(G.o||G.r)===me&&!line.length&&!S.map)flash('לא נמצאו תמונות לאורך המסלול הזה. נסה לוויין או תלת-ממד.')})}
 }
 const fresh=()=>{const n=Date.now();
-  if(G.demo&&!T.ok){const s=G.t,p=G.v>.2||G.run?Math.max(0,G.dw+8*Math.sin(s/3)+5*Math.sin(s*1.7)):0;return{p,c:Math.round(82+4*Math.sin(s/7)),h:Math.round(clamp(95+G.dw*.28+Math.min(s,240)*.05,70,185))}}
+  if(G.demo&&(!T.ok||G.watch)){const s=G.t,g=G.watch&&!G.wo?at(G.r,G.d).g:0,p=G.v>.2||G.run?Math.max(0,G.dw*(g>2?1.15:g<-2?.6:1)+8*Math.sin(s/3)+5*Math.sin(s*1.7)):0;return{p,c:Math.round(82+4*Math.sin(s/7)),h:Math.round(clamp(95+G.dw*.28+Math.min(s,240)*.05,70,185))}}
   return{p:n-live.pT<2500?live.p:0,c:n-live.cT<4000?live.c:(live.cT?0:null),h:n-live.hT<8000?live.h:null}};
 function tick(){
-  if(!G||G.done)return;const n=performance.now();let dt=Math.min(2,(n-G.last)/1000);G.last=n;if(!G.run)return;
-  if(G.demo&&T.ok){G.demo=false;$('demo').hidden=true;if(G.d>0){const r=G.o||G.r;start(r);return}}
+  if(!G||G.done)return;const n=performance.now();let dt=Math.min(2,(n-G.last)/1000);G.last=n;if(!G.run)return;if(G.watch)dt*=G.fast;
+  if(G.demo&&T.ok&&!G.watch){G.demo=false;$('demo').hidden=true;if(G.d>0){const r=G.o||G.r;start(r);return}}
   const B=G.bike,m=S.kg+B.kg,x=fresh(),W=wind(G.r,G.d,true);G.still=x.p<8?G.still+dt:0;const stop=G.still>.4;
   for(let left=dt;left>0;left-=.1){const h=Math.min(.1,left);G.v=clamp(stop?G.v-3.5*h:G.v+accel(G.v,x.p,at(G.r,G.d).g,m,B,W)*h,0,23);if(!stop&&x.p>=8)G.v=Math.max(G.v,clamp(x.p*.97/(m*9.81*(Math.max(0,at(G.r,G.d).g)/100+.01)),.4,.9)); // pedalling always moves, however steep
     const a=at(G.r,G.d).ele;G.d=Math.min(G.r.len,G.d+G.v*h);G.up+=Math.max(0,at(G.r,G.d).ele-a);
@@ -1382,7 +1391,7 @@ function tick(){
 }
 setInterval(tick,50);
 $('dm').onclick=()=>$('dw').textContent=G.dw=Math.max(0,G.dw-20);$('dp').onclick=()=>$('dw').textContent=G.dw=Math.min(500,G.dw+20);
-function ergUI(){const e=!!G.erg;$('erg').hidden=!T.cp||!!G.wo;$('em').textContent=e?'מצב: הספק קבוע':'מצב: שיפוע';for(const i of ['e-','e+','ew'])$(i).hidden=!e;$('ew').textContent=G.erg+' W'}
+function ergUI(){const e=!!G.erg;$('erg').hidden=!T.cp||!!G.wo||G.watch;$('em').textContent=e?'מצב: הספק קבוע':'מצב: שיפוע';for(const i of ['e-','e+','ew'])$(i).hidden=!e;$('ew').textContent=G.erg+' W'}
 $('em').onclick=()=>{G.erg=G.erg?0:Math.round(S.ftp*.65/10)*10;ergUI()};$('e-').onclick=()=>{G.erg=Math.max(50,G.erg-10);ergUI()};$('e+').onclick=()=>{G.erg=Math.min(600,G.erg+10);ergUI()};
 $('full').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.().catch(()=>{})};
 
@@ -1496,7 +1505,7 @@ async function loadRides(){const old=store.get('hist',[]);let ok=true;for(const 
   const d=await db('kv','readonly',o=>o.get('draft'));if(d?.t0&&d.t0!==G?.t0&&d.t0!==O?.t0){if(d.rec?.length>=10&&!HL.some(a=>a.t0===d.t0&&a.rec.length>=d.rec.length))saveRide(d);else draftDel()}hist()}
 function finish(){G.done=true;if(G.wo)segEnd(G.wo);if(G.test){clearTimeout(vTimer);TTS?.cancel();speak('המבחן הסתיים. כל הכבוד!',true)}try{yt?.pauseVideo?.()}catch{}control(0,0);const a=shown=pack(),whole=G.d>=G.r.len;$('wo').hidden=true;$('n-p').className=$('n-c').className='';let t=G.test?'סיכום המבחן':G.wdone?'האימון הושלם!':whole?(G.dir<0?'חזרת לנקודת ההתחלה!':'הגעת לסוף המסלול!'):'סיכום הרכיבה';
   if(G.demo)t+=' (הדגמה, לא נשמרת)';else if(a.rec.length<10)t='הרכיבה קצרה מדי, ולכן לא נשמרה';else if(saveRide(a))t+=': נשמרה בהיסטוריה';else t+=' (לא נשמר בטלפון, הורד את הקובץ)';sheet(t,a,true);graphs(a,$('shc'));const nt=!G.test&&!G.demo?digest(a).e:0,nf=G.test&&!G.demo?ftpFrom(a.rec):nt>=S.ftp+3?nt:0;if(nf>=50&&nf<=600){$('ftpt').textContent=nt?`20 הדקות החזקות שלך מראות FTP של ${nf} ואט לפחות (עכשיו מוגדר ${S.ftp}).`:`לפי המבחן, ה-FTP שלך הוא בערך ${nf} ואט (עכשיו מוגדר ${S.ftp}).`;$('ftpb').dataset.v=nf;$('ftpb').textContent='עדכן ל-'+nf;$('ftpb').hidden=false;$('ftpr').hidden=false}lock?.release?.();hist()}
-$('back').onclick=()=>{dropFilm();G=null;wxShow();WO=null;listW();map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
+$('back').onclick=()=>{dropFilm();G=null;watch=false;watchUI();$('wtc').hidden=true;wxShow();WO=null;listW();map?.remove();map=null;mapR=null;$('ride').hidden=true;$('home').hidden=false;if(document.fullscreenElement)document.exitFullscreen()};
 function tcx(a){const iso=s=>new Date(a.t0+s*1000).toISOString();
   const x=`<?xml version="1.0" encoding="UTF-8"?>\n<TrainingCenterDatabase xmlns="http://www.garmin.com/xmlschemas/TrainingCenterDatabase/v2"><Activities><Activity Sport="Biking"><Id>${iso(0)}</Id><Lap StartTime="${iso(0)}"><TotalTimeSeconds>${Math.round(a.t)}</TotalTimeSeconds><DistanceMeters>${a.d.toFixed(1)}</DistanceMeters><Calories>${Math.round(kcal(a.kj))}</Calories><Intensity>Active</Intensity><TriggerMethod>Manual</TriggerMethod><Track>`+
   a.rec.map(r=>`<Trackpoint><Time>${iso(r[0])}</Time><Position><LatitudeDegrees>${r[6]}</LatitudeDegrees><LongitudeDegrees>${r[7]}</LongitudeDegrees></Position>${r[5]===null?'':`<AltitudeMeters>${r[5]}</AltitudeMeters>`}<DistanceMeters>${r[1]}</DistanceMeters>${r[3]?`<HeartRateBpm><Value>${r[3]}</Value></HeartRateBpm>`:''}${r[4]>=0?`<Cadence>${Math.min(254,r[4])}</Cadence>`:''}<Extensions><TPX xmlns="http://www.garmin.com/xmlschemas/ActivityExtension/v2"><Speed>${(r[8]/3.6).toFixed(2)}</Speed>${a.out?'':`<Watts>${r[2]}</Watts>`}</TPX></Extensions></Trackpoint>`).join('')+'</Track></Lap></Activity></Activities></TrainingCenterDatabase>';
