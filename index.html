@@ -67,6 +67,7 @@ input[type=range]{width:100%;min-height:44px;accent-color:var(--ink)}
 #wos button.on{background:var(--y);border-color:var(--ink)}
 #wos b{font-size:19px;line-height:1.2}#wos span{font-size:15px;flex:1}
 .wg{display:block;width:100%;height:46px;margin-top:10px;direction:ltr}
+#wrd{display:grid;gap:10px}#wrd button{display:flex;gap:12px;align-items:center;text-align:start;background:var(--soft);color:var(--ink);padding:10px;border-radius:14px;font-weight:400;border:3px solid transparent}#wrd button.on{background:var(--y);border-color:var(--ink)}#wrd img{flex:0 0 112px;width:112px;height:80px;object-fit:cover;border-radius:9px}#wrd button>span{min-width:0;display:block}#wrd b{display:block;font-size:19px;line-height:1.2}#wrd span span{display:block;font-size:14.5px;line-height:1.3;margin:2px 0}#wrd strong{font-size:14.5px}
 #wsel{background:var(--ink);color:#fff;border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:500;display:flex;gap:10px;align-items:center;justify-content:space-between}
 #wsel button{background:#fff;color:var(--ink);flex:none}
 summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
@@ -241,7 +242,7 @@ summary{font-weight:700;min-height:44px;display:flex;align-items:center;cursor:p
 
 <section class="band" style="padding-bottom:0">
 <h2>אימונים אישיים</h2>
-<p>בחר אימון ואחריו מסלול. ה-KICKR מחזיק אותך על הוואטים של כל קטע, והמסך אומר לך מתי לסובב מהר יותר או לאט יותר. אפשר גם לרכוב בלי אימון.</p>
+<p>בחר אימון, והאפליקציה תתאים לו מסלולים אמיתיים: המאמצים בעליות והמנוחות בקטעים קלים, כמה שהדרך מאפשרת. ה-KICKR מחזיק אותך על הוואטים של כל קטע, והמסך אומר לך מתי לסובב מהר יותר או לאט יותר. אפשר גם לרכוב בלי אימון.</p>
 <div id="wcat" class="chips"></div>
 <select id="wln" aria-label="אורך האימון" style="max-width:210px;margin-bottom:12px"><option value="a">כל האורכים</option><option value="s">עד 45 דקות</option><option value="m">46 עד 70 דקות</option><option value="l">יותר מ-70 דקות</option></select>
 <div id="wos"></div>
@@ -671,6 +672,26 @@ for(const[id,g,n,c,...q]of[
  ['ou11','str','מעל ומתחת לסף, דקה-דקה','מחליפים כל דקה בין קצת מתחת לקצת מעל.',warm(),...grp(4,()=>sets(4,[seg(1,91,91,'מתחת לסף'),seg(1,108,108,'מעל הסף')],[]),4),cool()],
  ['tlo','str','סף בקדנס נמוך','כוח לעליות תלולות, בקדנס 65. אם הברך כואבת, עוצרים.',warm(12),...I(3,8,94,'סף כבד',5,50,65),cool()],
  ['tup','str','טיפוס מדורג','טיפוס רצוף של 35 דקות שמתחזק עד הפסגה.',warm(12),seg(10,86,86,'רגלי ההר'),seg(10,91,91,'אמצע'),seg(10,96,96,'לקראת הסוף'),seg(5,102,102,'הפסגה'),cool(10)],
+ ['e150','end','סיבולת שעתיים וחצי','רכיבת סוף שבוע ארוכה. להתחיל רגוע, לשתות ולאכול כל חצי שעה.',warm(),...sets(5,[seg(22,63,63,'סיבולת'),seg(3,74,74,'קצת יותר חזק')],[]),cool(15)],
+ ['ehl','end','סיבולת בגבעות','בכל 5 דקות נוחות יש 3 דקות של גבעה בטמפו.',warm(8),...sets(6,[seg(5,64,64,'מישור',90),seg(3,80,80,'גבעה',78)],[]),cool(7)],
+ ['efs','end','סיבולת עם סיום חזק','שעה נוחה, ובסוף 10 דקות בסוויט ספוט כשכבר עייפים.',warm(8),seg(42,67,67,'סיבולת'),seg(10,89,89,'סיום חזק'),cool(7)],
+ ['eop','end','פתיחת רגליים','ליום שלפני רכיבה גדולה: קצר, קל, עם שלוש נגיעות חזקות.',warm(10),...I(3,1,105,'נגיעה',3,55,95),seg(8,60,60,'קל'),cool(5)],
+ ['s65','ss','סוויט ספוט (Sweet Spot) 6 × 5','הרבה קטעים קצרים, מנוחה של 2 דקות.',warm(),...I(6,5,91,'סוויט ספוט',2,55),cool(7)],
+ ['s412','ss','סוויט ספוט (Sweet Spot) 4 × 12','48 דקות עבודה, לפני שעוברים ל-2 × 30.',warm(),...I(4,12,88,'סוויט ספוט',4,55),cool()],
+ ['spy','ss','סוויט ספוט בפירמידה','4, 8, 12, 8, 4 דקות באותם ואטים.',warm(),...[4,8,12,8,4].flatMap((m,i)=>[seg(m,89,89,`סוויט ספוט ${m} דק'`),...(i<4?rest(3,55):[])]),cool()],
+ ['spr2','ss','סוויט ספוט מתגבר','כל קטע מתחיל ב-85% ונגמר ב-95%.',warm(),...sets(3,[seg(12,85,95,'מתגבר')],rest(5,55)),cool()],
+ ['t64','str','סף (Threshold) 6 × 4','קטעים קצרים קצת מעל הסף, מנוחה קצרה.',warm(),...I(6,4,102,'סף',2),cool()],
+ ['t410','str','סף (Threshold) 4 × 10','40 דקות על הסף. לרוכב מנוסה ורענן בלבד.',warm(12),...I(4,10,96,'סף',5),cool(10)],
+ ['tcc','str','סף עם נגיעות מעל','בכל 4 דקות על הסף יש 30 שניות חזקות, בלי מנוחה אחריהן.',warm(12),...grp(3,()=>sets(2,[seg(4,95,95,'סף'),seg(.5,120,120,'נגיעה',100)],[]),5),cool()],
+ ['oul','str','מעל ומתחת לסף, ארוך','3 דקות מתחת ו-2 מעל, פעמיים בכל סדרה.',warm(12),...grp(3,()=>sets(2,[seg(3,92,92,'מתחת לסף'),seg(2,105,105,'מעל הסף')],[]),5),cool()],
+ ['v55','vo2','VO2 Max 5 × 5','25 דקות של מאמץ גבוה. מהקשים ביותר.',warm(14),...I(5,5,105,'VO2 Max',5),cool(10)],
+ ['vld','vo2','סולם VO2 Max','4, 3, 2, 1 דקות, וכל קטע חזק מהקודם.',warm(12),...[[4,107],[3,112],[2,118],[1,126]].flatMap(([m,p],i)=>[seg(m,p,p,`מאמץ ${m} דק'`),...(i<3?rest(3):[])]),...rest(4),seg(3,110,110,'אחרון חביב'),cool()],
+ ['v32','vo2','VO2 Max 3 × 10 של 30/15','30 שניות חזק, רק 15 קל. הדופק נשאר גבוה.',warm(12),...grp(3,()=>sets(10,[seg(.5,116,116,'חזק',100),seg(.25,50,50,'קל',90)],[]),4),cool()],
+ ['p45','spr','עוצמה מרבית 6 × 45 שניות','ארוך לספרינט וקצר ל-VO2 Max. שורף ברגליים.',warm(12),...I(6,.75,138,'חזק מאוד',4,50,105),cool()],
+ ['pst','spr','זינוקים מעמידה','8 שיגורים של 20 שניות בקדנס שעולה מ-60 ל-110.',warm(12),...I(8,1/3,165,'שיגור',3,55),cool()],
+ ['cho','cad','כבד-קליל לסירוגין','2 דקות בקדנס 60, 2 דקות בקדנס 100, באותם ואטים. אם הברך כואבת, עוצרים.',warm(),...grp(3,()=>sets(3,[seg(2,80,80,'כבד',60),seg(2,80,80,'קליל',100)],[]),4),cool()],
+ ['rgr','race','מרוץ גראבל','קצב לא אחיד, גבעות קצרות ומעט מנוחה.',warm(),...sets(4,[seg(4,82,82,'שביל'),seg(1.5,108,108,'גבעה',80),seg(3,76,76,'חול'),seg(.5,130,130,'האצה',100)],[]),seg(6,95,95,'לקראת הסיום'),cool()],
+ ['rks','race','מלך ההר','שלוש התקפות על הפסגה, כל אחת מוקדם יותר.',warm(12),...[1,2,3].flatMap(k=>[seg(6,88,88,'טיפוס '+k,82),seg(k,115,115,'התקפה '+k,95),...(k<3?rest(5,52,88):[])]),cool()],
  ['v52','vo2','VO2 Max קצר 5 × 2','חצי שעה וקצת, ליום שאין בו זמן.',warm(10),...I(5,2,112,'VO2 Max',2),cool(5)],
  ['s210','ss','סוויט ספוט קצר 2 × 10','הרבה תועלת בפחות מ-40 דקות.',warm(8),...I(2,10,90,'סוויט ספוט',4,55),cool(6)],
  ['t35','str','סף קצר 3 × 5','נגיעה בסף בלי להתרוקן.',warm(10),...I(3,5,100,'סף',3),cool(6)],
@@ -705,13 +726,36 @@ const wLen=w=>w.s.reduce((a,x)=>a+x[0],0);
 const zc=p=>p<56?'#9a9da1':p<76?'#8ec5e8':p<88?'#a8d08d':p<95?'#ffd21f':p<106?'#ff9a3c':'#d7261e';
 function wGraph(w){const L=w.test?21:wLen(w);let x=0;const mx=w.test?150:Math.max(110,...w.s.map(q=>Math.max(q[1],q[2])));
   return w.s.map(q=>{const a=x/L*300,b=(x+=q[0])/L*300;return a>=300?'':`<path d="M${a.toFixed(1)} 50V${(50-q[1]/mx*50).toFixed(1)}L${(b-.8).toFixed(1)} ${(50-q[2]/mx*50).toFixed(1)}V50Z" fill="${zc((q[1]+q[2])/2)}" stroke="#17181a" stroke-width=".5" vector-effect="non-scaling-stroke"/>`}).join('')}
+// roads that suit each kind of workout, best first
+const AFF={end:['ocean','bigsur','kinneret','amalfi','lavaux','roubaix','paris','gate','arad'],ss:['ventoux','galibier','stelvio','transfag','tourmalet','fuji','alpe','netafim2'],str:['alpe','tourmalet','ventoux','aubisque','gavia','stelvio','netafim2','izoard'],vo2:['calobra','sella','sanremo','giau','ghisallo','liege','chapman','netafim2','aubisque'],spr:['paris','flanders','kinneret','roubaix','gate','ocean'],cad:['lavaux','izoard','amalfi','sanremo','kinneret','chapman'],race:['sella','sanremo','liege','flanders','alpe','paris','roubaix']},
+ AFW={rpo:['sanremo'],rcr:['paris'],att:['alpe'],rks:['sella','galibier'],rmt:['sella'],rtt:['kinneret','roubaix'],rbr:['liege'],rgr:['roubaix','flanders'],ftp:['ventoux','stelvio'],rec:['lavaux'],eop:['lavaux'],ehl:['liege','flanders','sanremo'],c3:['izoard','stelvio'],c4:['tourmalet','galibier'],cho:['izoard'],c5:['netafim2']},
+ WHY={end:'דרך ארוכה ונינוחה, מתאימה לקצב אחיד',ss:'עלייה רצופה, שבה קל להחזיק כוח לאורך זמן',str:'טיפוס אמיתי, למאמץ ארוך על הסף',vo2:'עליות למאמצים, ובינתיים מקום לנשום',spr:'דרך מהירה, שנותנת להאיץ',cad:'שיפועים מתונים, נוח לשחק עם הקדנס',race:'מסלול של מרוץ אמיתי'};
+const wCat=w=>w.g!=='own'?w.g:(m=>m>=130?'spr':m>=104?'vo2':m>=95?'str':m>=84?'ss':'end')(Math.max(...w.s.map(q=>q[1])));
+// grade of a listed road before it is loaded, from its rough profile
+const rough=r=>{const P=r.prof;if(!P)return()=>r.up/r.km/10;return d=>{const x=d/1000;let i=0;while(i<P.length-2&&P[i+1][0]<x)i++;return(P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0])/10}};
+// Ride the workout on a road from metre d0. High score: efforts uphill, easy parts on gentler ground, no crawling, road long enough
+let spd=new Map(),spk='';
+function sim(w,gf,len,d0){const B=bike(),m=S.kg+B.kg,k=[S.ftp,m,B.cda,B.crr].join();if(k!==spk){spk=k;spd=new Map()}
+  let d=d0,T=0,sp=0,sg=0,x=0,bad=0,slow=0,over=0;for(const q of w.test?w.s.slice(0,17):w.s)for(let t=0;t<q[0]*60;t+=15){const dt=Math.min(15,q[0]*60-t),p=q[1]+(q[2]-q[1])*t/(q[0]*60),g=clamp(d<len?gf(d):0,-12,15),y=Math.round(p)+'/'+Math.round(g*2);
+    let v=spd.get(y);if(!v){let lo=.4,hi=20;for(let i=0;i<13;i++){const c=(lo+hi)/2;accel(c,p*S.ftp/100,Math.round(g*2)/2,m,B)>0?lo=c:hi=c}spd.set(y,v=lo)}
+    if(d>=len)over+=dt;const h=clamp(g,-5,9);d+=v*dt;T+=dt;sp+=p*dt;sg+=h*dt;x+=p*h*dt;if(p>84&&g<-2)bad+=dt;if(v<2.2)slow+=dt}
+  return{d:d-d0,s:(x/T-sp/T*sg/T)/40-bad/T*1.5-slow/T-over/T*3}}
+function bestOff(w,gf,len){const n=sim(w,gf,len,0);let b={o:0,s:n.s+.05,d:n.d};const st=Math.max(300,len/50);for(let o=st;o<len-Math.min(n.d*.5,len*.6);o+=st){const r=sim(w,gf,len,o);if(r.s>b.s)b={o,s:r.s,d:r.d}}return b}
+function roads(w,pg=0){const c=wCat(w),pre=AFW[w.id]||[],L=[...pre,...AFF[c].filter(x=>!pre.includes(x))];
+  return L.map((id,i)=>{const r=ROUTES.find(x=>x.id===id),b=bestOff(w,rough(r),r.km*1000);return{r,b,v:b.s+(pre.includes(id)?2:0)-.09*i+(FILMS[id]?.25:0)-(HL.some(a=>a.key===id&&Date.now()-a.t0<7*864e5)?.35:0)}}).sort((a,b)=>b.v-a.v).slice(pg*3,pg*3+3)}
+let wpg=0,wpw='';
+function roadCards(box){const w=WO;if(wpw!==w.id){wpw=w.id;wpg=0}const h=document.createElement('p');h.style.cssText='font-weight:700;margin:16px 0 8px';h.textContent='המסלולים שהתאמתי לאימון הזה';const g=document.createElement('div');g.id='wrd';
+  roads(w,wpg).forEach(({r,b},i)=>{const e=document.createElement('button'),t=document.createElement('span'),n=document.createElement('b'),c=document.createElement('span'),k=document.createElement('strong'),f=FILMS[r.id]?.[0];e.type='button';e.dataset.r=r.id;if(!i)e.className='on';
+    if(f){const im=document.createElement('img');im.alt='';im.loading='lazy';im.src=`https://i.ytimg.com/vi/${f}/mqdefault.jpg`;im.onerror=()=>im.remove();e.append(im)}
+    n.textContent=r.n;c.textContent=`${r.c}. ${WHY[wCat(w)]}.`;k.textContent=`${w.test?'':`בערך ${Math.round(b.d/1000)} ק"מ באימון. `}${f?'עם סרט של הדרך':'נוף ב-3D ובלוויין'}`;t.append(n,c,k);e.append(t);
+    e.onclick=()=>open(async()=>Object.assign(await loadRoute(r),{fit:1}));g.append(e)});box.append(h,g)}
 function listW(){$('wftp').textContent=S.ftp;$('wos').innerHTML='';$('wcat').innerHTML=WC.filter(([k])=>k!=='own'||mine.length).map(([k,n])=>`<button type="button" class="${k===wcat?'on':'lt'}" data-g="${k}" aria-pressed="${k===wcat}">${n}</button>`).join('');
   for(const w of allW()){if(wcat!=='all'&&w.g!==wcat)continue;const ln=wLen(w),lim=$('wln').value;if(lim==='s'&&ln>45||lim==='m'&&(ln<=45||ln>70)||lim==='l'&&ln<=70)continue;const b=document.createElement('button'),t=document.createElement('b'),c=document.createElement('span'),l=document.createElement('strong');b.type='button';b.dataset.w=w.id;const on=WO?.id===w.id;b.className=on?'on':'';b.setAttribute('aria-pressed',on);
     t.textContent=w.n;c.textContent=w.c;l.textContent=w.test?'עד 20 דקות בערך':`${Math.round(ln)} דקות, ${wHard(w)}`;b.append(t,l,c);b.insertAdjacentHTML('beforeend',`<svg class="wg" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true">${wGraph(w)}</svg>`);$('wos').append(b)}
   $('wsel').hidden=!WO;$('wd').textContent='';
   if(WO){$('wseln').textContent='האימון שנבחר: '+WO.n;const pk=WO.s.filter(x=>x[3]!=='חימום').map(x=>x[1]),d=$('wd');
-    d.textContent=WO.test?'נבחר מבחן FTP. בחר מסלול כדי להתחיל. ':`נבחר ${WO.n}. החלק החזק: ${Math.round(Math.max(...pk)*S.ftp/100)} ואט. בחר מסלול כדי להתחיל. `;
-    const g=document.createElement('button');g.type='button';g.textContent='לבחירת מסלול';g.onclick=()=>$('rsec').scrollIntoView();const r=document.createElement('div');r.className='row';r.style.marginTop='8px';r.append(g);
+    d.textContent=WO.test?'נבחר מבחן FTP. לחץ על מסלול כדי להתחיל. ':`נבחר ${WO.n}. החלק החזק: ${Math.round(Math.max(...pk)*S.ftp/100)} ואט. לחץ על מסלול כדי לצאת לדרך. `;
+    const g=document.createElement('button');g.type='button';g.className='lt';g.textContent='כל המסלולים';g.onclick=()=>$('rsec').scrollIntoView();roadCards(d);const r=document.createElement('div');r.className='row';r.style.marginTop='10px';if(roads(WO,wpg+1).length||wpg){const m=document.createElement('button');m.type='button';m.className='lt';m.textContent='מסלולים אחרים לאימון';m.onclick=()=>{wpg=roads(WO,wpg+1).length?wpg+1:0;const x=$('wos').scrollLeft;listW();$('wos').scrollLeft=x};r.append(m)}r.append(g);
     if(WO.own){const x=document.createElement('button');x.type='button';x.className='lt';x.textContent='מחק את האימון';x.onclick=()=>{mine=mine.filter(m=>m.id!==WO.id);store.set('wos',mine);WO=null;if(!mine.length&&wcat==='own')wcat='all';listW()};r.append(x)}d.append(r)}}
 $('wos').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const x=$('wos').scrollLeft;WO=WO?.id===b.dataset.w?null:allW().find(w=>w.id===b.dataset.w);listW();$('wos').scrollLeft=x});
 $('wcat').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){wcat=b.dataset.g;listW();$('wos').scrollLeft=0}});
@@ -1302,10 +1346,13 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&(G&&!G.do
 function start(r){
   r.key??=r.name;
   G={r,d:0,v:0,pd:0,pv:0,t:0,up:0,kj:0,ku:0,kw:0,cg:[0,0],pg:[0,0],sg:[],rec:[],t0:Date.now(),last:performance.now(),acc:0,run:true,demo:false,still:0,dw:150,erg:0,hrs:0,bike:bike(),o:null,dir:1,wa:0,ca:0,base:0,wn:WO?.n||'',test:!!WO?.test};
+  // a road matched to the workout is joined where its hills meet the efforts
+  if(r.fit&&WO){const b=bestOff(WO,d=>at(r,d).g,r.len),k=Math.round(b.o/STEP);if(k>5&&r.p.length-k>20){const c={name:r.name,key:r.key,approx:r.approx,o:r,dir:1,oi:r.p.map((_,i)=>i).slice(k),p:r.p.slice(k),e:r.e.slice(k),g:r.g.slice(k)};c.len=(c.p.length-1)*STEP;c.up=0;for(let i=1;i<c.e.length;i++)c.up+=Math.max(0,c.e[i]-c.e[i-1]);G.o=r;G.r=c;G.tk=0;G.tp=k}}
   {const h=okImg(BK.img[G.bike.id]);$('rb').className='pic '+(h?'ph':'dr');$('rb').innerHTML=bikePic(G.bike);G.wh=[...$('rb').querySelectorAll('.wh')];G.cr=$('rb').querySelector('.cr')}
   grZero();grDraw();$('tb').textContent='פנה חזרה';shots=[];line=[];street.clear();shotNow=null;imgTok++;face=0;mapR=null;brg=0;for(const i of ['i0','i1']){$(i).classList.remove('show');$(i).removeAttribute('src')}
   $('photo').style.visibility='hidden';$('cap').textContent='';$('cap').hidden=true;$('sheet').hidden=true;$('warn').hidden=true;$('ride').hidden=false;$('home').hidden=true;
   $('demo').hidden=!G.demo||!!WO;$('dw').textContent=G.dw;wStart();ergUI();vi=0;fails=0;dropFilm();setView(wxSeen()&&!WX.live?(r.approx?'R':'3'):Object.keys(ME.img).length&&ME.v!=='off'&&!r.approx?(ME.v==='top'?'S':'3'):films().length?'V':'P');awake();wxLive(true);wxShow();
+  if(G.o&&!r.approx)flash(`מתחילים בק"מ ${(G.tp*STEP/1000).toFixed(1)} של ${r.name}, כדי שהמאמצים ייפלו על העליות.`,7000);
   if(r.approx)flash('הכביש המדויק לא נטען משירות המפות: פרופיל הגובה משוער ואין תמונות.',7000);
   else{const me=r;wikiPhotos(r).then(()=>{if(G&&(G.o||G.r)===me&&!line.length&&!S.map)flash('לא נמצאו תמונות לאורך המסלול הזה. נסה לוויין או תלת-ממד.')})}
 }
@@ -1314,7 +1361,7 @@ const fresh=()=>{const n=Date.now();
   return{p:n-live.pT<2500?live.p:0,c:n-live.cT<4000?live.c:(live.cT?0:null),h:n-live.hT<8000?live.h:null}};
 function tick(){
   if(!G||G.done)return;const n=performance.now();let dt=Math.min(2,(n-G.last)/1000);G.last=n;if(!G.run)return;
-  if(G.demo&&T.ok){G.demo=false;$('demo').hidden=true;if(G.d>0){const r=G.r;start(r);return}}
+  if(G.demo&&T.ok){G.demo=false;$('demo').hidden=true;if(G.d>0){const r=G.o||G.r;start(r);return}}
   const B=G.bike,m=S.kg+B.kg,x=fresh(),W=wind(G.r,G.d,true);G.still=x.p<8?G.still+dt:0;const stop=G.still>.4;
   for(let left=dt;left>0;left-=.1){const h=Math.min(.1,left);G.v=clamp(stop?G.v-3.5*h:G.v+accel(G.v,x.p,at(G.r,G.d).g,m,B,W)*h,0,23);if(!stop&&x.p>=8)G.v=Math.max(G.v,clamp(x.p*.97/(m*9.81*(Math.max(0,at(G.r,G.d).g)/100+.01)),.4,.9)); // pedalling always moves, however steep
     const a=at(G.r,G.d).ele;G.d=Math.min(G.r.len,G.d+G.v*h);G.up+=Math.max(0,at(G.r,G.d).ele-a);
@@ -1464,7 +1511,7 @@ function grList(){const[a,b]=grOf(BK.cur);$('b-r').innerHTML=RINGS.map(r=>`<opti
 for(const i of['b-r','b-c'])$(i).onchange=()=>{(BK.gr??={})[BK.cur]=[$('b-r').value,$('b-c').value];store.set('bikes',BK);GR.adj=0;grZero()};
 $('bikes').addEventListener('click',()=>{GR.adj=0;grZero();grList()});grList();
 hist();wxShow();
-window.__t={WOS,wLen,wHard,wLoad,review,asText,digest,aud,db,get HL(){return HL},GR,turn,oPos,cscData,bikeData,powerData,setP,get O(){return O},WX,control,accel,wind,get LV(){return LV},get G(){return G},get line(){return line},T,live};
+window.__t={roads,bestOff,sim,rough,ROUTES,at,WOS,wLen,wHard,wLoad,review,asText,digest,aud,db,get HL(){return HL},GR,turn,oPos,cscData,bikeData,powerData,setP,get O(){return O},WX,control,accel,wind,get LV(){return LV},get G(){return G},get line(){return line},T,live};
 }
 </script>
 </body>
